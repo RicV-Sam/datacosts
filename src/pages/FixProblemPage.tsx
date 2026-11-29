@@ -6,6 +6,7 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { MobileNav } from '../components/MobileNav';
 import { Breadcrumbs, buildBreadcrumbSchema } from '../components/Breadcrumbs';
+import { HuaweiRouterHelp } from '../components/HuaweiRouterHelp';
 import { TrustPanel } from '../components/TrustPanel';
 import { AuthorReviewBlock } from '../components/AuthorReviewBlock';
 import { FixPage, fixClusters, fixClusterLabelById, fixPages, getFixPage, getFixPagesByCluster, getFixPath, simSwapWarningFixSlugs } from '../data/fixes';
@@ -409,8 +410,8 @@ export const FixDetailPage: React.FC<FixDetailPageProps> = ({ onNavigate, onScro
       <main className="mx-auto max-w-4xl px-4 py-10 md:py-12">
         <Breadcrumbs items={breadcrumbItems} />
 
-        <header className="mb-10">
-          <div className="mb-4 flex flex-wrap items-center gap-2">
+        <header className={page.adminUrl ? "mb-4" : "mb-10"}>
+          {!page.adminUrl && <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-[#a0f399]/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#1b6d24]">
               {fixClusterLabelById[page.cluster]}
             </span>
@@ -419,7 +420,7 @@ export const FixDetailPage: React.FC<FixDetailPageProps> = ({ onNavigate, onScro
                 {tag}
               </span>
             ))}
-          </div>
+          </div>}
           <h1 className="mb-5 text-4xl font-black leading-[0.95] tracking-tighter md:text-6xl">{page.h1}</h1>
           <p className="text-lg font-medium leading-relaxed text-slate-600">{page.summary}</p>
         </header>
@@ -432,43 +433,25 @@ export const FixDetailPage: React.FC<FixDetailPageProps> = ({ onNavigate, onScro
           </aside>
         )}
 
-        {page.adminUrl && (
-          <section className="mb-10 border-y border-slate-200 bg-white py-6">
-            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-              <div>
-                <h2 className="mb-2 text-xl font-black tracking-tight text-[#031636]">Open the 192.168.8.1 router login page</h2>
-                <p className="max-w-2xl text-sm font-medium leading-relaxed text-slate-600">
-                  This opens a private address on your local network. It works only while you are connected to a router that uses 192.168.8.1.
-                </p>
-              </div>
-              <a
-                href={page.adminUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] flex-shrink-0 items-center justify-center gap-2 rounded-lg bg-[#031636] px-5 text-sm font-black text-white hover:bg-[#1b6d24]"
-              >
-                Open 192.168.8.1
-                <ExternalLink className="h-4 w-4" />
-              </a>
+        {page.adminUrl ? (
+          <HuaweiRouterHelp adminUrl={page.adminUrl} />
+        ) : (
+          <PageSection title="Quick Answer">
+            <div className="grid gap-4 md:grid-cols-2">
+              {[
+                ['Meaning', page.quickAnswer.meaning],
+                [isSecurity ? 'Check before assuming fraud' : 'Most likely cause', page.quickAnswer.likelyCause],
+                [isSecurity ? 'Act now' : 'First thing to try', page.quickAnswer.firstThingToTry],
+                ['Contact', page.quickAnswer.contact]
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-2xl bg-slate-50 p-4">
+                  <div className="mb-2 text-[10px] font-black uppercase tracking-widest text-slate-400">{label}</div>
+                  <p className="text-sm font-medium leading-relaxed text-slate-700">{value}</p>
+                </div>
+              ))}
             </div>
-          </section>
+          </PageSection>
         )}
-
-        <PageSection title="Quick Answer">
-          <div className="grid gap-4 md:grid-cols-2">
-            {[
-              ['Meaning', page.quickAnswer.meaning],
-              [isSecurity ? 'Check before assuming fraud' : 'Most likely cause', page.quickAnswer.likelyCause],
-              [isSecurity ? 'Act now' : 'First thing to try', page.quickAnswer.firstThingToTry],
-              ['Contact', page.quickAnswer.contact]
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-2xl bg-slate-50 p-4">
-                <div className="mb-2 text-[10px] font-black uppercase tracking-widest text-slate-400">{label}</div>
-                <p className="text-sm font-medium leading-relaxed text-slate-700">{value}</p>
-              </div>
-            ))}
-          </div>
-        </PageSection>
 
         <TrustPanel
           lastReviewed={lastReviewed}

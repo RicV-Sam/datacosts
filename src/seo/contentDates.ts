@@ -103,7 +103,7 @@ const DATA_PROBLEM_ROUTE_MODIFIED_ISO: Record<string, string> = {
 const FIX_ROUTE_MODIFIED_ISO: Record<string, string> = {
   '/fix/sim-swap-fraud-south-africa/': '2026-10-16T00:00:00.000Z',
   '/fix/cell-c-data-not-working/': '2026-07-30T00:00:00.000Z',
-  '/fix/huawei-router-login-192-168-8-1/': '2026-07-24T00:00:00.000Z',
+  '/fix/huawei-router-login-192-168-8-1/': '2026-11-29T00:00:00.000Z',
   '/fix/lte-router-red-light-no-internet/': '2026-07-30T00:00:00.000Z',
   '/fix/mtn-data-balance-check/': '2026-06-25T00:00:00.000Z',
   '/fix/telkom-data-balance-check/': '2026-06-25T00:00:00.000Z'

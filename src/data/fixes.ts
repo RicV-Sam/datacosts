@@ -1431,15 +1431,19 @@ const priorityPageOverrides: Record<string, FixPageOverride> = {
     provider: 'Huawei',
     serviceType: 'Router administration',
     title: '192.168.8.1 Huawei router login',
-    h1: '192.168.8.1 Login: Huawei Router Admin Guide',
-    summary: '192.168.8.1 is a private local address used by many Huawei Mobile WiFi, 4G and 5G routers. Connect to the router, open the address in your browser, then use the management password from the device label or the password you previously created.',
+    h1: '192.168.8.1 router login for Huawei',
+    summary: 'Connect to your Huawei router’s Wi-Fi, then open its settings below. Use the login password from the router label or the one you set during setup.',
     tags: ['192.168.8.1', 'Huawei router', 'Router login', '4G and 5G'],
     adminUrl: 'http://192.168.8.1/',
-    sourceSummary: 'Huawei Support Global guidance for Mobile WiFi login, password recovery, Wi-Fi settings, APN configuration and factory reset, checked alongside operator-specific router documentation.',
+    sourceSummary: 'Huawei Support Global instructions for Mobile WiFi and home routers, including the login password, Wi-Fi settings and mobile network profiles.',
     officialSources: [
       {
         label: 'Huawei: view or change the Mobile WiFi name and password',
         href: 'https://consumer.huawei.com/en/support/content/en-us00773242/'
+      },
+      {
+        label: 'Huawei: change Wi-Fi settings on a 4G or 5G home router',
+        href: 'https://consumer.huawei.com/en/support/content/en-us00761328/'
       },
       {
         label: 'Huawei: find the initial management-page password',
@@ -1766,7 +1770,7 @@ function applyPriorityOverride(page: FixPage): FixPage {
 
 function buildFixSeoTitle(page: FixPage): string {
   if (page.slug === 'huawei-router-login-192-168-8-1') {
-    return '192.168.8.1 Login: Huawei Router Admin Guide | DataCost';
+    return '192.168.8.1 Router Login – Open Your Huawei Settings';
   }
 
   const suffix = page.cluster === 'ussd' ? 'Guide' : page.cluster === 'tv-decoder' ? 'Help' : 'Fix';
@@ -1776,7 +1780,7 @@ function buildFixSeoTitle(page: FixPage): string {
 
 function buildFixMetaDescription(page: FixPage): string {
   if (page.slug === 'huawei-router-login-192-168-8-1') {
-    return 'Open the 192.168.8.1 Huawei router login page, find the correct admin password, change Wi-Fi settings, and fix connection or login problems safely.';
+    return 'Connect to your Huawei router and open 192.168.8.1. Find the login password, change your Wi-Fi password or get help if the page won’t open.';
   }
 
   return `${page.title}: check likely causes, safe first steps, what to avoid, and when to contact official support in South Africa.`;
