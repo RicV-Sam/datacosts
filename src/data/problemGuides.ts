@@ -10,7 +10,8 @@ export type ProblemGuideKey =
 
 export type NetworkFix = {
   name: 'Vodacom' | 'MTN' | 'Telkom' | 'Cell C';
-  balanceCode: string;
+  balanceCode?: string;
+  links?: Array<Pick<InternalLink, 'href' | 'label'>>;
   notes: string;
   action: string;
 };
@@ -314,9 +315,12 @@ export const problemGuides: Record<ProblemGuideKey, ProblemGuideContent> = {
     networkFixes: [
       {
         name: 'Vodacom',
-        balanceCode: '*136#',
-        notes: 'Use VAS/service controls to remove active paid content.',
-        action: 'Ask support for premium-content blocking if recharges still leak.'
+        notes: 'To cancel one content subscription billed by Vodacom, dial *135*997# and choose 1 to see your active services. Select the service you want to cancel, reply STOP, and keep the confirmation SMS.',
+        action: 'Choose 2 only if you want to cancel all content services billed to your number.',
+        links: [
+          { href: 'https://www.vodacom.co.za/vodacom/services/internet/about-add-to-bill', label: 'Official Vodacom cancellation instructions' },
+          { href: '/fix/stop-wasp-services-vodacom/', label: 'Stop WASP services on Vodacom' }
+        ]
       },
       {
         name: 'MTN',
@@ -372,11 +376,6 @@ export const problemGuides: Record<ProblemGuideKey, ProblemGuideContent> = {
         href: '/ussd-codes-south-africa/',
         label: 'South Africa USSD codes directory',
         description: 'Open current service and support menus by network.'
-      },
-      {
-        href: '/fix/stop-wasp-services-vodacom/',
-        label: 'Stop WASP services on Vodacom',
-        description: 'Open the Vodacom-specific quick fix for premium services.'
       },
       {
         href: '/fix/airtime-disappearing-south-africa/',

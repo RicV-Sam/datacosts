@@ -205,12 +205,25 @@ export const ProblemSolvingGuidePage: React.FC<ProblemSolvingGuidePageProps> = (
             {guide.networkFixes.map((network) => (
               <article key={network.name} className="bg-white border border-slate-100 rounded-3xl p-8 shadow-sm">
                 <h3 className="text-xl font-black tracking-tight mb-3">{network.name}</h3>
-                <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 mb-3">
-                  <div className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Balance check</div>
-                  <div className="font-black text-slate-900">{network.balanceCode}</div>
-                </div>
+                {network.balanceCode && (
+                  <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 mb-3">
+                    <div className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Balance check</div>
+                    <div className="font-black text-slate-900">{network.balanceCode}</div>
+                  </div>
+                )}
                 <p className="text-slate-700 leading-relaxed mb-2">{network.notes}</p>
                 <p className="text-slate-700 leading-relaxed">{network.action}</p>
+                {network.links && (
+                  <ul className="mt-3 space-y-2">
+                    {network.links.map((link) => (
+                      <li key={link.href}>
+                        <Link to={link.href} className="font-semibold text-[#1b6d24] underline">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </article>
             ))}
           </div>
