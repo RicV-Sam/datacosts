@@ -155,6 +155,13 @@ export function toUssdCodeType(value: string): UssdCodeType {
   return 'other';
 }
 
+const ROUTER_HELP_ACTIONS = ['open_router', 'page_wont_open', 'password_rejected', 'change_wifi_password'] as const;
+
+export function trackRouterHelpAction(action: typeof ROUTER_HELP_ACTIONS[number]): void {
+  if (refreshAnalyticsConsent() !== 'granted') return;
+  trackEvent('router_help_action', { action_id: approvedValue(ROUTER_HELP_ACTIONS, action, 'action_id') });
+}
+
 export function trackCopyUssdCode(event: CopyUssdCodeEvent): void {
   assertRegisteredUssdCodeId(event.codeId);
   const operator = approvedValue(ANALYTICS_OPERATORS, event.operator, 'operator');
