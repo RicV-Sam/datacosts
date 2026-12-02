@@ -193,7 +193,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <Header onScrollTo={onScrollTo} activeSection={activeSection} />
 
       <main className="max-w-7xl mx-auto px-4 py-6 md:py-8">
-        <Hero onScrollTo={onScrollTo} />
+        <Hero />
 
         <section className="mb-8 bg-white border border-slate-100 rounded-3xl p-4 md:p-6 shadow-sm">
           <h2 className="text-sm font-black uppercase tracking-[0.15em] text-slate-500 mb-3">Quick Answer</h2>
