@@ -6,6 +6,7 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { MobileNav } from '../components/MobileNav';
 import { bundles } from '../data';
+import { hasCurrentBundleEvidence } from '../utils/comparisonSelection';
 import { NavigateFunction } from '../types';
 import { DEFAULT_OG_IMAGE_URL, toCanonicalUrl } from '../seo/siteConstants';
 import { Breadcrumbs, buildBreadcrumbSchema } from '../components/Breadcrumbs';
@@ -15,6 +16,12 @@ interface BestSimOnlyDealsProps {
   onNavigate: NavigateFunction;
   onScrollTo: (id: string) => void;
 }
+
+// Ordinary monthly SIM-only prices from Boodle's Cell C tariff table, checked 2 December 2026.
+const boodlePlans = [
+  { gb: 1, rand: 35 }, { gb: 5, rand: 85 }, { gb: 10, rand: 119 },
+  { gb: 20, rand: 169 }, { gb: 30, rand: 249 }, { gb: 100, rand: 399 },
+];
 
 export const BestSimOnlyDeals: React.FC<BestSimOnlyDealsProps> = ({ onNavigate, onScrollTo }) => {
   const pageTitle = 'SIM-Only Deals South Africa (2026)';
@@ -44,7 +51,7 @@ export const BestSimOnlyDeals: React.FC<BestSimOnlyDealsProps> = ({ onNavigate, 
 
   const topSimOnly = simOnlyStyle.slice(0, 6);
   const bestSimOnly = simOnlyStyle
-    .filter((bundle) => bundle.sourceConfidence === 'verified' && Boolean(bundle.lastVerified))
+    .filter((bundle) => hasCurrentBundleEvidence(bundle))
     .sort((a, b) => a.costPerGb - b.costPerGb)[0];
 
   const prepaidOptions = bundles
@@ -52,8 +59,7 @@ export const BestSimOnlyDeals: React.FC<BestSimOnlyDealsProps> = ({ onNavigate, 
       (bundle) =>
         bundle.productType === 'smartphone_once_off_data' &&
         bundle.type !== 'Monthly' &&
-        bundle.sourceConfidence === 'verified' &&
-        Boolean(bundle.lastVerified),
+        hasCurrentBundleEvidence(bundle),
     )
     .sort((a, b) => (a.costPerGb || Number.POSITIVE_INFINITY) - (b.costPerGb || Number.POSITIVE_INFINITY));
   const bestPrepaid = prepaidOptions[0];
@@ -142,10 +148,29 @@ export const BestSimOnlyDeals: React.FC<BestSimOnlyDealsProps> = ({ onNavigate, 
         <section className="mb-10 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
           <h2 className="text-2xl font-black tracking-tight mb-4">Quick Answer</h2>
           <p className="text-slate-700 leading-relaxed">
-            {bestSimOnly
-              ? `Among the source-checked monthly smartphone-data rows used as benchmarks here, ${bestSimOnly.network} has the lowest listed cost per GB with ${bestSimOnly.name} at about R${bestSimOnly.costPerGb.toFixed(2)}/GB.`
-              : 'No source-checked monthly smartphone-data benchmark is currently available.'}{' '}
-            This does not make the row a contract SIM-only plan: confirm billing, recurrence, device and cancellation terms on the live operator offer.
+            For a SIM you can use in your own phone, compare the full monthly charge, the data you can use at any time and when the plan renews.
+            The Boodle plans below renew monthly. The operator benchmark table also includes bundles you buy once.
+          </p>
+        </section>
+
+        <section className="mb-16 bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm" aria-labelledby="boodle-plans">
+          <h2 id="boodle-plans" className="text-2xl font-black tracking-tight mb-4">Boodle Mobile SIM-only plans on Cell C</h2>
+          <p>Boodle supplies the SIM and handles billing and support. Each plan includes anytime data for a phone or a compatible unlocked LTE router. You can choose a free eSIM or free Pudo locker delivery.</p>
+          <table className="my-5 w-full text-left text-sm">
+            <caption className="pb-3 text-left font-bold">Advertised monthly prices checked 2 December 2026</caption>
+            <thead><tr><th scope="col">Anytime data</th><th scope="col">Monthly price</th><th scope="col">Price per GB</th></tr></thead>
+            <tbody>{boodlePlans.map(({ gb, rand }) => (
+              <tr key={gb} className="border-b border-slate-100">
+                <th scope="row" className="py-2 font-semibold">{gb}GB</th><td>R{rand}</td><td>R{(rand / gb).toFixed(2)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+          <p>These are the standalone month-to-month rates. The first charge and allowance are prorated for the days left in the month. The full allocation ordinarily loads on the first of each following month. Boodle advertises 30 days from loading and uses the oldest data first.</p>
+          <p className="mt-3">Check the VAT-inclusive total and collection date on your order summary. The SIM guide says billing is on the 25th, while the Cell C terms specify month-end and a 23rd cut-off. If you activate after that cut-off, the terms say the first payment includes the rest of this month and all of next month.</p>
+          <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold underline">
+            <a href="https://boodlemobile.co.za/cell-c-data-deals/">Boodle price table</a>
+            <a href="https://boodlemobile.co.za/data-sim/">SIM and device guide</a>
+            <a href="https://shop.boodlemobile.co.za/terms">Billing terms (section 19C)</a>
           </p>
         </section>
 
@@ -185,7 +210,7 @@ export const BestSimOnlyDeals: React.FC<BestSimOnlyDealsProps> = ({ onNavigate, 
                     <td className="px-6 py-4 text-slate-700">
                       {bundle.name}
                       <span className="block text-xs text-slate-500">
-                        {bundle.sourceConfidence === 'verified' && bundle.lastVerified ? 'Source checked' : 'Confirm live; excluded from leader claims'}
+                        {hasCurrentBundleEvidence(bundle) ? 'Source checked' : bundle.lastVerified ? `Recorded ${bundle.lastVerified} · confirm current terms` : 'Confirm current terms'}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-slate-700">R{bundle.price}</td>
@@ -237,7 +262,7 @@ export const BestSimOnlyDeals: React.FC<BestSimOnlyDealsProps> = ({ onNavigate, 
             <div>
               <h2 className="text-xl font-black tracking-tight">Trust and Pricing Transparency</h2>
               <p className="text-slate-600 text-sm mt-1">
-                Last reviewed: {lastUpdated}. Verified rows were source checked; rows marked Confirm live are retained for context and do not drive leader claims. Actual SIM-only plan terms must be confirmed on operator pages.
+                Guide updated {lastUpdated}. Individual benchmarks have their own source dates; rows marked Confirm live are retained for context and do not drive leader claims. Actual SIM-only plan terms must be confirmed on operator pages.
               </p>
             </div>
           </div>

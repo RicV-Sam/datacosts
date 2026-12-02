@@ -24,7 +24,7 @@ export interface DealProviderProfile {
   hostNetwork: DealHostNetworkRelationship;
 }
 
-const CHECKED_AT = '2026-09-01';
+const CHECKED_AT = '2026-12-02';
 
 export const dealProviderProfiles = {
   airmobile: {
@@ -72,7 +72,7 @@ export const dealProviderProfiles = {
     hostNetwork: {
       status: 'not_confirmed',
       checkedAt: CHECKED_AT,
-      note: 'The current reviewed FNB pricing guide does not substantiate a host-network claim.'
+      note: 'The current pricing guide does not identify the host. The network description in FNB’s older FAQ is insufficient to confirm the present relationship.'
     }
   },
   'melon-mobile': {
@@ -84,8 +84,8 @@ export const dealProviderProfiles = {
       networkId: 'mtn',
       relationshipNote: 'Melon Mobile states that its service operates on the MTN network. This relationship does not imply identical coverage, speeds or service priority.',
       source: {
-        url: 'https://www.melonmobile.co.za/legal/30-day-free-trial-terms-and-conditions',
-        title: 'Melon Mobile 30-Day Free Trial terms',
+        url: 'https://www.melonmobile.co.za/personal/legal/terms-of-use',
+        title: 'Melon Mobile Terms of Use, section 1.2',
         checkedAt: CHECKED_AT,
         official: true
       }
@@ -104,7 +104,7 @@ export const dealProviderProfiles = {
     hostNetwork: {
       status: 'not_confirmed',
       checkedAt: CHECKED_AT,
-      note: 'The current reviewed prepaid-bundle source does not substantiate a host-network claim.'
+      note: 'Nedbank’s Connect terms refer to a network operator without naming it.'
     }
   },
   'standard-bank-connect': {
@@ -112,9 +112,15 @@ export const dealProviderProfiles = {
     name: 'Standard Bank Connect',
     kind: 'mvno',
     hostNetwork: {
-      status: 'not_confirmed',
-      checkedAt: CHECKED_AT,
-      note: 'The current reviewed SIM-plan source does not substantiate a host-network claim.'
+      status: 'confirmed',
+      networkId: 'mtn',
+      relationshipNote: 'Standard Bank identifies MTN as the network powering Standard Bank Connect.',
+      source: {
+        url: 'https://www.standardbank.co.za/southafrica/personal/products-and-services/ways-to-bank/self-service-banking/value-added-services',
+        title: 'Standard Bank Connect network information',
+        checkedAt: CHECKED_AT,
+        official: true
+      }
     }
   },
   telkom: {

@@ -20,16 +20,16 @@ const getReviewedOffersForSize = (size: (typeof TRACKED_DATA_SIZES_GB)[number]) 
 
 test('tracker supports future sizes while preserving immutable monthly history', () => {
   assert.deepEqual(TRACKED_DATA_SIZES_GB, [5, 10, 15, 20, 30, 50]);
-  assert.equal(monthlyDealHistory.length, 4);
-  assert.deepEqual(monthlyDealHistory.map((snapshot) => snapshot.month), ['2026-08', '2026-09', '2026-10', '2026-11']);
+  assert.equal(monthlyDealHistory.length, 5);
+  assert.deepEqual(monthlyDealHistory.map((snapshot) => snapshot.month), ['2026-08', '2026-09', '2026-10', '2026-11', '2026-12']);
   assert.equal(monthlyDealHistory[0].checkedAt, '2026-08-04');
   assert.equal(monthlyDealHistory[0].offers.length, 28);
   assert.ok(monthlyDealHistory[0].offers.every((offer) => !offer.paymentModel && !offer.commitment));
   assert.equal(monthlyDealHistory[1].checkedAt, '2026-09-01');
   assert.equal(monthlyDealHistory[1].offers.find((offer) => offer.id === 'standard-bank-connect-10gb-bundle-2026-09')?.priceZar, 399);
   assert.equal(monthlyDealHistory[1].offers.find((offer) => offer.id === 'melon-gigaday-30gb-2026-09')?.billing, 'once_off');
-  assert.equal(activeMonthlyDealSnapshot.month, '2026-11');
-  assert.equal(activeMonthlyDealSnapshot.offers.length, 26);
+  assert.equal(activeMonthlyDealSnapshot.month, '2026-12');
+  assert.equal(activeMonthlyDealSnapshot.offers.length, 21);
   assert.equal(reviewedSnapshot.month, '2026-10');
   assert.equal(reviewedSnapshot.checkedAt, '2026-10-02');
   assert.equal(reviewedSnapshot.offers.length, 28);

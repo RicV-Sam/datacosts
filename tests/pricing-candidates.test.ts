@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { bundles } from '../src/data';
 import { currentMonthlyDealSnapshot, getExpectedComparisonSizes, getCurrentOffersForSize, monthlyDealHistory } from '../src/data/monthlyDeals';
+import { december2026DealSnapshot } from '../src/data/monthlyDeals/history/2026-12';
+import { december2026ComparisonOffers } from '../src/data/comparisonOfferUpdates/2026-12-02';
 import { november2026DealSnapshot } from '../src/data/monthlyDeals/history/2026-11';
 import { november2026ComparisonOffers, november2026ExcludedRecordedBundleIds } from '../src/data/comparisonOfferUpdates/2026-11-01';
 import { buildComparisonOfferCatalog, getComparisonOfferCatalog } from '../src/utils/comparisonOfferCatalog';
@@ -15,13 +17,17 @@ const candidate = buildComparisonOfferCatalog({
   excludedRecordedBundleIds: november2026ExcludedRecordedBundleIds
 });
 
-test('the authorized November snapshot, supplement and exclusions are selected together', () => {
-  assert.equal(currentMonthlyDealSnapshot, november2026DealSnapshot);
+test('December selects the reviewed offers and omits the unresolved FNB and ordinary Standard Bank rows', () => {
+  assert.equal(currentMonthlyDealSnapshot, december2026DealSnapshot);
   assert.ok(monthlyDealHistory.includes(november2026DealSnapshot));
-  assert.deepEqual(getComparisonOfferCatalog(), candidate);
-  assert.ok(getComparisonOfferCatalog().every(offer => offer.source.checkedAt === '2026-11-01'));
+  const active = getComparisonOfferCatalog();
+  assert.deepEqual(active, [...december2026DealSnapshot.offers, ...december2026ComparisonOffers]);
+  assert.equal(active.length, 37);
+  assert.ok(active.every(offer => offer.source.checkedAt === '2026-12-02'));
+  assert.ok(active.every(offer => offer.providerId !== 'fnb-connect'));
+  assert.ok(active.every(offer => offer.providerId !== 'standard-bank-connect' || offer.allocation.anytimeGb !== 10));
   for (const size of [10, 20, 30] as const) {
-    assert.deepEqual(getCurrentOffersForSize(size), november2026DealSnapshot.offers.filter(offer => offer.comparisonSizesGb.includes(size)));
+    assert.deepEqual(getCurrentOffersForSize(size), december2026DealSnapshot.offers.filter(offer => offer.comparisonSizesGb.includes(size)));
   }
 });
 

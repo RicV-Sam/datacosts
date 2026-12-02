@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { calculateConsumedData, calculatePhoneOwnership, calculateUsageScenario, selectListedBundles, type ConsumptionInput, type SelectorPreferences } from '../src/utils/discoveryTools';
+import { november2026DealSnapshot } from '../src/data/monthlyDeals/history/2026-11';
 import { currentMonthlyDealSnapshot, type MonthlyDataDealOffer } from '../src/data/monthlyDeals';
 import { discoveryGuides } from '../src/data/discoveryGuides';
 import { getIndexableRoutes, getSitemapRoutes } from '../src/config/routeCatalog';
@@ -89,7 +90,8 @@ test('new guides have reachable catalogue routes and truthful publication chrono
 
 
 test('current conflicted FNB bundles are excluded while bank and official-source requirements remain enforced', () => {
-  const fnb = currentMonthlyDealSnapshot.offers.find(row => row.id === 'fnb-connect-standard-bundle-20gb-2026-11');
+  assert.ok(currentMonthlyDealSnapshot.offers.every(row => row.providerId !== 'fnb-connect'));
+  const fnb = november2026DealSnapshot.offers.find(row => row.id === 'fnb-connect-standard-bundle-20gb-2026-11');
   assert.ok(fnb);
   const reviewedNow = new Date('2026-11-01T23:00:00Z');
   const bankPrefs: SelectorPreferences = { ...prefs, banks: ['fnb-connect'] };
