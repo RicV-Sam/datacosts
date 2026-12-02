@@ -100,15 +100,17 @@ function buildOfferItem(offer: MonthlyDataDealOffer) {
 export function buildMonthlyDealItemListSchema(
   name: string,
   canonicalUrl: string,
-  offers: MonthlyDataDealOffer[]
+  offers: MonthlyDataDealOffer[],
+  now = new Date()
 ) {
+  const current = offers.filter(offer => hasCurrentOfferEvidence(offer, now));
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name,
     url: canonicalUrl,
-    numberOfItems: offers.filter(offer => hasCurrentOfferEvidence(offer)).length,
-    itemListElement: offers.filter(offer => hasCurrentOfferEvidence(offer)).map((offer, index) => ({
+    numberOfItems: current.length,
+    itemListElement: current.map((offer, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: buildOfferItem(offer)
@@ -119,15 +121,17 @@ export function buildMonthlyDealItemListSchema(
 export function buildMonthlyDealWinnerItemListSchema(
   name: string,
   canonicalUrl: string,
-  offers: MonthlyDataDealOffer[]
+  offers: MonthlyDataDealOffer[],
+  now = new Date()
 ) {
+  const current = offers.filter(offer => hasCurrentOfferEvidence(offer, now));
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name,
     url: canonicalUrl,
-    numberOfItems: offers.filter(offer => hasCurrentOfferEvidence(offer)).length,
-    itemListElement: offers.filter(offer => hasCurrentOfferEvidence(offer)).map((offer, index) => {
+    numberOfItems: current.length,
+    itemListElement: current.map((offer, index) => {
       const metrics = getDealOfferMetrics(offer);
       return {
         '@type': 'ListItem',

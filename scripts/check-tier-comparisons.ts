@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { load } from 'cheerio';
 import { comparisonGuideDefinitions } from '../src/data/comparisonGuides';
 import { getTierComparison, getTierTargetGb, hasCurrentOfferEvidence } from '../src/utils/tierComparison';
 import { getComparisonOfferCatalog } from '../src/utils/comparisonOfferCatalog';
 import { filterBundlesByMode, pickBestRowBundleForMode, CORE_NETWORKS, hasCurrentBundleEvidence } from '../src/utils/comparisonSelection';
-import { getExpectedComparisonSizes } from '../src/data/monthlyDeals';
+import { currentMonthlyDealSnapshot, getCurrentOffersForSize, getDealSizePath, getExpectedComparisonSizes, LAUNCHED_DEAL_SIZES_GB } from '../src/data/monthlyDeals';
+import { getDealAwards } from '../src/utils/monthlyDealRanking';
+import { formatIsoForDisplay } from '../src/seo/contentDates';
 import { assertSourceBackedItemList } from './lib/comparison-output';
 
 const checkOutput = process.argv.includes('--output');
@@ -43,4 +46,22 @@ for (const definition of Object.values(comparisonGuideDefinitions)) {
     }
   }
   console.log(`${definition.slug}: ${tier ? tier.offers.length : selected.length} source-checked rows${tier?.fallback ? ' (larger alternatives)' : ''}${checkOutput ? '; HTML and schema checked' : ''}`);
+}
+
+if (checkOutput) {
+  const reviewDate = new Date(currentMonthlyDealSnapshot.checkedAt);
+  for (const size of [null, ...LAUNCHED_DEAL_SIZES_GB]) {
+    const route = size === null ? '/best-data-deals-south-africa/' : getDealSizePath(size);
+    const $ = load(readFileSync(`dist${route}index.html`, 'utf8'));
+    const schemas = $('script[type="application/ld+json"]').map((_, el) => JSON.parse($(el).text())['@type']).get();
+    assert.ok(schemas.includes('Article') && schemas.includes('BreadcrumbList'), route);
+    assert.ok(!schemas.includes('ItemList'), `Saved tracker HTML must not advertise live prices: ${route}`);
+    const heading = size === null ? '#results-title' : '[aria-labelledby="quick-verdict-title"]';
+    assert.ok($(heading).text().includes(formatIsoForDisplay(reviewDate.toISOString())), `Missing date on saved verdict: ${route}`);
+    if (size !== null) {
+      const winner = getDealAwards(size, getCurrentOffersForSize(size), reviewDate).bestOverall;
+      if (winner) assert.ok($('#quick-verdict-title').text().includes(`${winner.providerName} was our best`), route);
+    }
+  }
+  console.log('Saved monthly tracker verdicts and structured data checked.');
 }

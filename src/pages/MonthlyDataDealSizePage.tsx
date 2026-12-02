@@ -19,6 +19,7 @@ import {
   type TrackedDataSizeGb
 } from '../data/monthlyDeals';
 import { getDealAwards, getDealOfferMetrics, sortDealsForDisplay } from '../utils/monthlyDealRanking';
+import { useMonthlyDealDate } from '../utils/useMonthlyDealDate';
 import { buildMonthlyDealArticleSchema, buildMonthlyDealItemListSchema } from '../utils/monthlyDealStructuredData';
 import { DEFAULT_OG_IMAGE_URL, toCanonicalUrl } from '../seo/siteConstants';
 import { formatIsoForDisplay, getRouteModifiedIso } from '../seo/contentDates';
@@ -63,11 +64,13 @@ export const MonthlyDataDealSizePage: React.FC<MonthlyDataDealSizePageProps> = (
   const canonicalPath = getDealSizePath(sizeGb);
   const canonicalUrl = toCanonicalUrl(canonicalPath);
   const pageTitle = `Best ${sizeGb}GB Data Deals in South Africa — ${currentMonthlyDealSnapshot.label}`;
-  const metaDescription = `Compare current ${sizeGb}GB-class South African mobile data offers by anytime data, restricted allocations, price, validity and eligibility using official provider sources.`;
+  const metaDescription = `Compare ${sizeGb}GB-class South African mobile data offers checked for ${currentMonthlyDealSnapshot.label}, including anytime data, price, validity and eligibility.`;
   const modifiedIso = getRouteModifiedIso(canonicalPath);
   const reviewedDisplay = formatIsoForDisplay(`${currentMonthlyDealSnapshot.checkedAt}T00:00:00.000Z`);
-  const offers = sortDealsForDisplay(sizeGb, getCurrentOffersForSize(sizeGb));
-  const awards = getDealAwards(sizeGb, offers);
+  const liveDate = useMonthlyDealDate();
+  const comparisonDate = liveDate ?? new Date(currentMonthlyDealSnapshot.checkedAt);
+  const offers = sortDealsForDisplay(sizeGb, getCurrentOffersForSize(sizeGb), comparisonDate);
+  const awards = getDealAwards(sizeGb, offers, comparisonDate);
   const winner = awards.bestOverall;
   const bestAnytimeValue = awards.bestAnytimeValue;
   const lowestAdvertised = awards.lowestAdvertisedPrice;
@@ -90,7 +93,8 @@ export const MonthlyDataDealSizePage: React.FC<MonthlyDataDealSizePageProps> = (
     dateModified: modifiedIso,
     sourceUrls: sourceOffers.map((offer) => offer.source.url)
   });
-  const itemListSchema = buildMonthlyDealItemListSchema(pageTitle, canonicalUrl, offers);
+  const itemListSchema = liveDate && buildMonthlyDealItemListSchema(pageTitle, canonicalUrl, offers, liveDate);
+  const awaitingReview = offers.length > 0 && itemListSchema?.numberOfItems === 0;
 
   return (
     <div className="min-h-screen bg-[#f4f7f3] pb-24 text-[#1a1c1c]">
@@ -110,7 +114,7 @@ export const MonthlyDataDealSizePage: React.FC<MonthlyDataDealSizePageProps> = (
         <meta name="twitter:image" content={DEFAULT_OG_IMAGE_URL} />
         <script type="application/ld+json">{JSON.stringify(buildBreadcrumbSchema(breadcrumbItems))}</script>
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
+        {itemListSchema && itemListSchema.numberOfItems > 0 && <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>}
       </Helmet>
 
       <a href="#deal-comparison" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-black focus:text-[#031636] focus:shadow-xl">
@@ -130,14 +134,14 @@ export const MonthlyDataDealSizePage: React.FC<MonthlyDataDealSizePageProps> = (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold text-[#dff9dc]">
               <span className="inline-flex items-center gap-2"><CalendarCheck className="h-4 w-4" aria-hidden="true" /> Checked {reviewedDisplay}</span>
               <span aria-hidden="true">•</span>
-              <span>{offers.length} current official offers reviewed</span>
+              <span>{offers.length} offers in this comparison</span>
             </div>
             <h1 className="mt-5 max-w-5xl text-4xl font-black tracking-[-0.04em] sm:text-5xl lg:text-6xl">
               Best {sizeGb}GB data deals in South Africa
               <span className="mt-2 block text-[#a0f399]">{currentMonthlyDealSnapshot.label}</span>
             </h1>
             <p className="mt-6 max-w-3xl text-lg font-medium leading-8 text-slate-200">
-              A practical comparison for people who want roughly {sizeGb}GB this month. Every restricted wallet and eligibility condition stays visible, so a split bundle cannot masquerade as {sizeGb}GB of general daytime data.
+              Compare what each price included at the review date. The table shows how much data you could use at any time and which allowances had restrictions.
             </p>
           </div>
         </header>
@@ -162,14 +166,14 @@ export const MonthlyDataDealSizePage: React.FC<MonthlyDataDealSizePageProps> = (
         <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14" aria-labelledby="quick-verdict-title">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(300px,0.7fr)]">
             <div className="border-l-4 border-[#166534] bg-white p-6 shadow-[0_14px_35px_rgba(3,22,54,0.07)] sm:p-8">
-              <p className="text-sm font-black uppercase tracking-[0.16em] text-[#166534]">Quick verdict</p>
+              <p className="text-sm font-black uppercase tracking-[0.16em] text-[#166534]">Comparison checked {reviewedDisplay}</p>
               <h2 id="quick-verdict-title" className="mt-3 text-3xl font-black tracking-tight text-[#031636]">
-                {winner ? `${winner.providerName} is our best overall ${sizeGb}GB pick` : 'No offer clears the genuine-anytime threshold'}
+                {winner ? `${winner.providerName} ${liveDate ? 'is' : 'was'} our best overall ${sizeGb}GB pick` : (awaitingReview ? 'Prices await a fresh review' : 'No offer clears the genuine-anytime threshold')}
               </h2>
               <p className="mt-4 text-base font-medium leading-7 text-slate-700">
                 {winner && winnerMetrics
-                  ? `${winner.offerName} provides ${winner.allocation.anytimeGb}GB of pooled anytime data for ${formatRand(winner.priceZar)}, or ${formatRand(winnerMetrics.costPerAnytimeGb ?? 0)} per anytime GB. ${restrictionCopy(winner, sizeGb)}`
-                  : `No current official row provides pooled monthly anytime data from ${sizeGb}GB up to, but not including, ${upperBoundGb}GB under the published ranking rules.`}
+                  ? `${winner.offerName} included ${winner.allocation.anytimeGb}GB of pooled anytime data for ${formatRand(winner.priceZar)}, or ${formatRand(winnerMetrics.costPerAnytimeGb ?? 0)} per anytime GB. ${restrictionCopy(winner, sizeGb)}`
+                  : (awaitingReview ? `The table retains the prices checked on ${reviewedDisplay}. Check the provider’s price before buying.` : `No qualifying offer had at least ${sizeGb}GB and under ${upperBoundGb}GB of pooled monthly anytime data.`)}
               </p>
               {winner ? (
                 <p className="mt-3 text-sm font-semibold leading-6 text-slate-600">
@@ -189,14 +193,14 @@ export const MonthlyDataDealSizePage: React.FC<MonthlyDataDealSizePageProps> = (
             </div>
 
             <aside className="bg-[#f4df9b] p-6 text-[#3b2b00] sm:p-8" aria-labelledby="headline-price-title">
-              <p className="text-sm font-black uppercase tracking-[0.16em]">Lowest advertised price</p>
+              <p className="text-sm font-black uppercase tracking-[0.16em]">Lowest advertised price · checked {reviewedDisplay}</p>
               <h2 id="headline-price-title" className="mt-3 text-2xl font-black tracking-tight">
                 {lowestAdvertised ? `${lowestAdvertised.providerName}: ${formatRand(lowestAdvertised.priceZar)}` : 'No eligible offer'}
               </h2>
               <p className="mt-4 text-sm font-semibold leading-6">
                 {lowestAdvertised && lowestMetrics
                   ? `${lowestAdvertised.advertisedDataLabel}. That works out to ${formatRand(lowestMetrics.costPerAdvertisedGb ?? 0)} per base advertised GB, excluding conditional bonus data; only ${lowestAdvertised.allocation.anytimeGb}GB is counted as pooled anytime data.`
-                  : 'No officially priced monthly offer reaches this advertised size in the current snapshot.'}
+                  : (awaitingReview ? 'A fresh provider price check is due.' : 'No eligible offer reached this advertised size in the comparison.')}
               </p>
             </aside>
           </div>
@@ -207,15 +211,16 @@ export const MonthlyDataDealSizePage: React.FC<MonthlyDataDealSizePageProps> = (
             <p className="text-sm font-black uppercase tracking-[0.16em] text-[#166534]">Like-for-like view</p>
             <h2 id="comparison-title" className="mt-2 text-3xl font-black tracking-tight text-[#031636] sm:text-4xl">{sizeGb}GB-class offer comparison</h2>
             <p className="mt-4 text-base font-medium leading-7 text-slate-700">
-              Rows marked “context only” are current and useful, but do not enter price awards because the validity, product bundle or restriction makes the price non-comparable. All R/anytime-GB calculations exclude night, streaming, social and daily-release wallets.
+              Prices below were checked on {reviewedDisplay}. Rows marked “context only” fall outside the award criteria. All R/anytime-GB calculations exclude night, streaming, social and daily-release wallets.
             </p>
           </div>
           <MonthlyDealComparison
             sizeGb={sizeGb}
             offers={offers}
-            bestOverallId={winner?.id}
-            bestAnytimeValueId={bestAnytimeValue?.id}
-            lowestAdvertisedId={lowestAdvertised?.id}
+            evidenceDate={comparisonDate}
+            bestOverallId={liveDate ? winner?.id : undefined}
+            bestAnytimeValueId={liveDate ? bestAnytimeValue?.id : undefined}
+            lowestAdvertisedId={liveDate ? lowestAdvertised?.id : undefined}
           />
           <p className="mt-4 text-xs font-semibold leading-5 text-slate-500">
             Prices and allocations were checked against the linked official sources on {reviewedDisplay}. Provider checkout terms can change without notice; recheck before paying.
@@ -308,14 +313,14 @@ export const MonthlyDataDealSizePage: React.FC<MonthlyDataDealSizePageProps> = (
             <div>
               <h2 className="text-3xl font-black tracking-tight text-[#031636]">Freshness and monthly history</h2>
               <p className="mt-5 text-base font-medium leading-7 text-slate-700">
-                This public URL stays evergreen. Each monthly review is stored as a separate internal snapshot, so updating September’s prices will not erase the August evidence. The visible month, checked date, source register and structured data all come from the same active snapshot.
+                Each monthly comparison keeps the prices and sources recorded on its review date. Offers qualify for a current ranking for fewer than 30 days after their source check.
               </p>
               <p className="mt-4 text-sm font-semibold leading-6 text-slate-600">
                 A provider may change a checkout price between reviews. If the price or eligibility shown here differs from the official checkout, use the provider’s current terms and tell DataCost so the next review can correct the record.
               </p>
             </div>
             <div className="bg-[#031636] p-6 text-white">
-              <h3 className="text-xl font-black">Current snapshot</h3>
+              <h3 className="text-xl font-black">{currentMonthlyDealSnapshot.label} comparison</h3>
               <dl className="mt-5 space-y-3 text-sm">
                 <div className="flex justify-between gap-4 border-b border-white/15 pb-3"><dt className="text-slate-300">Month</dt><dd className="font-black">{currentMonthlyDealSnapshot.label}</dd></div>
                 <div className="flex justify-between gap-4 border-b border-white/15 pb-3"><dt className="text-slate-300">Checked</dt><dd className="font-black">{reviewedDisplay}</dd></div>

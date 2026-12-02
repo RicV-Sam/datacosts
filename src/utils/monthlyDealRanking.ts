@@ -112,9 +112,10 @@ export function getDealAwards(
 
 export function sortDealsForDisplay(
   sizeGb: 2 | TrackedDataSizeGb,
-  offers: MonthlyDataDealOffer[]
+  offers: MonthlyDataDealOffer[],
+  now = new Date()
 ): MonthlyDataDealOffer[] {
-  const awards = getDealAwards(sizeGb, offers);
+  const awards = getDealAwards(sizeGb, offers, now);
   return [...offers].sort((left, right) => {
     const awardPriority = (offer: MonthlyDataDealOffer): number => {
       if (offer.id === awards.bestOverall?.id) return 0;

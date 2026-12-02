@@ -15,6 +15,8 @@ import {
   TRACKED_DATA_SIZES_GB
 } from '../data/monthlyDeals';
 import { getDealAwards, getDealOfferMetrics } from '../utils/monthlyDealRanking';
+import { hasCurrentOfferEvidence } from '../utils/comparisonEvidence';
+import { useMonthlyDealDate } from '../utils/useMonthlyDealDate';
 import { buildMonthlyDealArticleSchema, buildMonthlyDealWinnerItemListSchema } from '../utils/monthlyDealStructuredData';
 import { DEFAULT_OG_IMAGE_URL, toCanonicalUrl } from '../seo/siteConstants';
 import { formatIsoForDisplay, getRouteModifiedIso } from '../seo/contentDates';
@@ -38,9 +40,11 @@ export const MonthlyDataDealsHubPage: React.FC<MonthlyDataDealsHubPageProps> = (
   const canonicalUrl = toCanonicalUrl(canonicalPath);
   const pageTitle = `Best Data Deals in South Africa — ${currentMonthlyDealSnapshot.label}`;
   const metaDescription =
-    'Compare current South African 10GB, 20GB and 30GB mobile data deals using official sources, anytime-data costs, restrictions, validity and eligibility.';
+    `Compare South African 10GB, 20GB and 30GB mobile data deals checked for ${currentMonthlyDealSnapshot.label}, including anytime-data costs, restrictions, validity and eligibility.`;
   const modifiedIso = getRouteModifiedIso(canonicalPath);
   const reviewedDisplay = formatIsoForDisplay(`${currentMonthlyDealSnapshot.checkedAt}T00:00:00.000Z`);
+  const liveDate = useMonthlyDealDate();
+  const comparisonDate = liveDate ?? new Date(currentMonthlyDealSnapshot.checkedAt);
   const breadcrumbItems = [
     { label: 'Home', href: '/' },
     { label: 'Best data deals', href: canonicalPath }
@@ -48,8 +52,10 @@ export const MonthlyDataDealsHubPage: React.FC<MonthlyDataDealsHubPageProps> = (
 
   const launchedSummaries = LAUNCHED_DEAL_SIZES_GB.map((sizeGb) => {
     const offers = getCurrentOffersForSize(sizeGb);
-    const awards = getDealAwards(sizeGb, offers);
-    return { sizeGb, offers, awards };
+    const awards = getDealAwards(sizeGb, offers, comparisonDate);
+    const awaitingReview = liveDate !== null && offers.length > 0 &&
+      !offers.some(offer => hasCurrentOfferEvidence(offer, comparisonDate));
+    return { sizeGb, offers, awards, awaitingReview };
   });
   const winners = launchedSummaries
     .map((summary) => summary.awards.bestOverall)
@@ -64,10 +70,11 @@ export const MonthlyDataDealsHubPage: React.FC<MonthlyDataDealsHubPageProps> = (
     dateModified: modifiedIso,
     sourceUrls: uniqueSourceUrls
   });
-  const itemListSchema = buildMonthlyDealWinnerItemListSchema(
+  const itemListSchema = liveDate && winners.length > 0 && buildMonthlyDealWinnerItemListSchema(
     `DataCost ${currentMonthlyDealSnapshot.label} monthly deal winners`,
     canonicalUrl,
-    winners
+    winners,
+    liveDate
   );
 
   return (
@@ -88,7 +95,7 @@ export const MonthlyDataDealsHubPage: React.FC<MonthlyDataDealsHubPageProps> = (
         <meta name="twitter:image" content={DEFAULT_OG_IMAGE_URL} />
         <script type="application/ld+json">{JSON.stringify(buildBreadcrumbSchema(breadcrumbItems))}</script>
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
+        {itemListSchema && <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>}
       </Helmet>
 
       <a href="#monthly-deal-results" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-black focus:text-[#031636] focus:shadow-xl">
@@ -131,14 +138,14 @@ export const MonthlyDataDealsHubPage: React.FC<MonthlyDataDealsHubPageProps> = (
         <section id="monthly-deal-results" className="mx-auto max-w-6xl scroll-mt-8 px-4 py-12 sm:px-6 md:py-16" aria-labelledby="results-title">
           <div className="max-w-3xl">
             <p className="text-sm font-black uppercase tracking-[0.16em] text-[#166534]">Quick answer</p>
-            <h2 id="results-title" className="mt-2 text-3xl font-black tracking-tight text-[#031636] sm:text-4xl">This month’s genuine-anytime winners</h2>
+            <h2 id="results-title" className="mt-2 text-3xl font-black tracking-tight text-[#031636] sm:text-4xl">Anytime data comparison, checked {reviewedDisplay}</h2>
             <p className="mt-4 text-base font-medium leading-7 text-slate-700">
               These winners use the lowest monthly price among genuine pooled-anytime offers in each size band. Unit value is calculated separately, while split, night-only and daily-release offers remain clearly labelled.
             </p>
           </div>
 
           <div className="mt-8 divide-y divide-slate-200 border-y border-slate-300 bg-white">
-            {launchedSummaries.map(({ sizeGb, offers, awards }) => {
+            {launchedSummaries.map(({ sizeGb, offers, awards, awaitingReview }) => {
               const winner = awards.bestOverall;
               const metrics = winner ? getDealOfferMetrics(winner) : null;
               return (
@@ -146,9 +153,9 @@ export const MonthlyDataDealsHubPage: React.FC<MonthlyDataDealsHubPageProps> = (
                   <div className="text-3xl font-black tracking-tight text-[#031636]">{sizeGb}GB</div>
                   <div>
                     <h3 className="text-xl font-black text-[#031636]">{winner?.providerName ?? 'No verified winner'}</h3>
-                    <p className="mt-1 text-sm font-semibold leading-6 text-slate-600">{winner?.offerName ?? 'The current snapshot has no ranking-eligible offer.'}</p>
+                    <p className="mt-1 text-sm font-semibold leading-6 text-slate-600">{winner?.offerName ?? (awaitingReview ? 'Prices await a fresh review.' : 'No qualifying offer in this comparison.')}</p>
                     <p className="mt-2 text-xs font-bold uppercase tracking-wide text-slate-500">
-                      {offers.length} official offers reviewed · {winner ? (winner.accessTier === 'public' ? 'Open public access' : 'Eligibility rules apply') : 'No eligible winner'}
+                      {offers.length} offers in the {reviewedDisplay} comparison{winner && (winner.accessTier === 'public' ? ' · Open public access' : ' · Eligibility rules apply')}
                     </p>
                     {winner ? <SuperDataMigrationNotice offer={winner} /> : null}
                   </div>

@@ -200,6 +200,7 @@ export default defineConfig(({mode}) => {
       prerender({
         routes: prerenderRoutes,
         renderer: new PuppeteerRenderer({
+          inject: true,
           renderAfterDocumentEvent: 'render-event',
           maxConcurrentRoutes: 8,
           navigationOptions: {
