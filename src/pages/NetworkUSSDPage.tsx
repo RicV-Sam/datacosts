@@ -6,7 +6,7 @@ import { Footer } from '../components/Footer';
 import { MobileNav } from '../components/MobileNav';
 import { NavigateFunction, USSDEntry } from '../types';
 import { ussdRepository } from '../data/ussd';
-import { Copy, CheckCircle2, Phone, ArrowLeft, Search, HelpCircle } from 'lucide-react';
+import { Copy, CheckCircle2, Phone, ArrowDown, ArrowLeft, Search, HelpCircle } from 'lucide-react';
 import { copyUssdCodeToClipboard, toAnalyticsOperator, toUssdCodeType } from '../utils/tracking';
 import { registeredUssdCodeId } from '../seo/wp1AnalyticsRegistry';
 import { formatIsoForDisplay, getDefaultPublishedIso, getRouteModifiedIso } from '../seo/contentDates';
@@ -443,6 +443,12 @@ export const NetworkUSSDPage: React.FC<NetworkUSSDPageProps> = ({ networkSlug, o
         <header className="mb-10">
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-4 leading-[0.9]">{config.titlePrefix}</h1>
           <p className="text-lg text-slate-600 font-medium leading-relaxed max-w-3xl">{config.intro}</p>
+          {networkSlug === 'telkom' && (
+            <a href="#airtime-topup" className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-[#1b6d24] hover:underline">
+              Recharge an airtime voucher
+              <ArrowDown aria-hidden="true" className="h-4 w-4" />
+            </a>
+          )}
           <p className="text-xs text-slate-500 mt-3">Last updated: {lastUpdated}</p>
         </header>
 
@@ -600,7 +606,11 @@ export const NetworkUSSDPage: React.FC<NetworkUSSDPageProps> = ({ networkSlug, o
                       {entry.status === 'verified' ? 'Verified' : 'Needs live-SIM review'}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-600 mb-3">{entry.explanation}</p>
+                  <p className="text-sm text-slate-600 mb-3">
+                    {entry.id === 'ussd.telkom.recharge_voucher'
+                      ? 'In your phone’s dialler, type *188*, then the digits on your voucher, then #. Leave out spaces and press Call using your Telkom SIM.'
+                      : entry.explanation}
+                  </p>
                   <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-white px-4 py-3">
                     <code className="text-base font-black text-slate-900">{entry.code}</code>
                     <div className="flex items-center gap-2">
@@ -624,6 +634,13 @@ export const NetworkUSSDPage: React.FC<NetworkUSSDPageProps> = ({ networkSlug, o
                       ) : null}
                     </div>
                   </div>
+                  {entry.id === 'ussd.telkom.recharge_voucher' && (
+                    <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
+                      <p><strong>Prefer SMS?</strong> Send just the voucher PIN to <strong>188</strong> from your Telkom SIM.</p>
+                      <p>After recharging, dial <code className="font-bold">*188#</code> to check your balance.</p>
+                      <a href="https://www.telkom.co.za/help-guide" className="inline-block font-semibold text-[#1b6d24] underline underline-offset-2">Telkom’s recharge instructions</a>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
