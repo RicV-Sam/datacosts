@@ -458,7 +458,21 @@ const BlockRenderer: React.FC<{ block: FibreContentBlock }> = ({ block }) => {
       )}
 
       {block.type === 'table' && <StandardTable rows={block.rows} columns={block.columns} />}
+      {block.type === 'bullets' && block.sourceIds && (
+        <ul aria-label="Official sources" className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold text-[#1b6d24]">
+          {getFibreSourcesById(block.sourceIds).map((source) => (
+            <li key={source.id}><a href={source.url} className="underline underline-offset-2">{source.label}</a></li>
+          ))}
+        </ul>
+      )}
       {block.type === 'company-grid' && <CompanyGrid companyIds={block.companyIds} />}
+      {'links' in block && block.links && (
+        <ul className="mt-4 space-y-2 text-sm font-bold text-[#1b6d24]">
+          {block.links.map((link) => (
+            <li key={link.href}><a href={link.href} className="underline underline-offset-2">{link.label}</a></li>
+          ))}
+        </ul>
+      )}
       {block.type === 'price-table' && <PriceTable block={block} />}
       {block.type === 'speed-tool' && <SpeedChooser intro={block.intro} />}
       {block.type === 'cost-tool' && <CostCalculator intro={block.intro} />}
@@ -479,7 +493,7 @@ export const FibrePage: React.FC<FibrePageProps> = ({ slug, onNavigate, onScroll
   const shouldNoindex = noindexFibreRoutes.includes(page.path);
   const datePublishedIso = getDefaultPublishedIso();
   const dateModifiedIso = getRouteModifiedIso(page.path);
-  const lastReviewed = formatIsoForDisplay(dateModifiedIso);
+  const lastReviewed = formatIsoForDisplay(page.lastFullReviewIso ?? dateModifiedIso);
   const sourceLabels = getFibreSourcesById(page.sourceIds).map((source) => source.label).join(', ');
   const priceStatus = getFibrePriceSnapshotStatus();
   const priceCheckedLabel = formatIsoForDisplay(`${priceStatus.checkedAt}T00:00:00.000Z`);

@@ -26,7 +26,7 @@ const STATIC_ROUTE_MODIFIED_ISO: Record<string, string> = {
   // Material price/identity corrections and individual source dates in price tables.
   // Other fibre guides retain their existing dates; this is not a full source refresh.
   '/fibre/': '2026-11-01T00:00:00.000Z',
-  '/fibre/fibre-prices-south-africa/': '2026-11-01T00:00:00.000Z',
+  '/fibre/fibre-prices-south-africa/': '2026-12-02T00:00:00.000Z',
   '/fibre/cheapest-fibre-packages-south-africa/': '2026-11-01T00:00:00.000Z',
   '/fibre/prepaid-fibre-south-africa/': '2026-11-01T00:00:00.000Z',
   '/fibre/prepaid-fibre-vs-month-to-month-fibre/': '2026-11-01T00:00:00.000Z',
@@ -36,7 +36,7 @@ const STATIC_ROUTE_MODIFIED_ISO: Record<string, string> = {
   '/fibre/octotel-fibre-south-africa/': '2026-11-01T00:00:00.000Z',
   '/fibre/vuma-reach-prepaid-fibre-south-africa/': '2026-11-01T00:00:00.000Z',
   '/fibre/fibre-vs-lte-south-africa/': EDITORIAL_AUDIT_MODIFIED_ISO,
-  '/fibre/fibre-vs-rain-5g-south-africa/': EDITORIAL_AUDIT_MODIFIED_ISO,
+  '/fibre/fibre-vs-rain-5g-south-africa/': '2026-12-02T00:00:00.000Z',
   '/fibre/how-to-check-fibre-coverage-south-africa/': FIBRE_REVIEW_MODIFIED_ISO,
   '/fibre/fibre-installation-costs-south-africa/': FIBRE_REVIEW_MODIFIED_ISO,
   '/fibre/coverage-by-area/': FIBRE_REVIEW_MODIFIED_ISO,

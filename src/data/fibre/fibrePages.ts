@@ -27,6 +27,8 @@ export type FibreContentBlock =
       title: string;
       intro?: string;
       bullets: string[];
+      sourceIds?: string[];
+      links?: Array<Pick<FibreLink, 'href' | 'label'>>;
     }
   | {
       type: 'table';
@@ -35,6 +37,7 @@ export type FibreContentBlock =
       intro?: string;
       columns?: [string, string, string];
       rows: FibreTableRow[];
+      links?: Array<Pick<FibreLink, 'href' | 'label'>>;
     }
   | {
       type: 'callout';
@@ -92,6 +95,7 @@ export type FibrePageDefinition = {
   h1: string;
   intro: string;
   quickAnswer: string;
+  lastFullReviewIso?: string;
   summaryCards: Array<{ label: string; text: string }>;
   blocks: FibreContentBlock[];
   relatedLinks: FibreLink[];
@@ -472,6 +476,7 @@ export const fibrePages: FibrePageDefinition[] = [
     metaDescription:
       'Compare checked public fibre price examples in South Africa with speed, ISP, FNO, setup notes, source links and checked dates.',
     h1: 'Fibre Prices in South Africa: Checked Examples and What They Really Mean',
+    lastFullReviewIso: '2026-11-01T00:00:00.000Z',
     intro:
       'Fibre prices are not universal. The same ISP can show different packages depending on address, FNO, promotion and install status.',
     quickAnswer:
@@ -483,6 +488,20 @@ export const fibrePages: FibrePageDefinition[] = [
     ],
     sourceIds: ['webafrica-fibre', 'axxess-fibre', 'rsaweb-ftth', 'vox-fibre', 'afrihost-prepaid', 'mweb-openserve'],
     blocks: [
+      {
+        type: 'bullets',
+        id: 'first-fibre-payment',
+        title: 'Axxess Vuma Reach Prepaid: R399 for the first 30 days',
+        intro: 'At a qualifying address, the 20 Mbps download and 10 Mbps upload package costs R399 for the voucher + R0 for standard installation + R0 for connection. VAT is included. Checked 2 December 2026.',
+        bullets: [
+          'Pay R399 for one voucher before installation. The 30 days start when the line goes live.',
+          'The installed fibre box provides Wi-Fi. This example includes no separate router order or delivery charge.',
+          'Check the cable route before paying. Standard installation covers up to 30 m of fibre cable and 5 m of trenching. Extra work, such as crossing paving, may cost more. Ask for the amount at your address.',
+          'To keep the same speed for another 30 days, buy another R399 voucher. If you let it expire, service stops without a penalty. The monthly auto-renewing package has different billing.'
+        ],
+        sourceIds: ['axxess-reach-prepaid', 'axxess-reach-help', 'axxess-reach-terms'],
+        links: [{ href: '/methodology/', label: 'How DataCost checks prices' }]
+      },
       {
         type: 'callout',
         id: 'address-warning',
@@ -792,6 +811,7 @@ export const fibrePages: FibrePageDefinition[] = [
     metaDescription:
       'Compare fibre and Rain 5G-style home internet in South Africa by coverage, installation, signal, latency, stability, router placement and household use.',
     h1: 'Fibre vs Rain 5G in South Africa',
+    lastFullReviewIso: '2026-09-01T00:00:00.000Z',
     intro: 'Rain 5G-style wireless home internet can be a useful fibre alternative, especially where fibre is not installed.',
     quickAnswer: 'Compare exact-address availability, service terms and a local test. Fibre avoids radio-signal variability; Rain 5G can avoid fibre installation but is a best-effort wireless service whose coverage and speed depend on local conditions.',
     summaryCards: [
@@ -805,6 +825,10 @@ export const fibrePages: FibrePageDefinition[] = [
         type: 'table',
         id: 'compare-rain',
         title: 'Fibre vs Rain 5G-style wireless',
+        links: [
+          { href: '/fibre/fibre-prices-south-africa/#first-fibre-payment', label: 'See what a household pays to start prepaid fibre' },
+          { href: 'https://www.axxess.co.za/fibre/provider/vuma-reach', label: 'Check Vuma Reach coverage at your address with Axxess' }
+        ],
         rows: [
           { label: 'Installation', value: 'Different setup paths', note: 'Rain can avoid trenching or fibre installation if coverage and the supplied router are available.' },
           { label: 'Signal dependence', value: 'Wireless depends more on location', note: 'Router placement and tower load can change performance.' },

@@ -43,6 +43,24 @@ export const fibreSources: FibreSource[] = [
     note: 'Public fibre package examples, setup claims and address-check flow.'
   },
   {
+    id: 'axxess-reach-prepaid',
+    label: 'Axxess package prices',
+    url: 'https://www.axxess.co.za/fibre/provider/vuma-reach',
+    note: 'Select 20/10Mbps Vuma Reach Prepaid to see the voucher price and standard setup fees.'
+  },
+  {
+    id: 'axxess-reach-help',
+    label: 'Voucher and renewal rules',
+    url: 'https://help.axxess.co.za/knowledgebase.php?article=266',
+    note: 'Axxess explains activation, voucher expiry and the difference between prepaid and recurring billing.'
+  },
+  {
+    id: 'axxess-reach-terms',
+    label: 'Installation terms',
+    url: 'https://www.axxess.co.za/docs?tab=terms#tc-4',
+    note: 'The Vuma Reach section specifies included cabling, trenching and installed Wi-Fi equipment.'
+  },
+  {
     id: 'axxess-fibre',
     label: 'Axxess uncapped fibre',
     url: 'https://www.axxess.co.za/fibre/uncapped',

@@ -81,9 +81,12 @@ test('fibre comparisons cite current Rain evidence without declaring a universal
 
 test('materially revised comparison surfaces expose the current editorial review date', () => {
   assert.equal(getRouteModifiedIso('/fibre/'), '2026-11-01T00:00:00.000Z');
+  for (const slug of ['fibre-prices-south-africa', 'fibre-vs-rain-5g-south-africa']) {
+    assert.equal(getRouteModifiedIso(fibrePageBySlug[slug].path), '2026-12-02T00:00:00.000Z');
+  }
+  assert.equal(fibrePageBySlug['fibre-vs-rain-5g-south-africa'].lastFullReviewIso, '2026-09-01T00:00:00.000Z');
   for (const route of [
     '/fibre/fibre-vs-lte-south-africa/',
-    '/fibre/fibre-vs-rain-5g-south-africa/',
     '/guides/vodacom-vs-mtn-data-prices/',
     '/travel-sims-south-africa/'
   ]) {

@@ -88,3 +88,28 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@media (max-width: 639px) {
+  #compare-rain thead {
+    @apply sr-only;
+  }
+
+  #compare-rain table,
+  #compare-rain tbody,
+  #compare-rain tbody tr,
+  #compare-rain td {
+    display: block;
+  }
+
+  #compare-rain tbody tr {
+    padding: 0.875rem 1rem;
+  }
+
+  #compare-rain td {
+    padding: 0;
+  }
+
+  #compare-rain td + td {
+    margin-top: 0.25rem;
+  }
+}
