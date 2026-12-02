@@ -589,7 +589,12 @@ export const NetworkUSSDPage: React.FC<NetworkUSSDPageProps> = ({ networkSlug, o
         </section>
 
         {groupedByCategory.map((group) => (
-          <section key={group.categoryName} id={group.anchor} className="mb-10 bg-white border border-slate-100 rounded-3xl p-8 shadow-sm scroll-mt-32">
+          <section
+            key={group.categoryName}
+            id={group.anchor}
+            data-voucher-recharge={networkSlug === 'telkom' && group.anchor === 'airtime-topup' ? '' : undefined}
+            className="mb-10 bg-white border border-slate-100 rounded-3xl p-8 shadow-sm scroll-mt-32"
+          >
             <h2 className="text-2xl font-black tracking-tight mb-5">{group.categoryName}</h2>
             <div className="space-y-3">
               {group.entries.map((entry, index) => (

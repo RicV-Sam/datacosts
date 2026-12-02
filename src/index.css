@@ -4,6 +4,11 @@
   html {
     scroll-behavior: smooth;
   }
+
+  /* A long animated jump can stop short while the mobile page is still laying out. */
+  html:has([data-voucher-recharge]:target) {
+    scroll-behavior: auto;
+  }
   
   body {
     @apply antialiased text-slate-900 bg-slate-50 selection:bg-[#a0f399]/30;
