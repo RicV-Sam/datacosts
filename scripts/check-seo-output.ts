@@ -624,6 +624,24 @@ async function main(): Promise<void> {
     }
   }
 
+  for (const route of ['/network/mtn/', '/guides/cheapest-data-south-africa/']) {
+    const rendered = htmlByRoute.get(route);
+    if (!rendered || /MTN Weekly (?:500MB|1\.2GB)/.test(rendered.html)) {
+      pushError(errors, rendered?.filePath ?? path.join(DIST_DIR, route, 'index.html'),
+        `${route} must render without the retired MTN weekly bundle listings or markup`);
+    }
+  }
+  const mtnNetwork = htmlByRoute.get('/network/mtn/');
+  if (mtnNetwork && (!mtnNetwork.html.includes('3 December 2026') ||
+    !mtnNetwork.html.includes('https://www.mtn.co.za/home/terms-and-conditions/archives/content/mtn-internet-bundles-terms-and-conditions'))) {
+    pushError(errors, mtnNetwork.filePath, 'MTN network page must explain and source the weekly bundle retirement');
+  }
+  const oldMtnWeekly = htmlByRoute.get('/network/mtn/weekly-data/');
+  if (!oldMtnWeekly || !oldMtnWeekly.html.includes('content="0;url=/network/mtn/"')) {
+    pushError(errors, oldMtnWeekly?.filePath ?? path.join(DIST_DIR, 'network/mtn/weekly-data/index.html'),
+      'Retired MTN weekly comparison must redirect to the MTN network route');
+  }
+
   validateInternalLinkGraph(htmlByRoute, indexableRoutes, publicPaths, errors);
 
   const expectedSitemapRoutes = new Set(getSitemapRoutes().map(normalizeRoute));

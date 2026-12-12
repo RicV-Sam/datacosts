@@ -38,6 +38,7 @@ export const REDIRECT_ALIASES: RedirectAlias[] = [
     to: '/guides/cheap-night-data-south-africa/',
     label: 'Cheap Night Data South Africa'
   },
+  { from: '/network/mtn/weekly-data/', to: '/network/mtn/', label: 'MTN Data Prices' },
   { from: '/network/cell-c/weekly-data/', to: '/network/cell-c/', label: 'Cell C Data Prices' },
   {
     from: '/network/cell-c/night-data/',

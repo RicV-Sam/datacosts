@@ -566,6 +566,11 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
               ? 'The table lists the Rain home-internet plans in our source-checked data. These are different from Rain mobile products; check coverage and product-specific terms on Rain’s official site before choosing.'
               : 'We track publicly listed prepaid bundle pricing, USSD access routes and network-specific offer patterns in South Africa to compare real value, not just headline GB size.'}
           </p>
+          {networkSlug === 'mtn' && (
+            <p className="text-slate-600 font-medium leading-relaxed mb-5">
+              <a href="https://www.mtn.co.za/home/terms-and-conditions/archives/content/mtn-internet-bundles-terms-and-conditions" className="text-[#1b6d24] font-semibold hover:underline">MTN’s Internet Bundles terms (section 3.5)</a> confirm that the former 500MB (R50) and 1.2GB (R69) weekly anytime bundles stopped being available for new purchases on 3 December 2026. Check the MTN app or dial *136*2# to see the weekly offers available on your line before buying.
+            </p>
+          )}
           <div className="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className={`w-full text-left ${networkSlug === 'rain' ? 'min-w-[1200px]' : 'min-w-[760px]'}`}>
