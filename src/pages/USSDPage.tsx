@@ -116,7 +116,7 @@ function PleaseCallMeGuide() {
   const format = callbackFormats.find(({ name }) => name === selected)?.code;
 
   return (
-    <section id="please-call-me-codes" className="mb-8 scroll-mt-28 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+    <section id="please-call-me-codes" className="google-anno-skip mb-8 scroll-mt-28 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
       <h2 className="text-2xl font-black tracking-tight">Please Call Me codes</h2>
       <p className="mt-2 leading-relaxed text-slate-700">
         To ask someone to call you back, use the code for the SIM you’re sending from. In your phone’s dialler, replace <strong>number</strong> with the other person’s mobile number and press Call.
@@ -490,7 +490,8 @@ export const USSDPage: React.FC<USSDPageProps> = ({ onBack, onScrollTo, onNaviga
               </div>
             </article>
           ))}
-        </section>        <section className="mb-10 bg-white border border-slate-100 rounded-3xl p-8 shadow-sm">
+        </section>
+        <section className="mb-10 bg-white border border-slate-100 rounded-3xl p-8 shadow-sm">
           <h2 className="text-2xl font-black tracking-tight mb-6">Balance checks and next steps</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <Link to="/guides/how-to-check-data-balance/" className="rounded-2xl border border-slate-100 bg-slate-50 p-5 hover:border-[#1b6d24] transition-colors">
@@ -602,7 +603,8 @@ export const USSDPage: React.FC<USSDPageProps> = ({ onBack, onScrollTo, onNaviga
             </p>
             <Link to="/network/rain/" className="text-sm font-bold text-[#1b6d24] hover:underline">View Rain data prices and packages</Link>
           </section>
-        </section>        <section className="mb-10 bg-white border border-slate-100 rounded-3xl p-8 shadow-sm">
+        </section>
+        <section className="mb-10 bg-white border border-slate-100 rounded-3xl p-8 shadow-sm">
           <h2 className="text-2xl font-black tracking-tight mb-4">Search all available codes</h2>
           <div className="flex flex-wrap gap-2 mb-5">
             {(['All', ...MAJOR_NETWORKS.map((network) => network.name)] as Array<'All' | NetworkName>).map((network) => (
@@ -691,6 +693,7 @@ export const USSDPage: React.FC<USSDPageProps> = ({ onBack, onScrollTo, onNaviga
       </main>
 
       <Footer onScrollTo={onScrollTo} onNavigateTo={onNavigate} />
-      <MobileNav onScrollTo={onScrollTo} activeSection="ussd" />    </div>
+      <MobileNav onScrollTo={onScrollTo} activeSection="ussd" />
+    </div>
   );
 };

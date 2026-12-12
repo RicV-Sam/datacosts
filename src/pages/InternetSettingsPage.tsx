@@ -35,7 +35,7 @@ function SetupFinder() {
   const managedRain = provider.slug === 'rain' && device === 'router';
 
   return (
-    <section className="my-7 rounded-3xl border border-slate-200 bg-white shadow-sm" aria-label="Internet settings finder">
+    <section className="google-anno-skip my-7 rounded-3xl border border-slate-200 bg-white shadow-sm" aria-label="Internet settings finder">
       <div className="grid gap-5 p-5 sm:p-7">
         <fieldset>
           <legend className="mb-2 font-bold">Which network is your SIM on?</legend>

@@ -9,7 +9,7 @@ export function RainHomeWifi() {
   const reviewDate = new Date(checked).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
   return (
-    <section aria-labelledby="rain-wifi-prices" className="mb-10">
+    <section aria-labelledby="rain-wifi-prices" className="google-anno-skip mb-10">
       <h2 id="rain-wifi-prices" className="text-2xl font-black tracking-tight text-[#031636]">
         Rain 5G home WiFi prices
       </h2>

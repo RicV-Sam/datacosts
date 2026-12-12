@@ -48,7 +48,7 @@ export function NightDataChecker() {
   const unknown = network === 'other' || bundle === 'other';
 
   return (
-    <section id="night-data-checker" aria-labelledby="night-check-heading" className="mb-6 scroll-mt-32 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+    <section id="night-data-checker" aria-labelledby="night-check-heading" className="google-anno-skip mb-6 scroll-mt-32 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="night-check-heading" className="text-2xl font-black tracking-tight text-[#031636]">Can I use my night data now?</h2>
         {minute !== null && (
