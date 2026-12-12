@@ -45,6 +45,7 @@ const hubRelatedLinks = [
 
 const priorityFixPaths = [
   { label: 'Suspected SIM-swap fraud', href: '/fix/sim-swap-fraud-south-africa/', note: 'Urgent steps to protect your number, bank and accounts.' },
+  { label: 'Find internet settings for your SIM', href: '/guides/internet-settings-south-africa/', note: 'Choose your phone or router and check the setup method for your network.' },
   { label: '192.168.8.1 Huawei router login', href: '/fix/huawei-router-login-192-168-8-1/', note: 'Open the router admin page, find the correct password and fix login problems.' },
   { label: 'Cell C data not working', href: '/fix/cell-c-data-not-working/', note: 'Balance, APN, signal and account checks for Cell C mobile data.' },
   { label: 'Mobile data on but not working', href: '/fix/mobile-data-on-but-not-working/', note: 'Start here when the phone shows 4G/LTE/5G but pages will not load.' },
@@ -378,7 +379,7 @@ export const FixDetailPage: React.FC<FixDetailPageProps> = ({ onNavigate, onScro
     { label: page.title, href: routePath }
   ];
   const relatedFixPages = page.relatedFixSlugs.map((relatedSlug) => getFixPage(relatedSlug)).filter(Boolean) as FixPage[];
-  const relatedDataCostLinks = uniqueLinks([{ label: 'DataCost Fixes hub', href: '/fix/' }, ...page.relatedDataCostLinks]).slice(0, 7);
+  const relatedDataCostLinks = uniqueLinks([{ label: 'DataCost Fixes hub', href: '/fix/' }, ...page.relatedDataCostLinks]).slice(0, 8);
   const isGlobalGuide = page.scope === 'global';
 
   return (

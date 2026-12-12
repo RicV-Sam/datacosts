@@ -37,6 +37,7 @@ export type FibreContentBlock =
       intro?: string;
       columns?: [string, string, string];
       rows: FibreTableRow[];
+      sourceIds?: string[];
       links?: Array<Pick<FibreLink, 'href' | 'label'>>;
     }
   | {
@@ -109,6 +110,12 @@ const hubLink: FibreLink = {
   description: 'Start with the full DataCost fibre decision guide.'
 };
 
+const budgetFibreLink: FibreLink = {
+  href: '/fibre/cheapest-fibre-packages-south-africa/',
+  label: 'Compare the first payment and the next top-up',
+  description: 'See how much two consecutive fibre vouchers cost and what installation covers.'
+};
+
 const coreFibreLinks: FibreLink[] = [
   {
     href: '/fibre/how-fibre-internet-works-south-africa/',
@@ -160,8 +167,8 @@ const providerLinks: FibreLink[] = [
   },
   {
     href: '/fibre/frogfoot-fibre-south-africa/',
-    label: 'Frogfoot',
-    description: 'Frogfoot FTTH, Frogfoot Air and ISP ordering basics.'
+    label: 'Frogfoot coverage and packages',
+    description: 'Compare Wi-Fi-only Frogfoot Air with standard fibre before choosing an ISP.'
   },
   {
     href: '/fibre/octotel-fibre-south-africa/',
@@ -513,52 +520,63 @@ export const fibrePages: FibrePageDefinition[] = [
       { type: 'table', id: 'cost-parts', title: 'Costs to compare beyond monthly price', rows: costRows },
       standardSourceBlock(['webafrica-fibre', 'axxess-fibre', 'rsaweb-ftth', 'vox-fibre', 'afrihost-prepaid', 'mweb-openserve'])
     ],
-    relatedLinks: [hubLink, { href: '/fibre/cheapest-fibre-packages-south-africa/', label: 'Cheapest fibre packages', description: 'Sort examples by low monthly price without ignoring terms.' }, coreFibreLinks[4], coreFibreLinks[3]]
+    relatedLinks: [hubLink, budgetFibreLink, coreFibreLinks[4], coreFibreLinks[3], providerLinks[3]]
   }),
   page({
     slug: 'cheapest-fibre-packages-south-africa',
     path: '/fibre/cheapest-fibre-packages-south-africa/',
     kind: 'guide',
-    title: 'Cheapest Fibre Packages South Africa: Checked Examples',
+    title: 'Cheapest Fibre Packages in South Africa | First Bill and Top-Ups',
     metaDescription:
-      'Review low-cost fibre package examples in South Africa with price, speed, ISP, FNO, setup notes and address-specific warnings.',
-    h1: 'Cheapest Fibre Packages in South Africa: Checked Examples',
+      'Compare fibre packages up to R550, see what you pay for two Vuma Reach vouchers and check installation, router costs and coverage before ordering.',
+    h1: 'Cheapest fibre packages in South Africa',
     intro:
-      'The cheapest fibre deal is only useful if it is available at your address and the installation, router and cancellation terms make sense.',
+      'Which package fits your budget on installation day and when the next payment falls due? Start with the networks that serve your address.',
     quickAnswer:
-      'Start with low monthly examples, but do not choose only by price. Check the FNO, speed, upload speed, setup terms, router rules and cancellation exposure.',
+      'At selected addresses, Axxess listed 10/10 Mbps Vuma Reach for R199 on monthly billing or R249 for a prepaid voucher on 12 December 2026. The R199 headline assumes automatic renewal. Check which option your address qualifies for before budgeting for either.',
     summaryCards: [
-      { label: 'Lowest price', text: 'Often prepaid, entry-speed or area-specific.' },
-      { label: 'Best value', text: 'Usually balances speed, support and low hidden fees.' },
-      { label: 'Must verify', text: 'Exact address coverage and promotion expiry.' }
+      { label: 'Prepaid', text: 'Buy one voucher before installation. Service starts when the line goes live.' },
+      { label: 'Monthly', text: 'Ask for the first debit, any adjustment for a part month and the normal recurring amount.' },
+      { label: 'Setup', text: 'Check the proposed cable route. Extra work can change the amount due.' }
     ],
-    sourceIds: ['rsaweb-ftth', 'axxess-fibre', 'webafrica-fibre', 'vox-fibre', 'afrihost-prepaid'],
+    sourceIds: ['axxess-reach-prepaid', 'axxess-reach-help', 'axxess-reach-terms'],
     blocks: [
-      { type: 'price-table', id: 'cheap-prices', title: 'Lowest checked public examples', filter: { maxMonthlyPrice: 550 }, currentOnly: true, limit: 12 },
-      { type: 'table', id: 'real-cost', title: 'Real cost checklist', rows: costRows },
       {
-        type: 'callout',
-        id: 'clawback',
-        title: 'Free installation can still cost later',
-        body: 'Ask whether free installation, setup or router offers have minimum-stay or clawback conditions.',
-        tone: 'warning'
+        type: 'table',
+        id: 'first-payment',
+        title: 'What two Vuma Reach vouchers cost',
+        intro: 'Axxess prepaid examples checked on 12 December 2026, including VAT. The first payment assumes standard installation and connection at R0 and no extra equipment. Speeds show download then upload.',
+        columns: ['Line speed', 'First payment', 'Next voucher and total'],
+        rows: [
+          { label: '10/10 Mbps', value: 'R249 in selected areas', note: 'Another R249 brings the total to R498.' },
+          { label: '20/10 Mbps', value: 'R399', note: 'Another R399 brings the total to R798.' },
+          { label: '40/10 Mbps', value: 'R529', note: 'Another R529 brings the total to R1,058.' }
+        ],
+        links: [{ href: '/fibre/how-to-check-fibre-coverage-south-africa/', label: 'Check which fibre network serves your address' }]
       },
       {
         type: 'bullets',
-        id: 'cheap-red-flags',
-        title: 'Cheap fibre red flags',
+        id: 'voucher-terms',
+        title: 'Which speed is worth paying for?',
         bullets: [
-          'A price that applies only for the first month or first few months.',
-          'A low headline price without upload speed shown.',
-          'No clear answer on installation, activation or router return rules.',
-          'A package that is only available in selected prepaid or township coverage zones.',
-          'A cancellation fee that wipes out the first-month saving.'
-        ]
+          'Moving from 20/10 to 40/10 costs R130 more per voucher. You get twice the download speed but the same upload speed for video calls or cloud backups.',
+          'The installed fibre box provides Wi-Fi. Standard work covers up to 30 m of cable and 5 m of trenching. Ask for a separate quote if the route crosses paving.',
+          'Axxess describes a voucher as 30 days on its order page and one month in its terms. Check the exact expiry date in your account before timing your next purchase.',
+          'If you skip a top-up, the connection stops. Axxess says 90 days of inactivity ends the account. Switching between prepaid and monthly billing requires a new order.'
+        ],
+        sourceIds: ['axxess-reach-prepaid', 'axxess-reach-help', 'axxess-reach-terms']
       },
+      { type: 'price-table', id: 'cheap-prices', title: 'Other fibre examples up to R550', intro: 'This shortlist covers the checked offers below. Compare monthly plans with other monthly plans and check how long each prepaid top-up lasts. Installation and exit charges can change which quote costs less.', filter: { maxMonthlyPrice: 550 }, currentOnly: true, limit: 12 },
+      { type: 'table', id: 'real-cost', title: 'What to ask before accepting a quote', rows: costRows },
       { type: 'speed-tool', id: 'speed-tool', title: 'Check whether the cheap speed is enough', intro: 'A cheap 10-25 Mbps plan can be fine for light use but weak for busy homes.' },
-      standardSourceBlock(['rsaweb-ftth', 'axxess-fibre', 'webafrica-fibre', 'vox-fibre'])
+      standardSourceBlock(['axxess-reach-prepaid', 'axxess-reach-help', 'axxess-reach-terms'])
     ],
-    relatedLinks: [hubLink, coreFibreLinks[2], coreFibreLinks[4], { href: '/fibre/vuma-reach-prepaid-fibre-south-africa/', label: 'Vuma Reach prepaid', description: 'Understand low-cost prepaid fibre availability.' }]
+    faqs: [
+      { question: 'Can I get the lowest advertised fibre price at any address?', answer: 'Enter your full address and unit number with the provider. A network may cover your street but offer its entry package only in selected buildings or areas.' },
+      { question: 'Which quote is cheaper if one ISP charges for installation?', answer: 'Divide the extra setup fee by the monthly saving. If one quote saves R50 a month but costs R300 more upfront, the two cost the same after six full months. Include any exit or router fees before deciding.' },
+      { question: 'Does prepaid fibre renew automatically?', answer: 'Axxess sells separate Vuma Reach prepaid and monthly options. Buy another voucher to continue on prepaid. The monthly service renews automatically.' }
+    ],
+    relatedLinks: [hubLink, coreFibreLinks[2], coreFibreLinks[4], providerLinks[5], providerLinks[3]]
   }),
   page({
     slug: 'how-to-check-fibre-coverage-south-africa',
@@ -592,7 +610,7 @@ export const fibrePages: FibrePageDefinition[] = [
       },
       standardSourceBlock(['afrihost-fibre', 'webafrica-fibre', 'mweb-openserve', 'vumatel', 'frogfoot'])
     ],
-    relatedLinks: [hubLink, coreFibreLinks[1], coreFibreLinks[2], ...fallbackLinks]
+    relatedLinks: [hubLink, coreFibreLinks[1], coreFibreLinks[2], providerLinks[3], budgetFibreLink, ...fallbackLinks]
   }),
   page({
     slug: 'fibre-installation-costs-south-africa',
@@ -623,7 +641,8 @@ export const fibrePages: FibrePageDefinition[] = [
           'Who owns the router and ONT?',
           'What do I owe if I cancel after one, three or six months?',
           'Does moving house count as cancellation if the new address is not covered?'
-        ]
+        ],
+        links: [budgetFibreLink]
       },
       standardSourceBlock(['afrihost-fibre', 'webafrica-fibre', 'mweb-openserve'])
     ]
@@ -658,7 +677,7 @@ export const fibrePages: FibrePageDefinition[] = [
           { label: 'Router connected', value: 'ISP or customer', note: 'Test Wi-Fi and Ethernet before closing support ticket.' }
         ]
       },
-      { type: 'table', id: 'property-types', title: 'Property approval checklist', rows: coverageRows },
+      { type: 'table', id: 'property-types', title: 'Property approval checklist', rows: coverageRows, links: [providerLinks[3]] },
       standardSourceBlock(['frogfoot', 'mweb-openserve', 'afrihost-fibre'])
     ]
   }),
@@ -731,7 +750,8 @@ export const fibrePages: FibrePageDefinition[] = [
           { label: 'Prepaid fibre', value: 'Top up or pay upfront', note: 'Useful for control, but may have selected-area coverage.' },
           { label: 'Month-to-month fibre', value: 'Recurring monthly billing', note: 'Often more package choice, but may include cancellation rules.' },
           { label: 'LTE/5G fallback', value: 'Wireless router or SIM', note: 'Easier where fibre is absent, but signal and data policies matter.' }
-        ]
+        ],
+        links: [budgetFibreLink]
       },
       standardSourceBlock(['rsaweb-ftth', 'afrihost-prepaid', 'zoom-fibre', 'vumatel'])
     ],
@@ -915,22 +935,62 @@ export const fibrePages: FibrePageDefinition[] = [
     slug: 'frogfoot-fibre-south-africa',
     path: '/fibre/frogfoot-fibre-south-africa/',
     kind: 'provider',
-    title: 'Frogfoot Fibre South Africa: FTTH and Frogfoot Air',
+    title: 'Frogfoot Fibre Coverage and Packages | Air vs Standard Fibre',
     metaDescription:
-      'Understand Frogfoot fibre in South Africa, including FTTH, Frogfoot Air, ISP ordering, coverage, installation and checked package examples.',
-    h1: 'Frogfoot Fibre in South Africa',
-    intro: 'Frogfoot is an open-access fibre infrastructure provider with standard FTTH and Frogfoot Air in selected areas.',
-    quickAnswer: 'Frogfoot provides the infrastructure. You order through an ISP or approved flow, and availability depends on the exact coverage area.',
+      'Check Frogfoot coverage at your address, compare Air and standard home fibre prices, and find out which internet provider to contact for installation.',
+    h1: 'Frogfoot fibre coverage and packages in South Africa',
+    intro: 'Frogfoot runs the fibre network. Your internet service provider (ISP) sells the package, takes the order and helps with installation updates.',
+    quickAnswer: 'Check the exact house or flat on the Frogfoot map. If the line is live, look for both standard fibre and Frogfoot Air. Air provides Wi-Fi only. If you need a wired connection for a work PC or console, ask for standard fibre and a router with Ethernet ports.',
     summaryCards: [
-      { label: 'FTTH', text: 'Standard fibre-to-the-home where covered.' },
-      { label: 'Frogfoot Air', text: 'Entry Wi-Fi-only option in selected FTTH areas.' },
-      { label: 'Order path', text: 'ISP accepts the order and installation is scheduled once live.' }
+      { label: 'Planned', text: 'Frogfoot has identified the area. Wait for a build date before arranging a switch.' },
+      { label: 'Work in progress', text: 'The date on the map is an estimate. Keep your current connection until activation.' },
+      { label: 'Live', text: 'Confirm the unit number and package with your ISP. A live area can still require a home installation.' }
     ],
-    sourceIds: ['frogfoot', 'webafrica-fibre'],
+    sourceIds: ['frogfoot', 'frogfoot-faqs', 'frogfoot-air', 'axxess-frogfoot-air', 'axxess-frogfoot'],
     blocks: [
+      {
+        type: 'bullets',
+        id: 'frogfoot-address',
+        title: 'Check coverage for your home or complex',
+        bullets: [
+          'Choose home fibre on the coverage map, enter your street address and confirm the map pin is on your property.',
+          'For a flat, give the ISP your building name and unit number. Ask the managing agent whether the building has a fibre connection and if the installer needs permission to reach your unit.',
+          'If the result only shows standard fibre, check Air separately. Availability depends on the building and product.'
+        ],
+        sourceIds: ['frogfoot-coverage', 'frogfoot-air', 'frogfoot-faqs']
+      },
+      {
+        type: 'table',
+        id: 'air-vs-standard',
+        title: 'Frogfoot Air or standard fibre?',
+        intro: 'Two Axxess monthly examples checked on 12 December 2026. The ISP must confirm the service and price available at your address. Speeds show download then upload.',
+        columns: ['Package', 'Monthly price', 'Equipment and use'],
+        rows: [
+          { label: 'Air 25/10 Mbps', value: 'R459', note: 'The fibre box supplies Wi-Fi. You can use it without a separate ISP router.' },
+          { label: 'Standard 60/30 Mbps', value: 'R670', note: 'A separate router provides your home network. Check delivery charges and the number of wired ports.' }
+        ],
+        sourceIds: ['axxess-frogfoot-air', 'axxess-frogfoot']
+      },
+      {
+        type: 'bullets',
+        id: 'compare-quotes',
+        title: 'Compare two providers on the same line',
+        bullets: [
+          'In the examples above, the extra R211 a month buys three times the upload speed. If your family often backs up photos while someone works on a video call, include upload speed in your decision.',
+          'Ask each ISP to quote the same product and speed at your address. Match Air with Air and compare both upload and download rates on standard packages.',
+          'Request the amount due before activation, the first invoice and the normal monthly debit. Check whether installation, delivery or a loan router adds a fee if you cancel early.',
+          'Get the order reference from your ISP. Once it accepts the order and the zone is live, the installation team can arrange access.'
+        ],
+        links: [coreFibreLinks[4], budgetFibreLink]
+      },
+      { type: 'price-table', id: 'frogfoot-prices', title: 'Other Frogfoot provider examples', filter: { fnoIds: ['frogfoot'] }, currentOnly: true, limit: 6 },
       { type: 'company-grid', id: 'frogfoot-profile', title: 'Frogfoot role', companyIds: ['frogfoot'] },
-      { type: 'price-table', id: 'frogfoot-prices', title: 'Checked Frogfoot-related examples', filter: { fnoIds: ['frogfoot'] }, limit: 6 },
-      standardSourceBlock(['frogfoot', 'webafrica-fibre'])
+      standardSourceBlock(['frogfoot', 'frogfoot-faqs', 'frogfoot-air', 'axxess-frogfoot-air', 'axxess-frogfoot'])
+    ],
+    faqs: [
+      { question: 'Does Frogfoot Air need a fibre line?', answer: 'Yes. The line runs to a Wi-Fi gateway inside your home. Air describes how you connect devices to that gateway.' },
+      { question: 'Can I use an existing Frogfoot box when I move in?', answer: 'Tell the ISP that equipment is already installed and give it your exact unit number. Ask whether the line can be activated remotely and whether the previous service has been released.' },
+      { question: 'Who can check my installation date?', answer: 'Give your ISP the order reference. Ask whether the network is live, the order has been accepted and a visit has been booked. A planned rollout date is only an estimate.' }
     ],
     relatedLinks: [hubLink, coreFibreLinks[3], coreFibreLinks[2], coreFibreLinks[4]]
   }),
@@ -990,7 +1050,7 @@ export const fibrePages: FibrePageDefinition[] = [
       },
       standardSourceBlock(['rsaweb-ftth', 'vumatel'])
     ],
-    relatedLinks: [hubLink, { href: '/fibre/prepaid-fibre-south-africa/', label: 'Prepaid fibre guide', description: 'Compare prepaid fibre models and alternatives.' }, coreFibreLinks[2], coreFibreLinks[5]]
+    relatedLinks: [hubLink, { href: '/fibre/prepaid-fibre-south-africa/', label: 'Prepaid fibre guide', description: 'Compare prepaid fibre models and alternatives.' }, budgetFibreLink, coreFibreLinks[2], coreFibreLinks[5]]
   }),
   page({
     slug: 'coverage-by-area',

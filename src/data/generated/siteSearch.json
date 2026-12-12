@@ -166,13 +166,13 @@
   },
   {
     "path": "/data-problems/how-to-stop-airtime-disappearing-telkom/",
-    "title": "How to Stop Telkom Airtime Disappearing",
-    "description": "Stop Telkom airtime disappearing by checking subscriptions, fallback data, and recent deductions so you can block repeat charges before topping up again."
+    "title": "Where did my Telkom airtime go?",
+    "description": "Check whether a Telkom airtime drop came from Emergency Top Up repayment, mobile data or a content subscription. Follow the deduction in MyTelkom."
   },
   {
     "path": "/data-problems/why-is-my-data-disappearing-overnight-android/",
-    "title": "Why is my data disappearing overnight android",
-    "description": "Find why Android data disappears overnight, check background apps, sync, and updates, then stop hidden usage before another bundle drains by morning again."
+    "title": "Why does my Android data disappear overnight?",
+    "description": "Compare your mobile data balance and Android app usage before bed and in the morning. Check for backups, hotspot use, bundle expiry and a change of SIM."
   },
   {
     "path": "/data-problems/how-to-stop-wasp-charges-cell-c/",
@@ -181,8 +181,8 @@
   },
   {
     "path": "/data-problems/how-to-stop-wasp-charges-mtn/",
-    "title": "How to stop WASP charges MTN",
-    "description": "Stop MTN WASP charges by finding active subscriptions, cancelling premium services, and blocking repeat billing before airtime disappears again today."
+    "title": "How to stop WASP charges on MTN",
+    "description": "Dial *155# on the affected MTN SIM to manage content subscriptions. Check that cancellation worked and trace any charge that appears afterwards."
   },
   {
     "path": "/data-problems/how-to-stop-wasp-charges-telkom/",
@@ -206,8 +206,8 @@
   },
   {
     "path": "/data-problems/how-to-stop-apps-using-data-in-background-samsung/",
-    "title": "How to stop apps using data in background samsung",
-    "description": "Stop Samsung apps using data in background by limiting mobile data, sync, and app permissions so your bundle lasts longer between top-ups and renewals."
+    "title": "How to stop Samsung Galaxy apps using data in the background",
+    "description": "Restrict one Galaxy app, switch on Data saver or keep an app on Wi-Fi. Check what changed and restore important notifications if they stop arriving."
   },
   {
     "path": "/videos/",
@@ -346,8 +346,8 @@
   },
   {
     "path": "/guides/cheap-night-data-south-africa/",
-    "title": "Night Data South Africa 2026: Hours and Bundle Checks",
-    "description": "Compare MTN Night Express hours, night-only and split bundles, and the Vodacom Night Owl details to confirm before buying or scheduling downloads."
+    "title": "Night Data Times in South Africa | Live Bundle Checker",
+    "description": "Check whether your MTN, Vodacom, Telkom or Cell C night data window is open now. See start and stop times by bundle in South African time."
   },
   {
     "path": "/guides/vodacom-vs-mtn-data-prices/",
@@ -410,6 +410,12 @@
     "description": "Open this DataCost guide."
   },
   {
+    "path": "/guides/internet-settings-south-africa/",
+    "title": "Internet settings in South Africa | Phone and router APN help",
+    "description": "Find internet settings for MTN, Vodacom, Telkom, Cell C or Rain. Check which setup codes work, what to do if an SMS never arrives and when to use a router profile.",
+    "keywords": "MTN Vodacom Telkom Cell C Rain internet settings SMS APN Android iPhone router"
+  },
+  {
     "path": "/guides/check-router-sim-data-balance-and-recharge/",
     "title": "Check router SIM data balance and recharge",
     "description": "Open this DataCost guide."
@@ -461,8 +467,8 @@
   },
   {
     "path": "/fibre/cheapest-fibre-packages-south-africa/",
-    "title": "Cheapest Fibre Packages in South Africa: Checked Examples",
-    "description": "Review low-cost fibre package examples in South Africa with price, speed, ISP, FNO, setup notes and address-specific warnings."
+    "title": "Cheapest fibre packages in South Africa",
+    "description": "Compare fibre packages up to R550, see what you pay for two Vuma Reach vouchers and check installation, router costs and coverage before ordering."
   },
   {
     "path": "/fibre/how-to-check-fibre-coverage-south-africa/",
@@ -521,8 +527,8 @@
   },
   {
     "path": "/fibre/frogfoot-fibre-south-africa/",
-    "title": "Frogfoot Fibre in South Africa",
-    "description": "Understand Frogfoot fibre in South Africa, including FTTH, Frogfoot Air, ISP ordering, coverage, installation and checked package examples."
+    "title": "Frogfoot fibre coverage and packages in South Africa",
+    "description": "Check Frogfoot coverage at your address, compare Air and standard home fibre prices, and find out which internet provider to contact for installation."
   },
   {
     "path": "/fibre/octotel-fibre-south-africa/",
@@ -748,32 +754,38 @@
   {
     "path": "/fix/mobile-data-on-but-not-working/",
     "title": "Mobile data on but not working",
-    "description": "Mobile data on but not working: check likely causes, safe first steps, what to avoid, and when to contact official support in South Africa.",
-    "keywords": "Mobile data APN settings South Africa"
+    "description": "Your phone shows 4G or 5G but pages will not load. Check the active SIM, usable data, coverage and network settings before buying another bundle.",
+    "keywords": "Mobile data Dual SIM APN settings South Africa"
   },
   {
     "path": "/fix/phone-says-no-internet-south-africa/",
     "title": "Phone says no internet in South Africa",
-    "description": "Phone says no internet in South Africa: check likely causes, safe first steps, what to avoid, and when to contact official support in South Africa.",
-    "keywords": "Mobile data APN settings South Africa"
+    "description": "Find out why your phone says no internet. Test Wi-Fi and mobile data separately, compare another device and decide who to contact in South Africa.",
+    "keywords": "Wi-Fi No internet Android iPhone"
   },
   {
     "path": "/fix/mobile-hotspot-not-working-south-africa/",
     "title": "Mobile hotspot not working in South Africa",
-    "description": "Mobile hotspot not working in South Africa: check likely causes, safe first steps, what to avoid, and when to contact official support in South Africa.",
-    "keywords": "Mobile data APN settings South Africa"
+    "description": "Can’t see your hotspot, join it or get online? Check the sharing phone first, then fix Android or iPhone hotspot settings and test one device.",
+    "keywords": "Hotspot Tethering Android iPhone"
   },
   {
     "path": "/fix/whatsapp-not-working-on-mobile-data/",
     "title": "WhatsApp not working on mobile data",
-    "description": "WhatsApp not working on mobile data: check likely causes, safe first steps, what to avoid, and when to contact official support in South Africa.",
-    "keywords": "Mobile data APN settings South Africa"
+    "description": "WhatsApp works on Wi-Fi but messages stall on mobile data. Check your bundle, iPhone app access and Android background data before reinstalling.",
+    "keywords": "WhatsApp Mobile data Android iPhone"
   },
   {
     "path": "/fix/cannot-receive-otp-mobile-data/",
-    "title": "Cannot receive OTP on mobile data",
-    "description": "Cannot receive OTP on mobile data: check likely causes, safe first steps, what to avoid, and when to contact official support in South Africa.",
-    "keywords": "Mobile data APN settings South Africa"
+    "title": "OTP not received on your phone",
+    "description": "Missing a one-time password in South Africa? Check whether you need an SMS or an app approval, test the right SIM and recognise urgent fraud warnings.",
+    "keywords": "OTP SMS Banking app Dual SIM"
+  },
+  {
+    "path": "/fix/how-to-check-your-own-number-south-africa/",
+    "title": "How to check your own number in South Africa",
+    "description": "Find your own South African mobile number using Telkom and Vodacom codes, MTN or Cell C accounts and a second phone. Check the correct SIM before a top-up.",
+    "keywords": "Own number USSD Dual SIM MSISDN"
   },
   {
     "path": "/fix/vodacom-airtime-balance-check/",
@@ -828,12 +840,6 @@
     "title": "Cell C data balance check",
     "description": "Cell C data balance check: check likely causes, safe first steps, what to avoid, and when to contact official support in South Africa.",
     "keywords": "USSD Data balance Cell C South Africa"
-  },
-  {
-    "path": "/fix/how-to-check-your-own-number-south-africa/",
-    "title": "How to check your own number in South Africa",
-    "description": "How to check your own number in South Africa: check likely causes, safe first steps, what to avoid, and when to contact official support in South Africa.",
-    "keywords": "USSD South Africa Mobile data"
   },
   {
     "path": "/fix/stop-wasp-services-vodacom/",
@@ -1187,8 +1193,9 @@
   },
   {
     "path": "/network/rain/",
-    "title": "Rain data bundles and network guide",
-    "description": "Rain is different from the prepaid mobile networks in this comparison because it focuses on app- and web-managed monthly products instead of large prepaid USSD bundle menus. Current public families include unlimited home, rainOne Unlimited, unlimited mobile with LoopPhone, and the loop portable router, so compare the product family before treating a Rain price as a normal mobile-data bundle."
+    "title": "Rain WiFi packages and 5G home internet prices",
+    "description": "Compare home WiFi speeds, monthly prices, loan routers and rainOne Unlimited.",
+    "keywords": "Rain WiFi deals home wireless packages router"
   },
   {
     "path": "/network/vodacom/cheapest-1gb/",

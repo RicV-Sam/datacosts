@@ -74,6 +74,8 @@ const fixProblemLinks = [
 ];
 
 const priorityFixLinks = [
+  { href: '/guides/internet-settings-south-africa/', label: 'Find internet settings for a phone or router', description: 'Choose your network to see setup codes and APN guidance.' },
+  { href: '/guides/cheap-night-data-south-africa/#night-data-checker', label: 'Can I use my night data now?', description: 'Check your bundle against South African time.' },
   { href: '/fix/mobile-data-on-but-not-working/', label: 'Mobile data is on but not working', description: 'Start here when signal shows but apps will not load.' },
   { href: '/fix/vodacom-data-not-working/', label: 'Vodacom data not working', description: 'Check balance, APN, signal, and account status.' },
   { href: '/fix/mtn-data-not-working/', label: 'MTN data not working', description: 'Troubleshoot MTN mobile data before topping up again.' },
@@ -276,6 +278,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="mt-1 block text-xs text-slate-300">Decide when mobile data or fixed wireless is a good home fallback.</span>
             </a>
           </div>
+          <a href="/fibre/cheapest-fibre-packages-south-africa/" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-white underline underline-offset-4">Compare fibre installation, first payment and monthly costs</a>
         </section>
 
         <section className="mb-8 bg-white border border-slate-100 rounded-3xl p-4 md:p-6 shadow-sm">
@@ -433,13 +436,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           <p className="text-slate-700 leading-relaxed font-medium">
             We focus on practical next steps: compare prices, check USSD codes, and fix airtime or subscription problems quickly.
           </p>
-        </section>        <Scorecard />
+        </section>
+        <Scorecard />
 
         <Verdict />
       </main>
 
       <Footer onScrollTo={onScrollTo} onNavigateTo={onNavigate} />
-      <MobileNav onScrollTo={onScrollTo} activeSection={activeSection} />      <NetworkModal network={selectedNetwork} onClose={() => setSelectedNetwork(null)} />
+      <MobileNav onScrollTo={onScrollTo} activeSection={activeSection} />
+      <NetworkModal network={selectedNetwork} onClose={() => setSelectedNetwork(null)} />
     </div>
   );
 };

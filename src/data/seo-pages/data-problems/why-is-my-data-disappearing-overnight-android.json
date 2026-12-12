@@ -2,41 +2,40 @@
   "pageType": "problem-solver",
   "keyword": "why is my data disappearing overnight android",
   "slug": "data-problems/why-is-my-data-disappearing-overnight-android",
-  "pageTitle": "Why Android data disappears overnight",
-  "metaDescription": "Find why Android data disappears overnight, check background apps, sync, and updates, then stop hidden usage before another bundle drains by morning again.",
-  "h1": "Why is my data disappearing overnight android",
+  "pageTitle": "Why does my Android data disappear overnight?",
+  "metaDescription": "Compare your mobile data balance and Android app usage before bed and in the morning. Check for backups, hotspot use, bundle expiry and a change of SIM.",
+  "h1": "Why does my Android data disappear overnight?",
   "networks": [],
   "intentScore": 5,
-  "quickAnswer": "Start with the balance and app-usage readings from before bed and the following morning. Background transfers, backups, updates or a connected hotspot device are possibilities to check, not a diagnosis. A locked screen does not prove that mobile data was unused. Compare the same SIM and date range before changing a setting.",
+  "quickAnswer": "Before bed, record the data left on your SIM, the bundle expiry and Android’s mobile data total. Repeat before opening apps in the morning. If the phone total rose, check which apps used data. If the bundle fell while the phone total stayed flat, check expiry, the selected SIM and the operator’s usage record.",
   "causes": [
     {
-      "cause": "Apps can transfer data in the background",
-      "explanation": "Check recorded app usage rather than assuming that an idle screen means no network activity. Data Saver does not block every app or every transfer."
+      "cause": "A backup ran after bedtime",
+      "explanation": "A photo or file backup can continue with the screen locked. Check which items uploaded and whether the app could use mobile data for videos."
     },
     {
-      "cause": "Updates or photo backups may use mobile data",
-      "explanation": "Whether these transfers use mobile data depends on their own settings. Check Play Store update preferences and the backup controls in the app you use."
+      "cause": "Wi-Fi dropped or a hotspot stayed on",
+      "explanation": "A connected laptop can use the phone’s data. Some Galaxy devices can also switch to mobile data when Wi-Fi becomes unstable."
     },
     {
-      "cause": "Tethering or manufacturer-specific switching may be enabled",
-      "explanation": "A connected device may use your mobile connection. Some Galaxy models also offer Switch to mobile data when Wi-Fi is unstable; availability and wording vary."
+      "cause": "An update ran",
+      "explanation": "Check the app store’s update preferences. A Wi-Fi-only preference for one store does not tell you how another store or backup app handled its downloads."
     },
     {
-      "cause": "Bundle expiry and chargeable usage are different",
-      "explanation": "An expired allowance is not the same as data transferred by an app. Out-of-bundle airtime charging also depends on your operator, plan and consent settings."
+      "cause": "An allowance expired or changed",
+      "explanation": "A night allowance, promotional bundle or anytime balance can have its own expiry and usage rules. Check the specific balance that fell before adding the figures together."
     }
   ],
   "fixSteps": {
     "general": [
-      "Record the operator balance, bundle expiry, date and time before testing. On a dual-SIM phone, confirm which SIM supplies mobile data and which balance you are checking.",
-      "In Settings, search for mobile data usage and select the relevant period. On Pixel this is under Network & internet > SIMs > App data usage; other manufacturers use different labels.",
-      "Look at the apps with recorded mobile use and their foreground/background split where available. Compare the same period with the operator reading; different measurement methods mean a mismatch alone does not prove incorrect billing.",
-      "Try Data Saver or an app-specific background-data restriction for the activity you found. Review unrestricted-app exceptions and keep needed messaging or other essential services working; foreground activity can still use data.",
-      "In Google Play, review Settings > Network preferences > Auto-update apps and choose Wi-Fi-only updates if appropriate. Keep security updates maintained rather than permanently disabling all updates.",
-      "Review the backup app separately. Google Photos exposes mobile-data limits under Photos settings > Backup > Mobile data usage, including video and roaming controls. Choose the restriction your version provides.",
-      "Turn off hotspot or tethering when it is not needed. On supported Galaxy devices, inspect Intelligent Wi-Fi > Switch to mobile data and allowed app networks; do not assume those controls exist on every Android phone.",
-      "For a controlled comparison, note balances and counters before and after a period with mobile data switched off and trusted Wi-Fi available. Check account expiry or delayed records with the operator if the balance still changes; this observation alone does not establish a fault.",
-      "Ask the operator to confirm out-of-bundle consent and the relevant bundle rules separately from phone settings. Keep timestamps and an account reference if the explanation remains unclear."
+      "Before bed, save the time, network, bundle name, expiry and separate anytime, night and app-specific balances. Note your cash airtime in rand on its own line.",
+      "Check which SIM provides mobile data. On a Pixel, open Settings → Network & internet → SIMs → App data usage. On other Android phones, search Settings for mobile data usage. Record the date range, total and largest app readings.",
+      "Check whether a hotspot or tethered device is connected. Turn off sharing if nobody needs it. Record the change so that you know which conditions applied overnight.",
+      "In the morning, read the same counters before streaming or refreshing feeds. Check whether the date range reset at midnight. If it did, use a period covering both readings where possible or repeat on a night without a reset.",
+      "Subtract the evening phone reading from the morning reading. On the operator side, subtract the morning allowance from the evening allowance. Check which app increased most and inspect its background figure if available.",
+      "If Google Photos increased, open Photos settings → Backup → Mobile data usage. Review the daily limit and video backup setting. If Google Play increased, look under Settings → Network preferences → Auto-update apps for the Wi-Fi-only option.",
+      "If several apps increased, try Data Saver and review the unrestricted apps. Keep important messages working. For a single app, change its background permission and compare the next night under similar conditions.",
+      "If the phone recorded little usage, look for a bundle expiry or a separate transaction. For a further test, use trusted Wi-Fi with mobile data switched off if you can safely do so. Record both readings again and ask the operator about any unexplained change."
     ],
     "byNetwork": {
       "vodacom": [],
@@ -46,54 +45,52 @@
     }
   },
   "preventionTips": [
-    "Choose a phone data-warning period that matches the bundle period, while continuing to check the operator balance.",
-    "Review update, backup and unrestricted-app settings after changing phones or restoring settings.",
-    "Switch off tethering when finished and review the devices allowed to connect.",
-    "Keep before-and-after readings for the same SIM, balance category and time window; do not rely on a single unexplained balance screenshot."
+    "Keep automatic updates enabled over a suitable connection. Google notes that some critical security updates can still occur regardless of your preference.",
+    "Check the backup queue after recording a large video. Let it finish over trusted Wi-Fi if you want to avoid a large mobile upload.",
+    "Keep one pair of readings for a normal night. It gives you a useful comparison after a new app, phone or SIM change."
   ],
   "faqs": [
     {
-      "question": "Can Android use mobile data while the screen is locked?",
-      "answer": "Background activity is possible, depending on the app and settings. Check the recorded period and backup/update settings; the time of day alone does not identify the cause."
+      "question": "Can Android use mobile data with the screen locked?",
+      "answer": "Yes. Apps can sync, back up files or receive updates while you sleep. The change in each app’s counter helps identify which one to investigate."
     },
     {
-      "question": "Does Data Saver stop all mobile data?",
-      "answer": "No. Most background mobile activity is restricted, but active apps and apps allowed unrestricted access can still use it. Restrictions may also delay app activity."
+      "question": "Why did I lose anytime data when I still had night data?",
+      "answer": "Check the exact hours and eligible uses for your bundle. An upload can start before the night period or continue after it. Ask the network which allowance covered the session."
     },
     {
-      "question": "Does every Android phone have Wi-Fi Assist?",
-      "answer": "No universal Android control has that name. Samsung documents Switch to mobile data on supported Galaxy devices, with model and carrier differences. Use your own manufacturer’s instructions."
+      "question": "Does a drop with mobile data switched off prove a billing error?",
+      "answer": "No. Check the timestamp of earlier usage, bundle expiry and other devices on the account. Ask for the matching record if the balance is still unexplained."
+    },
+    {
+      "question": "Does every Android phone switch to data when Wi-Fi drops?",
+      "answer": "The setting varies. Some Galaxy phones offer Switch to mobile data under Intelligent Wi-Fi. Check your model before assuming that a weak connection triggered the change."
     }
   ],
   "internalLinks": [
     {
-      "anchorText": "Fix Why is my data disappearing Vodacom",
-      "url": "/data-problems/why-is-my-data-disappearing-vodacom",
-      "reason": "related topic, already in the registry",
+      "anchorText": "Check night data hours for your bundle",
+      "url": "/guides/cheap-night-data-south-africa/",
       "status": "live"
     },
     {
-      "anchorText": "Fix Why is my data disappearing MTN",
-      "url": "/data-problems/why-is-my-data-disappearing-mtn",
-      "reason": "related topic, already in the registry",
+      "anchorText": "Restrict background data on a Samsung Galaxy",
+      "url": "/data-problems/how-to-stop-apps-using-data-in-background-samsung/",
       "status": "live"
     },
     {
-      "anchorText": "Fix Why is my data disappearing Cell C",
-      "url": "/data-problems/why-is-my-data-disappearing-cell-c",
-      "reason": "related topic, already in the registry",
+      "anchorText": "Check which Android apps can use background data",
+      "url": "/data-problems/how-to-stop-background-data-usage-android/",
       "status": "live"
     },
     {
-      "anchorText": "Fix Why is my data disappearing Telkom",
-      "url": "/data-problems/why-is-my-data-disappearing-telkom",
-      "reason": "related topic, already in the registry",
+      "anchorText": "Check data expiry and rollover rules",
+      "url": "/guides/data-expiry-rollover-south-africa/",
       "status": "live"
     },
     {
-      "anchorText": "Fix How to stop data disappearing Vodacom",
-      "url": "/data-problems/how-to-stop-data-disappearing-vodacom",
-      "reason": "related topic, already in the registry",
+      "anchorText": "Trace a change in your Vodacom data balance",
+      "url": "/data-problems/how-to-stop-data-disappearing-vodacom/",
       "status": "live"
     }
   ],
@@ -107,22 +104,22 @@
     "FAQPage",
     "Article"
   ],
-  "lastReviewed": "2026-11-29",
-  "reviewDueDate": "2026-12-29",
+  "lastReviewed": "2026-12-12",
+  "reviewDueDate": "2027-01-11",
   "sourceNotes": [
-    "Reviewed against the official sources linked below on 29 November 2026. Their scope is explained beside each link; publicly available guidance does not establish the state of a private account.",
-    "Balance screenshots, phone counters and operator records answer different questions. Match the SIM, time period and balance category, and retain purchase, expiry or cancellation confirmations before drawing a conclusion.",
-    "App menus, manufacturer settings and operator product rules may change. No authenticated account, live SIM, personalised tariff, refund eligibility or complete transaction history was verified in this review."
+    "Google documents Android counters and app settings separately.",
+    "Pixel menu names vary on other phones. Samsung describes its own Wi-Fi switching options.",
+    "The figures in the overnight example are illustrative. Your operator can confirm the balance charged."
   ],
-  "uniqueValueSummary": "This overnight check starts with a narrow evidence window: the last reading before bed and the first reading in the morning. It separates a change in the operator balance from traffic recorded on the phone and a bundle reaching expiry. Those observations answer different questions. If an app shows a transfer during the same period, investigate its settings; if it does not, collect the operator record before deciding what happened. A controlled period with mobile data off can help organise the next support question, but cannot by itself prove an operator error or reconstruct earlier traffic. Keep the original screenshots before resetting counters or changing several settings, because those records are more useful than a fresh total with no starting point.",
-  "officialSupportContext": "DataCost cannot inspect your mobile account or determine which private app transfer or billing entry caused a balance change. Use the phone manufacturer for menu differences and the operator for bundle expiry, out-of-bundle consent and disputed records. Provide the SIM used for mobile data, the selected usage dates, starting and ending balance categories, and any relevant purchase or expiry message. Ask support to identify the account event rather than treating a phone counter as an invoice. Keep the reference and response; do not share passwords, one-time codes or private account screenshots publicly.",
+  "uniqueValueSummary": "At 22:00 you have 800 MB of anytime data left. At 06:30 you have 650 MB. That is a drop of 150 MB. If Android’s mobile total rose from 1,200 MB to 1,345 MB, the phone recorded 145 MB of traffic. A photo app that gained 140 MB is worth checking first. If the phone total barely moved, start with the bundle record instead.",
+  "officialSupportContext": "Ask the network which allowance changed and when it recorded the session or expiry. If a record appeared in the morning, ask when the usage actually took place. Phone and network measurements can differ. Keep the case reference and avoid sharing account screenshots, passwords or one-time codes in public.",
   "evidenceToCollect": [
-    "Starting and ending operator balances for the same SIM, with dates, times and separate anytime, night, app-specific and airtime categories.",
-    "The active bundle name, validity window, and whether the remaining balance is anytime, night, social, promo, app-specific, or airtime credit.",
-    "App or device usage for the same period, especially hotspot, video, app updates, cloud backups, streaming quality, and messaging media downloads.",
-    "Any SMS, in-app confirmation, USSD result, or support reference that proves a service was cancelled, bought, expired, blocked, or changed."
+    "Evening and morning times, balance categories and expiry messages for the same SIM.",
+    "The Android date range and the increase for each app you suspect. Keep the original readings before resetting any counter.",
+    "Whether Wi-Fi was available, which SIM was selected and which devices had access to the hotspot.",
+    "Any top-up, transfer, shared bundle activity or renewal that changed the starting allowance overnight."
   ],
-  "whenThisDoesNotApply": "These phone-side checks do not establish the rules for roaming, shared bundles, router-only SIMs, work-managed devices or every manufacturer’s Android version. If a device is managed by an employer, follow its policy before restricting essential apps. If you suspect an unauthorised account change, use the operator’s verified support route. Bundle expiry, delayed records and disputed charges require account evidence rather than a guaranteed phone-setting fix.",
+  "whenThisDoesNotApply": "A shared bundle can fall because another device used it. Check the other lines before relying on one Android phone’s counter. For a work-managed device, ask the administrator before turning off a required service. If only money disappeared, trace the rand deduction separately.",
   "indexingStatus": "index",
   "officialSources": [
     {

@@ -85,13 +85,15 @@ const assertRejected = (
   return result.diagnostic;
 };
 
-test('the private authority remains lookup-only and reconciles all 164 published subjects', () => {
+test('the private authority remains lookup-only and reconciles all 162 published subjects', () => {
   assert.deepEqual(Object.keys(subjectAuthority), ['resolveWp1EvidenceSubjectKind']);
   assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.mtn-5gb-data-price'), 'price');
   assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('uncommitted.subject'), null);
   assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.vodacom-night-owl-250mb-price'), null);
+  assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.mtn-weekly-500mb-data-price'), null);
+  assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.mtn-weekly-1-2gb-data-price'), null);
   const source = readFileSync(new URL('../src/data/wp1EvidenceSubjects.ts', import.meta.url), 'utf8');
-  assert.equal([...source.matchAll(/Object\.freeze\(\{"contentId":/g)].length, 164);
+  assert.equal([...source.matchAll(/Object\.freeze\(\{"contentId":/g)].length, 162);
   assert.equal(WP1_EVIDENCE_FINGERPRINT_PROJECTION_VERSION, 'wp1-release-a.6-projection-v1');
   assert.match(source, /CANONICAL_EVIDENCE_FINGERPRINT_PROJECTION_VERSION/);
 });

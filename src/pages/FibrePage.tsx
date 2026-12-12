@@ -29,7 +29,6 @@ import {
   getFibreCompaniesById,
   getFibrePriceCompanyName,
   getFibrePrices,
-  getFibrePriceSnapshotStatus,
   getFibreSourcesById,
   isFibrePriceFresh,
   getFreshFibrePrices,
@@ -63,7 +62,7 @@ const speedOptions = [
 
 const priorityFibrePaths = [
   { label: 'Fibre prices South Africa', href: '/fibre/fibre-prices-south-africa/', note: 'Checked public price examples and the costs to confirm before ordering.' },
-  { label: 'Cheapest fibre packages', href: '/fibre/cheapest-fibre-packages-south-africa/', note: 'Low-price examples with setup, router and cancellation caveats.' },
+  { label: 'Cheapest fibre packages', href: '/fibre/cheapest-fibre-packages-south-africa/', note: 'Compare first payments, top-ups and the cost of two consecutive vouchers.' },
   { label: 'Fibre installation process', href: '/fibre/fibre-installation-process-south-africa/', note: 'What happens between coverage check, order, installation and activation.' },
   { label: 'Prepaid fibre South Africa', href: '/fibre/prepaid-fibre-south-africa/', note: 'Voucher, top-up, expiry and area-limit checks before choosing prepaid fibre.' },
   { label: 'Fibre vs LTE/5G', href: '/fibre/fibre-vs-lte-south-africa/', note: 'When fixed fibre beats mobile-data fallback for home internet.' },
@@ -147,7 +146,16 @@ function buildFaqSchema(page: FibrePageDefinition) {
 
 const StandardTable: React.FC<{ rows: FibreTableRow[]; columns?: [string, string, string] }> = ({ rows, columns = ['Item', 'Use', 'Note'] }) => (
   <div className="overflow-hidden rounded-2xl border border-slate-100">
-    <table className="w-full text-left text-sm">
+    <dl className="divide-y divide-slate-200 bg-slate-50 text-sm sm:hidden">
+      {rows.map((row) => (
+        <div key={row.label} className="space-y-2 p-4">
+          <dt className="font-black text-slate-900"><span className="sr-only">{columns[0]} </span>{row.label}</dt>
+          <dd className="font-semibold text-slate-800"><span className="block text-xs text-slate-600">{columns[1]}</span>{row.value}</dd>
+          <dd className="leading-relaxed text-slate-700"><span className="block text-xs font-semibold text-slate-600">{columns[2]}</span>{row.note}</dd>
+        </div>
+      ))}
+    </dl>
+    <table className="hidden w-full text-left text-sm sm:table">
       <thead className="bg-slate-50 text-[10px] font-black uppercase tracking-widest text-slate-400">
         <tr>
           {columns.map((column) => (
@@ -245,20 +253,17 @@ const PriceTable: React.FC<{ block: Extract<FibreContentBlock, { type: 'price-ta
   const references = block.currentOnly ? [] : getFibrePrices(filter).filter((price) => !currentIds.has(price.id));
   const ordered = [...current, ...references];
   const prices = typeof block.limit === 'number' ? ordered.slice(0, block.limit) : ordered;
-  const status = getFibrePriceSnapshotStatus();
-  const tableCheckedAt = block.currentOnly && prices.length > 0
-    ? prices.reduce((oldest, price) => price.checkedAt < oldest ? price.checkedAt : oldest, prices[0].checkedAt)
-    : status.checkedAt;
-  const tableFresh = isFibrePriceFresh(tableCheckedAt);
-  const checkedLabel = formatIsoForDisplay(`${tableCheckedAt}T00:00:00.000Z`);
-
   if (prices.length === 0) {
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm font-medium leading-relaxed text-amber-900">
-        No checked price examples are available for this exact filter yet. Use the educational guidance on this page and confirm live prices with the provider.
+        No further packages currently meet the price and freshness checks for this table. Ask the provider for a quote at your address.
       </div>
     );
   }
+
+  const tableCheckedAt = prices.reduce((oldest, price) => price.checkedAt < oldest ? price.checkedAt : oldest, prices[0].checkedAt);
+  const tableFresh = isFibrePriceFresh(tableCheckedAt);
+  const checkedLabel = formatIsoForDisplay(`${tableCheckedAt}T00:00:00.000Z`);
 
   return (
     <div className="space-y-4">
@@ -458,7 +463,7 @@ const BlockRenderer: React.FC<{ block: FibreContentBlock }> = ({ block }) => {
       )}
 
       {block.type === 'table' && <StandardTable rows={block.rows} columns={block.columns} />}
-      {block.type === 'bullets' && block.sourceIds && (
+      {(block.type === 'bullets' || block.type === 'table') && block.sourceIds && (
         <ul aria-label="Official sources" className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold text-[#1b6d24]">
           {getFibreSourcesById(block.sourceIds).map((source) => (
             <li key={source.id}><a href={source.url} className="underline underline-offset-2">{source.label}</a></li>
@@ -495,8 +500,6 @@ export const FibrePage: React.FC<FibrePageProps> = ({ slug, onNavigate, onScroll
   const dateModifiedIso = getRouteModifiedIso(page.path);
   const lastReviewed = formatIsoForDisplay(page.lastFullReviewIso ?? dateModifiedIso);
   const sourceLabels = getFibreSourcesById(page.sourceIds).map((source) => source.label).join(', ');
-  const priceStatus = getFibrePriceSnapshotStatus();
-  const priceCheckedLabel = formatIsoForDisplay(`${priceStatus.checkedAt}T00:00:00.000Z`);
   const breadcrumbItems = [
     { label: 'Home', href: '/' },
     { label: 'Fibre', href: '/fibre/' },
@@ -562,7 +565,7 @@ export const FibrePage: React.FC<FibrePageProps> = ({ slug, onNavigate, onScroll
               <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-[#1b6d24]">Common fibre searches</p>
               <h2 className="text-2xl font-black tracking-tight text-[#031636]">Start with these fibre decisions</h2>
               <p className="mt-2 text-sm font-medium leading-relaxed text-slate-700">
-                These links surface the fibre pages Google has discovered but not consistently crawled yet: pricing, installation, prepaid fibre, LTE comparison and major network-operator explainers.
+                Check the first bill, choose between prepaid and monthly service, or see what happens when an installer visits your home.
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
@@ -596,7 +599,7 @@ export const FibrePage: React.FC<FibrePageProps> = ({ slug, onNavigate, onScroll
 
         <TrustPanel
           lastReviewed={lastReviewed}
-          sources={`${sourceLabels}. Price examples checked ${priceCheckedLabel}; final fibre availability and pricing must be confirmed by exact address.`}
+          sources={`${sourceLabels}. See the date beside each price example and confirm the final quote for your exact address.`}
           className="mb-10"
         />
 

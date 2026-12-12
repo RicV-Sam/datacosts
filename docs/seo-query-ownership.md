@@ -1,6 +1,6 @@
 # DataCost SEO Query Ownership
 
-Last updated: 2026-07-16
+Last updated: 2026-12-12
 
 This map records which existing page should own each high-impression query cluster from the June 2026 CTR and intent cleanup sprint. Use it before editing USSD, balance, network, or troubleshooting pages so internal links reinforce the intended primary page instead of creating cannibalisation.
 
@@ -22,7 +22,16 @@ This map records which existing page should own each high-impression query clust
 Do not consolidate, noindex, or canonicalize the weak `/fix/` balance pages until at least one more 28-day GSC window shows whether the troubleshooting repositioning helped.
 
 
-## Android troubleshooting ownership — 22 October 2026
+## Settings, night data and callback codes - 12 December 2026
+
+| Query intent | Primary page | Supporting page behaviour |
+| --- | --- | --- |
+| Find internet settings by SIM and device or recover a missing setup SMS | `/guides/internet-settings-south-africa/` | Network APN guides keep their manual settings and troubleshooting steps. Link to the finder when the device or setup method is uncertain. |
+| Check whether a specific night bundle can be used now | `/guides/cheap-night-data-south-africa/#night-data-checker` | Point time questions to the checker and retain the full terms and comparisons on the same page. |
+| Send a Please Call Me using the right SIM | `/ussd-codes-south-africa/#please-call-me-codes` | Keep network-specific code lists on the operator pages. Use the selector for cross-network questions. |
+| Compare Rain home WiFi packages and installation requirements | `/network/rain/` | Keep service faults and device setup on the Rain troubleshooting guides. |
+
+## Android troubleshooting ownership - 22 October 2026
 
 | Query intent | Primary page | Supporting page behavior |
 | --- | --- | --- |

@@ -97,6 +97,64 @@ function canDialEntry(entry: USSDEntry): boolean {
   return entry.status === 'verified' && entry.dialable === true && isDialable(entry.code);
 }
 
+const callbackSources: Record<NetworkName, string> = {
+  MTN: 'https://www.mtn.co.za/home/help/content/ussd-codes',
+  Vodacom: 'https://now.vodacom.co.za/do-it-yourself/the-most-useful-ussd-codes-for-vodacom-users/',
+  Telkom: 'https://www.telkom.co.za/help-guide',
+  'Cell C': 'https://www.cellc.co.za/cellc/connectforfree-info'
+};
+
+const callbackFormats = MAJOR_NETWORKS.map(({ name }) => ({
+  name,
+  code: ussdRepository.find((entry) =>
+    entry.network === name && entry.id.endsWith('.please_call_me') && entry.status === 'verified'
+  )?.code
+}));
+
+function PleaseCallMeGuide() {
+  const [selected, setSelected] = useState<NetworkName>('MTN');
+  const format = callbackFormats.find(({ name }) => name === selected)?.code;
+
+  return (
+    <section id="please-call-me-codes" className="mb-8 scroll-mt-28 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+      <h2 className="text-2xl font-black tracking-tight">Please Call Me codes</h2>
+      <p className="mt-2 leading-relaxed text-slate-700">
+        To ask someone to call you back, use the code for the SIM you’re sending from. In your phone’s dialler, replace <strong>number</strong> with the other person’s mobile number and press Call.
+      </p>
+      <fieldset className="mt-4">
+        <legend className="mb-2 text-sm font-bold">Choose your SIM to see an example</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {callbackFormats.map(({ name, code }) => (
+            <label key={name} className={`flex min-h-12 cursor-pointer flex-wrap items-center gap-x-2 rounded-xl border px-3 py-2 text-sm ${selected === name ? 'border-[#1b6d24] bg-green-50' : 'border-slate-200'}`}>
+              <input type="radio" name="callback-network" value={name} checked={selected === name} onChange={() => setSelected(name)} className="size-4 accent-[#1b6d24]" />
+              <span className="font-bold">{name}</span>
+              <code className="ml-auto font-bold">{code ?? 'Ask your network'}</code>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="mt-4 rounded-xl bg-slate-100 p-4 leading-relaxed" aria-live="polite" aria-atomic="true">
+        {format ? (
+          <p>
+            <strong>{selected} example</strong> · For a number starting with 082, dial <code className="break-all font-bold">{format.replace('number', '082XXXXXXX')}</code>. Replace the seven Xs with the remaining digits.
+          </p>
+        ) : <p>Check the current callback format with {selected}.</p>}
+      </div>
+      <h3 className="mt-4 font-bold">Did the request fail?</h3>
+      <p className="mt-1 text-sm leading-relaxed text-slate-700">
+        On a dual SIM phone, check which SIM made the request. Remove spaces, check both stars and the final #, then try again. On MTN, you can also dial <strong>*121#</strong> for the CallBack menu. If your network reports a daily limit, wait until you can send another request.
+      </p>
+      <p className="mt-4 text-sm">
+        <Link to="/save-ussd-codes/" className="font-bold text-[#1b6d24] underline underline-offset-4">Copy or save your network’s USSD codes</Link> for later. Choose your network in the tool to get the blank Please Call Me format.
+      </p>
+      <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
+        <span>Callback formats checked on 12 December 2026</span>
+        {callbackFormats.map(({ name }) => <a key={name} className="font-semibold underline underline-offset-2" href={callbackSources[name]}>{name}</a>)}
+      </p>
+    </section>
+  );
+}
+
 export const USSDPage: React.FC<USSDPageProps> = ({ onBack, onScrollTo, onNavigate }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeNetwork, setActiveNetwork] = useState<'All' | NetworkName>('All');
@@ -196,17 +254,6 @@ export const USSDPage: React.FC<USSDPageProps> = ({ onBack, onScrollTo, onNaviga
       }))
     },
     {
-      id: 'please-call-me-codes',
-      title: 'Please call me codes',
-      description: 'These are commonly used callback formats. If a format fails, use the operator menu or support path instead of guessing.',
-      items: [
-        { network: 'Vodacom', code: '*140*number#' },
-        { network: 'MTN', code: '*121*number#' },
-        { network: 'Telkom', code: '*140*number#' },
-        { network: 'Cell C', code: '*111*number#' }
-      ]
-    },
-    {
       id: 'airtime-advance-codes',
       title: 'Airtime advance codes',
       description: 'Borrow airtime routes vary more by operator and eligibility, so these entries stay conservative unless the shortcut is clearly verified.',
@@ -298,7 +345,7 @@ export const USSDPage: React.FC<USSDPageProps> = ({ onBack, onScrollTo, onNaviga
             <span className="text-[#1b6d24]">USSD Codes South Africa</span>: MTN, Vodacom, Telkom and Cell C
           </h1>
           <p className="text-lg text-slate-600 font-medium leading-relaxed max-w-3xl">
-            Start here if you need MTN USSD guidance, verified Please Call Me formats, Telkom USSD codes, Vodacom balance routes, or Cell C balance checks. This hub gives the quick cross-network answer first, then links to the dedicated operator pages when the search is network-specific.
+            Check your balance, buy data or send a <a href="#please-call-me-codes" className="font-bold text-[#1b6d24] underline underline-offset-4">Please Call Me</a>. Choose the network of the SIM you’re using.
           </p>
           <p className="text-xs text-slate-500 mt-3">Last updated: {lastUpdated}</p>
         </header>
@@ -336,8 +383,10 @@ export const USSDPage: React.FC<USSDPageProps> = ({ onBack, onScrollTo, onNaviga
           </div>
         </section>
 
+        <PleaseCallMeGuide />
+
         <TrustPanel
-          lastReviewed={lastUpdated}
+          lastReviewed="2 October 2026 (full directory)"
           sources="Operator USSD menus, public support pages, and in-page conservative notes where direct shortcuts can vary by SIM or tariff."
           className="mb-10"
         />
@@ -375,7 +424,7 @@ export const USSDPage: React.FC<USSDPageProps> = ({ onBack, onScrollTo, onNaviga
         <section className="mb-10 bg-white border border-slate-100 rounded-3xl p-8 shadow-sm">
           <h2 className="text-2xl font-black tracking-tight mb-4">Quick Answer</h2>
           <p className="text-slate-700 leading-relaxed">
-            Common balance shortcuts are <strong>MTN *136#</strong>, <strong>Vodacom *136#</strong>, <strong>Telkom *188#</strong>, and <strong>Cell C *101#</strong>. MTN now publishes <strong>*121*number#</strong> for CallBack requests; use the <Link to="/mtn-ussd-codes/" className="font-semibold text-[#1b6d24] hover:underline">MTN USSD page</Link> for the current menu fallback and the still-withheld own-number shortcut. Use this hub for cross-network comparison, then jump to <Link to="/telkom-ussd-codes/" className="font-semibold text-[#1b6d24] hover:underline">Telkom USSD codes</Link> or <Link to="/cell-c-ussd-codes/" className="font-semibold text-[#1b6d24] hover:underline">how to check Cell C balance</Link> when the intent becomes network-specific.
+            Common balance shortcuts are <strong>MTN *136#</strong>, <strong>Vodacom *136#</strong>, <strong>Telkom *188#</strong> and <strong>Cell C *101#</strong>. For more options, see <Link to="/mtn-ussd-codes/" className="font-semibold text-[#1b6d24] hover:underline">MTN USSD codes</Link>, <Link to="/telkom-ussd-codes/" className="font-semibold text-[#1b6d24] hover:underline">Telkom USSD codes</Link> or <Link to="/cell-c-ussd-codes/" className="font-semibold text-[#1b6d24] hover:underline">how to check Cell C balance</Link>.
           </p>
           <p className="mt-3 text-sm text-slate-600 leading-relaxed">
             For network-price or bundle intent instead of code lookup, go to the <Link to="/network/vodacom/" className="font-semibold text-[#1b6d24] hover:underline">Vodacom data prices page</Link>. If your query is <Link to="/guides/how-to-check-vodacom-airtime-balance/" className="font-semibold text-[#1b6d24] hover:underline">how to check balance on Vodacom</Link>, use the dedicated guide. For broader prepaid pricing research, open the <Link to="/guides/cheapest-data-south-africa/" className="font-semibold text-[#1b6d24] hover:underline">cheapest data comparison guide</Link>.

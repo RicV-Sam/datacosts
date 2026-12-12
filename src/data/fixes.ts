@@ -1,3 +1,5 @@
+import { settingsRoute } from './internetSettings';
+
 export type FixCluster = 'mobile-data' | 'ussd' | 'prepaid-electricity' | 'tv-decoder' | 'lte-router' | 'sim-security';
 
 export type FixLink = {
@@ -135,6 +137,11 @@ const networkLinks: Record<string, FixLink[]> = {
     { label: 'Network pages', href: '/network/' },
     { label: 'Best monthly data deals', href: '/guides/best-monthly-data-deals-south-africa/' }
   ]
+};
+
+const internetSettingsLink: FixLink = {
+  label: 'Find internet settings for your phone or router',
+  href: settingsRoute
 };
 
 const commonMobileLinks: FixLink[] = [
@@ -307,7 +314,7 @@ function apnPage(provider: string, slug: string): FixPage {
       'mobile-data-on-but-not-working',
       'lte-router-apn-settings-south-africa'
     ],
-    relatedDataCostLinks: [...(networkLinks[provider] || []), ...commonMobileLinks]
+    relatedDataCostLinks: [internetSettingsLink, ...(networkLinks[provider] || []), ...commonMobileLinks]
   });
 }
 
@@ -710,19 +717,17 @@ function tvPage(slug: string, title: string, provider: 'DStv' | 'Openview', caus
   });
 }
 
-function routerPage(slug: string, title: string, cause: string, firstAction: string, cluster: FixCluster = 'lte-router'): FixPage {
-  const isRouterCluster = cluster === 'lte-router';
-  const isUssdCluster = cluster === 'ussd';
+function routerPage(slug: string, title: string, cause: string, firstAction: string): FixPage {
   return basePage({
     slug,
-    cluster,
-    serviceType: isRouterCluster ? 'LTE router' : isUssdCluster ? 'USSD and account help' : 'Mobile data',
+    cluster: 'lte-router',
+    serviceType: 'LTE router',
     title,
     seoTitle: `${title}: South Africa Router Fix | DataCost`,
     metaDescription: `Understand what ${title.toLowerCase()} usually means in South Africa, what to check first, what not to do, and when to contact your network or router provider.`,
     h1: title,
     summary: 'Use this LTE router guide for common South African home internet problems, including APN profiles, SIM detection, red lights and connected-but-no-internet symptoms.',
-    tags: isRouterCluster ? ['LTE router', 'Wi-Fi', 'APN settings', 'South Africa'] : isUssdCluster ? ['USSD', 'South Africa', 'Mobile data'] : ['Mobile data', 'APN settings', 'South Africa'],
+    tags: ['LTE router', 'Wi-Fi', 'APN settings', 'South Africa'],
     quickAnswer: {
       meaning: 'The router, SIM, APN profile or Wi-Fi network needs a basic connection check.',
       likelyCause: cause,
@@ -789,6 +794,345 @@ type FixPageOverride = Partial<Omit<FixPage, 'quickAnswer' | 'sections'>> & {
   quickAnswer?: Partial<FixPage['quickAnswer']>;
   sections?: Partial<FixPage['sections']>;
 };
+
+// Keep each phone workflow independent of the router template, including its FAQs and metadata.
+const androidConnectionHelp = { label: 'Google Android connection checks', href: 'https://support.google.com/android/answer/2651367?hl=en' };
+const iPhoneDataHelp = { label: 'Apple mobile data controls for iPhone', href: 'https://support.apple.com/guide/iphone/view-or-change-cellular-data-settings-iph3dd5f213/ios' };
+const dualSimHelp = { label: 'Apple guidance on choosing a line with Dual SIM', href: 'https://support.apple.com/en-gb/109317' };
+
+const phoneFixes: FixPage[] = [
+  basePage({
+    slug: 'mobile-data-on-but-not-working',
+    cluster: 'mobile-data',
+    serviceType: 'Mobile data',
+    title: 'Mobile data on but not working',
+    seoTitle: 'Mobile Data On but Not Working in South Africa | DataCost',
+    metaDescription: 'Your phone shows 4G or 5G but pages will not load. Check the active SIM, usable data, coverage and network settings before buying another bundle.',
+    h1: 'Mobile data on but not working',
+    summary: 'With Wi-Fi off, check which SIM supplies your data and whether it has an active anytime balance. If one app fails but a new web page loads, check that app first.',
+    tags: ['Mobile data', 'Dual SIM', 'APN settings', 'South Africa'],
+    quickAnswer: {
+      meaning: 'The mobile data switch lets the phone use data. A 4G or 5G icon alone cannot tell you how much of your bundle is usable.',
+      likelyCause: 'The selected SIM may have run out of data, or the remaining balance may only work at night or in certain apps.',
+      firstThingToTry: 'Compare the SIM selected for data in Settings with the number on your bundle receipt.',
+      contact: 'Ask the network to check data service on that line if you have a valid bundle and several apps still fail.'
+    },
+    sections: {
+      meaning: [
+        'On a dual-SIM phone, the number you use for calls can differ from the one your browser uses.',
+        'A positive total balance can include restricted data or a separate night allocation. Check the individual bundle labels and dates.'
+      ],
+      tryFirst: [
+        'Check the selected line in the SIM or mobile data menu. Confirm the available bundle on that same number.',
+        'If you have no ordinary data, check your out-of-bundle settings before using a browser.'
+      ],
+      steps: [
+        'Turn Wi-Fi off. Confirm that mobile data is enabled and look for the mobile data indicator.',
+        'If there is no data indicator, try a spot with better reception. Switch flight mode on for ten seconds, then off.',
+        'Load a small new page, then try a second app. Stop here if only one app fails and check its mobile data permission.',
+        'If neither works, restart the phone. After a SIM change, compare the internet settings with your network’s instructions.',
+        'Record which tests failed and whether the same phone can browse on Wi-Fi. Give those results to your operator.'
+      ],
+      whenToContact: [
+        'Ask your network about a service interruption or a data restriction if an active line with an anytime balance cannot browse.',
+        'Contact device support if both mobile data and several working Wi-Fi networks fail on this phone only.'
+      ],
+      whatNotToDo: [
+        'Avoid a second bundle purchase until you have checked the number and allocation on the first one.',
+        'Keep a record of the original internet settings before editing them. Leave work-managed settings to your administrator.'
+      ]
+    },
+    faqs: [
+      { question: 'Can I use my calling SIM and data SIM separately?', answer: 'Many dual-SIM phones let you choose a line for each task. Check both labels when you top up.' },
+      { question: 'Why does WhatsApp work when my browser does not?', answer: 'Check whether you have a WhatsApp-only balance left. A working chat does not confirm that your remaining bundle covers web browsing.' }
+    ],
+    sourceSummary: 'Google Android connection guidance and Apple mobile data and Dual SIM instructions checked 12 December 2026. Check bundle restrictions with your operator.',
+    officialSources: [androidConnectionHelp, iPhoneDataHelp, dualSimHelp],
+    relatedFixSlugs: ['vodacom-data-not-working', 'mtn-data-not-working', 'telkom-data-not-working', 'cell-c-data-not-working', 'rain-5g-not-working'],
+    relatedDataCostLinks: [internetSettingsLink, ...commonMobileLinks, { label: 'WhatsApp works only on Wi-Fi', href: '/fix/whatsapp-not-working-on-mobile-data/' }]
+  }),
+  basePage({
+    slug: 'phone-says-no-internet-south-africa',
+    cluster: 'mobile-data',
+    serviceType: 'Mobile data',
+    title: 'Phone says no internet in South Africa',
+    seoTitle: 'Phone Says No Internet? Test Wi-Fi and Mobile Data | DataCost',
+    metaDescription: 'Find out why your phone says no internet. Test Wi-Fi and mobile data separately, compare another device and decide who to contact in South Africa.',
+    h1: 'Phone says no internet on Wi-Fi or mobile data',
+    summary: 'Try the same page on Wi-Fi and on mobile data, one connection at a time. The result tells you whether to check your phone, the Wi-Fi service or your mobile line.',
+    tags: ['Wi-Fi', 'No internet', 'Android', 'iPhone'],
+    quickAnswer: {
+      meaning: 'A Wi-Fi tick means your phone joined a network. That network can still be offline.',
+      likelyCause: 'A problem with one connection, one app or the phone itself can produce a similar warning.',
+      firstThingToTry: 'Turn mobile data off and try a new page on Wi-Fi. Then, if you have anytime data, switch Wi-Fi off and test the page on mobile data.',
+      contact: 'Report a shared Wi-Fi problem to the person who manages that connection. Ask your mobile operator if only the SIM connection fails.'
+    },
+    sections: {
+      meaning: [
+        'Keeping both connections on can hide a fault if the phone switches between them automatically.',
+        'If one site fails, try another site and a different app before changing network settings.'
+      ],
+      tryFirst: [
+        'Check that you joined the intended Wi-Fi network and move closer to the access point.',
+        'Check your data balance first if a mobile test could use airtime. You can compare a second device on the same Wi-Fi without using mobile data.'
+      ],
+      steps: [
+        'If mobile data works but Wi-Fi fails, test another device on the same Wi-Fi with its mobile data off.',
+        'If both devices fail there, check for a service outage with the Wi-Fi provider. If only your phone fails, disconnect and rejoin the network.',
+        'If Wi-Fi works but mobile data fails, check the selected data SIM, bundle validity and signal. Follow the mobile data guide below.',
+        'If both connections fail on your phone, restart it and try a different trusted Wi-Fi network that works on another device.',
+        'Restore your usual connection settings after the test. Turn mobile data back off if you normally keep it off.'
+      ],
+      whenToContact: [
+        'Tell support which connection worked, whether another device could browse and when the issue started.',
+        'If the phone fails on several working networks, ask its manufacturer or your workplace administrator for help.'
+      ],
+      whatNotToDo: [
+        'Avoid resetting network settings as a first step. You may lose saved Wi-Fi passwords.',
+        'Leave the mobile APN alone if the problem occurs only on Wi-Fi.'
+      ]
+    },
+    faqs: [
+      { question: 'Why does my laptop work on Wi-Fi when my phone cannot browse?', answer: 'First check that both are on the same network. If the laptop loads new pages, try reconnecting the phone and testing another app.' },
+      { question: 'Will buying mobile data fix my Wi-Fi?', answer: 'A mobile bundle can give you another way to get online. It cannot restore a failed Wi-Fi connection.' }
+    ],
+    sourceSummary: 'Google Android and Apple Wi-Fi troubleshooting guidance checked 12 December 2026.',
+    officialSources: [androidConnectionHelp, { label: 'Apple Wi-Fi connection checks for iPhone and iPad', href: 'https://support.apple.com/en-gb/111786' }],
+    relatedFixSlugs: ['mobile-data-on-but-not-working', 'router-wifi-working-but-no-internet', 'mobile-hotspot-not-working-south-africa', 'whatsapp-not-working-on-mobile-data', 'cannot-receive-otp-mobile-data'],
+    relatedDataCostLinks: [internetSettingsLink, ...commonMobileLinks]
+  }),
+  basePage({
+    slug: 'mobile-hotspot-not-working-south-africa',
+    cluster: 'mobile-data',
+    serviceType: 'Mobile data',
+    title: 'Mobile hotspot not working in South Africa',
+    seoTitle: 'Mobile Hotspot Not Working on Android or iPhone | DataCost',
+    metaDescription: 'Can’t see your hotspot, join it or get online? Check the sharing phone first, then fix Android or iPhone hotspot settings and test one device.',
+    h1: 'Mobile hotspot not working on Android or iPhone',
+    summary: 'Switch off Wi-Fi on the sharing phone and load a page using its own mobile data. If that works, check whether the other device can see the hotspot, join it and browse.',
+    tags: ['Hotspot', 'Tethering', 'Android', 'iPhone'],
+    quickAnswer: {
+      meaning: 'Your phone provides the data connection. The second device needs to join the phone’s Wi-Fi network to use it.',
+      likelyCause: 'The hotspot may be hidden from the second device, its saved password may be old or your plan may restrict tethering.',
+      firstThingToTry: 'Test one nearby device with the hotspot settings open on the phone. Check the network name and password shown there.',
+      contact: 'If the hotspot option is missing or every connected device fails to browse, ask your operator whether your plan includes tethering.'
+    },
+    sections: {
+      meaning: [
+        '“Can’t find network” points to discovery. A password error means the device can already see the hotspot.',
+        '“Connected, no internet” means the devices have joined. Test the phone’s own data connection and check whether sharing is allowed.'
+      ],
+      tryFirst: [
+        'Check the phone’s available anytime data. Pause large updates and cloud backups on the device you are connecting.',
+        'Turn the hotspot off and back on, then refresh the list of Wi-Fi networks on the second device.'
+      ],
+      steps: [
+        'On Android, search Settings for “hotspot”. On a Pixel, open Network & internet, then Hotspot & tethering and Wi-Fi hotspot. Turn off Data Saver to share over Wi-Fi.',
+        'On iPhone, open Settings, then Personal Hotspot. Enable Allow Others to Join and stay on that screen while the other device connects.',
+        'If the hotspot is missing, check the displayed name. On a supported iPhone, try Maximise Compatibility briefly. It can reduce performance and Wi-Fi security.',
+        'If the password fails, forget that saved hotspot on the other device and reconnect using the current password from the phone.',
+        'If you can join but cannot browse, try another device. If both fail while the phone itself works, check plan restrictions with the operator.',
+        'Turn sharing off when finished. Restore any Data Saver or compatibility setting you changed for the test.'
+      ],
+      whenToContact: [
+        'Ask the network about tethering eligibility and charges before changing your plan.',
+        'If a second laptop joins successfully but the first one fails, ask for help with the first laptop’s Wi-Fi settings.'
+      ],
+      whatNotToDo: [
+        'Keep the hotspot password protected. Avoid posting the password or a sharing QR code online.',
+        'Avoid buying extra data solely because a laptop cannot find the network.'
+      ]
+    },
+    faqs: [
+      { question: 'Does using a hotspot use my phone’s data?', answer: 'When the phone shares its mobile connection, traffic from the connected device uses that connection. Some plans limit or charge extra for tethering.' },
+      { question: 'Why does the hotspot disappear when nobody is connected?', answer: 'Some phones turn it off automatically to save power. On Pixel, check the automatic switch-off option in the Wi-Fi hotspot settings.' }
+    ],
+    sourceSummary: 'Google Pixel and Apple Personal Hotspot instructions checked 12 December 2026. Android menus and tethering conditions vary.',
+    officialSources: [
+      { label: 'Google Pixel hotspot and Data Saver settings', href: 'https://support.google.com/pixelphone/answer/2812516?hl=en' },
+      { label: 'Apple Personal Hotspot troubleshooting', href: 'https://support.apple.com/en-gb/119837' }
+    ],
+    relatedFixSlugs: ['mobile-data-on-but-not-working', 'phone-says-no-internet-south-africa', 'vodacom-data-balance-check', 'mtn-data-balance-check', 'telkom-data-balance-check'],
+    relatedDataCostLinks: [internetSettingsLink, ...commonMobileLinks]
+  }),
+  basePage({
+    slug: 'whatsapp-not-working-on-mobile-data',
+    cluster: 'mobile-data',
+    serviceType: 'Mobile data',
+    title: 'WhatsApp not working on mobile data',
+    seoTitle: 'WhatsApp Only Works on Wi-Fi? Mobile Data Fix | DataCost',
+    metaDescription: 'WhatsApp works on Wi-Fi but messages stall on mobile data. Check your bundle, iPhone app access and Android background data before reinstalling.',
+    h1: 'WhatsApp works on Wi-Fi but not on mobile data',
+    summary: 'Turn Wi-Fi off and send a short WhatsApp message with the app open. If it sends but replies only arrive when you reopen the app, check background data and notifications.',
+    tags: ['WhatsApp', 'Mobile data', 'Android', 'iPhone'],
+    quickAnswer: {
+      meaning: 'A problem with WhatsApp alone calls for a different check from a loss of internet across the phone.',
+      likelyCause: 'The app may lack mobile access, background data may be restricted or your remaining bundle may only cover certain activities.',
+      firstThingToTry: 'If you have ordinary data, try a web page on the same SIM. Compare it with a short chat message before testing a call or large video.',
+      contact: 'Ask your operator about the bundle if it covers specific apps. If only WhatsApp fails across connections, use WhatsApp Help.'
+    },
+    sections: {
+      meaning: [
+        'If other apps work and messages fail even with WhatsApp open, check the app’s mobile data access.',
+        'If you only miss alerts while the app is closed, compare the message timestamps and check notification permissions as well.'
+      ],
+      tryFirst: [
+        'Check the bundle name and expiry. A WhatsApp-only balance may leave the browser without data. Check your offer before testing calls or media.',
+        'Try the same chat on Wi-Fi. If it fails on both connections, restart the phone and check for an official app update.'
+      ],
+      steps: [
+        'On iPhone, open Settings and select Mobile Data or Cellular. In the app list, check that WhatsApp can use mobile data.',
+        'On Android, check the data controls for WhatsApp in Settings. If messages arrive late, check whether background data is restricted.',
+        'On Pixel with Data Saver on, open Network & internet, Data Saver, then Unrestricted data. Allow WhatsApp if you want it to use data in the background. Other Android menus vary.',
+        'With Wi-Fi off, test a text again. Ask someone to reply while your screen is locked. If the message arrives silently, check WhatsApp notification settings.',
+        'If nothing works on mobile data and you have a valid anytime balance, follow the mobile data troubleshooting guide.'
+      ],
+      whenToContact: [
+        'Tell your operator if the same chats work on Wi-Fi but repeatedly fail on one SIM.',
+        'For app support, describe whether text, calls or media fail and whether WhatsApp is open when it happens.'
+      ],
+      whatNotToDo: [
+        'Avoid clearing app storage or reinstalling before checking that you can recover your chats.',
+        'Do not grant every app unrestricted data just to fix WhatsApp.'
+      ]
+    },
+    faqs: [
+      { question: 'Will allowing background data use more of my bundle?', answer: 'It can. WhatsApp can exchange data while it is closed. Monitor app usage after changing the setting.' },
+      { question: 'Why do messages send but photos fail?', answer: 'A short text uses less data than a photo. Check your available allocation, signal and whether the same photo sends on Wi-Fi.' }
+    ],
+    sourceSummary: 'WhatsApp connection help, Google Pixel Data Saver instructions and Apple app data settings checked 12 December 2026.',
+    officialSources: [
+      { label: 'WhatsApp connection help', href: 'https://faq.whatsapp.com/852892549070029/' },
+      { label: 'Google Pixel Data Saver and unrestricted data', href: 'https://support.google.com/pixelphone/answer/7055392?hl=en' },
+      iPhoneDataHelp
+    ],
+    relatedFixSlugs: ['mobile-data-on-but-not-working', 'phone-says-no-internet-south-africa', 'vodacom-data-not-working', 'mtn-data-not-working', 'cell-c-data-not-working'],
+    relatedDataCostLinks: [
+      { label: 'What WhatsApp bundles include', href: '/guides/cheapest-whatsapp-bundles-south-africa/' },
+      { label: 'Check Android background data use', href: '/data-problems/how-to-stop-background-data-usage-android/' },
+      internetSettingsLink,
+      ...commonMobileLinks
+    ]
+  }),
+  basePage({
+    slug: 'cannot-receive-otp-mobile-data',
+    cluster: 'mobile-data',
+    serviceType: 'Mobile data',
+    title: 'OTP not received on your phone',
+    seoTitle: 'OTP Not Received? Check SMS and App Approvals | DataCost',
+    metaDescription: 'Missing a one-time password in South Africa? Check whether you need an SMS or an app approval, test the right SIM and recognise urgent fraud warnings.',
+    h1: 'OTP not received by SMS or in your banking app',
+    summary: 'If your SIM suddenly lost service or you see a transaction you did not start, contact your bank and network immediately using their official channels. Otherwise, check where the service sent the request.',
+    tags: ['OTP', 'SMS', 'Banking app', 'Dual SIM'],
+    quickAnswer: {
+      meaning: 'An SMS code goes to the registered number. An app approval needs an internet connection on the registered device.',
+      likelyCause: 'You may be checking the wrong inbox, using a different SIM or waiting for a text when the service sent an app prompt.',
+      firstThingToTry: 'Read the verification screen. If it says SMS, check the last digits of the number. If it says app, open the official app yourself.',
+      contact: 'Use the bank’s official app or the number on your card for banking issues. Contact your network if ordinary calls and texts also fail.'
+    },
+    sections: {
+      meaning: [
+        'A working internet connection does not prove the registered SIM can receive SMS. On a dual-SIM phone, the internet may be coming from the other line.',
+        'For example, Absa describes SureCheck approvals in its banking app for registered app users making eligible online card payments. Other services may use a different channel.'
+      ],
+      tryFirst: [
+        'Only continue with a request you initiated. If the amount or merchant is unfamiliar, decline it and contact the bank directly.',
+        'If the displayed number is old or unfamiliar, use the provider’s official account recovery process before requesting another code.'
+      ],
+      steps: [
+        'For SMS, check the registered line has signal and flight mode is off. On a dual-SIM phone, make sure that line is enabled.',
+        'Ask someone you trust to send a normal SMS to that number. A WhatsApp message or iMessage cannot test SMS reception.',
+        'If ordinary SMS works, check the blocked or spam folder for the expected sender. Leave unknown links alone.',
+        'For an app approval, use a trusted internet connection and check the registered banking app for a pending request. Compare the transaction details carefully.',
+        'If the original request times out, follow the service’s resend instructions. Check payment status before attempting the purchase again.'
+      ],
+      whenToContact: [
+        'If only one service fails, tell that service when you made the request and which delivery method it displayed. Keep the code private.',
+        'If you unexpectedly lose calls or SMS, use another phone to reach your network and bank immediately. Do not wait for another code.'
+      ],
+      whatNotToDo: [
+        'Never read an OTP to a caller or send a screenshot of it, even if the caller claims to work for your bank.',
+        'Never approve a payment to cancel another transaction or to help someone test your account.'
+      ]
+    },
+    faqs: [
+      { question: 'Do I need to buy data to receive an SMS OTP?', answer: 'An ordinary SMS can arrive over mobile service without an internet bundle. An in-app approval needs an internet connection, which may be Wi-Fi.' },
+      { question: 'Should I change my APN if an SMS is missing?', answer: 'Start with the registered number and an ordinary SMS test. Internet settings are only relevant if an app cannot connect.' }
+    ],
+    sourceSummary: 'Absa payment approvals and fraud guidance, Google Messages troubleshooting and Apple Dual SIM instructions checked 12 December 2026. Each provider controls its own verification process.',
+    officialSources: [
+      { label: 'Absa online card payment approvals', href: 'https://www.absa.co.za/self-service/safety-security/bank-safely-online/approve-online-transactions/' },
+      { label: 'Absa phone scams and verification requests', href: 'https://www.absa.co.za/self-service/safety-security/vishing-scams/' },
+      { label: 'Google Messages delivery checks', href: 'https://support.google.com/messages/answer/9077245?co=GENIE.Platform%3DAndroid&hl=en' },
+      dualSimHelp
+    ],
+    relatedFixSlugs: ['sim-swap-fraud-south-africa', 'how-to-check-your-own-number-south-africa', 'mobile-data-on-but-not-working', 'phone-says-no-internet-south-africa'],
+    relatedDataCostLinks: [
+      { label: 'If your phone was stolen', href: '/guides/stolen-phone-south-africa/' },
+      { label: 'Moving your number to a new network', href: '/guides/port-number-south-africa/' }
+    ]
+  }),
+  basePage({
+    slug: 'how-to-check-your-own-number-south-africa',
+    cluster: 'ussd',
+    serviceType: 'USSD and account help',
+    title: 'How to check your own number in South Africa',
+    seoTitle: 'Check Your Own Number on Vodacom, MTN, Telkom or Cell C',
+    metaDescription: 'Find your own South African mobile number using Telkom and Vodacom codes, MTN or Cell C accounts and a second phone. Check the correct SIM before a top-up.',
+    h1: 'How to check your own number in South Africa',
+    summary: 'Dial *1# on Telkom. Vodacom documents *135*501# for checking a tablet SIM in a phone. For MTN and Cell C, check the numbers linked to your account or use the call test below.',
+    tags: ['Own number', 'USSD', 'Dual SIM', 'MSISDN'],
+    quickAnswer: {
+      meaning: 'Your mobile number may be labelled MSISDN. It is the number people dial to reach you.',
+      likelyCause: 'A new SIM, two active lines or a recently ported number can make it hard to identify the correct line.',
+      firstThingToTry: 'Choose the SIM you want to check. If the line supports voice calls and shows caller ID, call a trusted phone nearby and read the incoming number.',
+      contact: 'Ask your network to confirm the active number if the account and call test disagree or you cannot access the line.'
+    },
+    sections: {
+      meaning: [
+        'A phone’s IMEI identifies the device. A long number printed on the SIM can identify the card. Neither is the number to enter for an airtime top-up.',
+        'An account may list several family or data lines. Check the chosen line before paying.'
+      ],
+      tryFirst: [
+        'On a dual-SIM phone, check the line selected for calls. On iPhone, tap the line near the top of the keypad to switch before dialling.',
+        'If you have no airtime or a data-only line, try the relevant network option below. Calls and texts can cost airtime.'
+      ],
+      steps: [
+        'Telkom users can dial *1# from the Telkom SIM. Read the MSISDN field and keep the separate IMSI identifier private.',
+        'For a Vodacom tablet line, check the number picked up by VodaPay. Vodacom also documents dialling *135*501# with that SIM in a phone.',
+        'For MTN, open the MTN App with your existing MTN ID and check which numbers you manage. If the line is missing, ask MTN to confirm it.',
+        'For Cell C, sign in to the Cell C dashboard and check My numbers for linked lines. Confirm which one belongs to this SIM.',
+        'If the line supports calls, compare the result with the number a trusted contact sees when you call. Save the confirmed number with a clear SIM label.'
+      ],
+      whenToContact: [
+        'Ask the network for help when you cannot sign in without entering the very number you need to find.',
+        'If a port or SIM change has left you with conflicting numbers, confirm the active line before transferring airtime or updating banking details.'
+      ],
+      whatNotToDo: [
+        'Do not post screenshots of SIM identifiers, ID documents or verification messages in a public group.',
+        'Avoid buying a small bundle just to see whether it reaches the right person.'
+      ]
+    },
+    faqs: [
+      { question: 'Why does the other phone show Private Number?', answer: 'Your line may hide caller ID. Use the operator’s self-service option or ask support to confirm the number.' },
+      { question: 'Is there a single code for every network?', answer: 'The lookup depends on the operator. We could not confirm a current MTN or Cell C shortcut for this guide, so use a linked account or the call test.' }
+    ],
+    sourceSummary: 'Checked 12 December 2026 against Telkom and Vodacom number guidance, MTN ID, Cell C account support and Apple Dual SIM help. The codes are documented by the operators and were not tested on a live SIM.',
+    officialSources: [
+      { label: 'Telkom mobile number lookup', href: 'https://intouch.telkom.co.za/blog/never-get-caught-offline-again/640' },
+      { label: 'Vodacom tablet SIM number lookup', href: 'https://now.vodacom.co.za/do-it-yourself/how-to-check-my-balance-with-vodacom/' },
+      { label: 'MTN ID and multiple numbers', href: 'https://www.mtn.co.za/home/help/content/mtn-id-your-secure-gateway-to-mtn-services' },
+      { label: 'Cell C My numbers', href: 'https://www.cellc.co.za/cellc/mynumbers' },
+      dualSimHelp
+    ],
+    relatedFixSlugs: ['cannot-receive-otp-mobile-data', 'sim-swap-fraud-south-africa', 'mobile-data-on-but-not-working'],
+    relatedDataCostLinks: [
+      { label: 'All-network USSD codes', href: '/ussd-codes-south-africa/' },
+      { label: 'Check and recharge a data SIM', href: '/guides/check-router-sim-data-balance-and-recharge/' },
+      { label: 'How to port your number', href: '/guides/port-number-south-africa/' }
+    ]
+  })
+];
 
 const pages: FixPage[] = [
   basePage({
@@ -878,11 +1222,7 @@ const pages: FixPage[] = [
   mobileProblemPage('Telkom', 'telkom-lte-router-no-internet', 'LTE router no internet'),
   mobileProblemPage('Cell C', 'cell-c-lte-router-no-internet', 'LTE router no internet'),
   mobileProblemPage('Rain', 'rain-router-no-internet', 'router no internet'),
-  routerPage('mobile-data-on-but-not-working', 'Mobile data on but not working', 'The phone may be connected to the mobile network but blocked by APN, bundle, signal or account status.', 'Toggle flight mode, check data balance, then restart the phone.', 'mobile-data'),
-  routerPage('phone-says-no-internet-south-africa', 'Phone says no internet in South Africa', 'The device is connected to mobile data or Wi-Fi but cannot reach the internet.', 'Switch between Wi-Fi and mobile data to identify which connection is failing.', 'mobile-data'),
-  routerPage('mobile-hotspot-not-working-south-africa', 'Mobile hotspot not working in South Africa', 'The phone may not be sharing data because hotspot, APN, allowance, battery saver or network rules are blocking tethering.', 'Restart the phone, turn hotspot off and on, then test with one nearby device.', 'mobile-data'),
-  routerPage('whatsapp-not-working-on-mobile-data', 'WhatsApp not working on mobile data', 'WhatsApp may be blocked by app data settings, depleted bundles, APN issues or an app-specific outage.', 'Confirm normal browsing works on mobile data, then check WhatsApp mobile-data permissions.', 'mobile-data'),
-  routerPage('cannot-receive-otp-mobile-data', 'Cannot receive OTP on mobile data', 'OTP delivery usually depends on SMS, app notifications, SIM status or bank/provider systems rather than only mobile data.', 'Check SMS signal, restart the phone and request one OTP at a time through the official app or site.', 'mobile-data'),
+  ...phoneFixes,
   balancePage('Vodacom', 'vodacom-airtime-balance-check', 'airtime'),
   balancePage('MTN', 'mtn-airtime-balance-check', 'airtime'),
   balancePage('Telkom', 'telkom-airtime-balance-check', 'airtime'),
@@ -892,7 +1232,6 @@ const pages: FixPage[] = [
   balancePage('MTN', 'mtn-data-balance-check', 'data'),
   balancePage('Telkom', 'telkom-data-balance-check', 'data'),
   balancePage('Cell C', 'cell-c-data-balance-check', 'data'),
-  routerPage('how-to-check-your-own-number-south-africa', 'How to check your own number in South Africa', 'The SIM may be new, forgotten, used in a router or not saved in contacts.', 'Use the official network app, SIM packaging or provider self-service menu before sharing personal details.', 'ussd'),
   waspPage('Vodacom', 'stop-wasp-services-vodacom'),
   waspPage('MTN', 'stop-wasp-services-mtn'),
   waspPage('Telkom', 'stop-wasp-services-telkom'),
@@ -1078,40 +1417,6 @@ const priorityPageOverrides: Record<string, FixPageOverride> = {
       ]
     },
     relatedFixSlugs: ['rain-router-no-internet', 'rain-apn-settings', 'lte-router-connected-no-internet', 'lte-router-slow-internet', 'lte-router-apn-settings-south-africa']
-  },
-  'mobile-data-on-but-not-working': {
-    title: 'Mobile data on but not working',
-    seoTitle: 'Mobile Data On but Not Working in South Africa | DataCost',
-    metaDescription: 'Troubleshoot mobile data that is switched on but not browsing in South Africa. Check signal, SIM, data balance, APN settings, apps and official provider support.',
-    h1: 'Mobile data on but not working',
-    summary: 'Use this when your phone shows 4G, LTE or 5G but websites and apps will not load. The fix is usually to narrow down whether the problem is balance, signal, APN, phone settings or the network account.',
-    quickAnswer: {
-      meaning: 'Your phone has a mobile network connection, but the internet data session is not working correctly.',
-      likelyCause: 'Expired data, weak coverage, wrong APN, dual-SIM data selection, data saver settings, out-of-bundle block, or a provider-side account issue.',
-      firstThingToTry: 'Turn flight mode on and off, check data balance and expiry, then test a simple webpage with Wi-Fi switched off.',
-      contact: 'Contact your mobile network through official support if the SIM has data but no device can browse, or if billing, Rica, SIM swap or account status is involved.'
-    },
-    sections: {
-      meaning: [
-        'The mobile-data toggle only means the phone is allowed to use mobile internet. It does not prove that your SIM has data, the APN is correct or the network session is active.',
-        'Apps can also be blocked by data saver, background-data limits, private DNS, VPN settings or a weak signal indoors.'
-      ],
-      tryFirst: [
-        'Switch Wi-Fi off so you are testing mobile data only.',
-        'Turn flight mode on for 20 seconds, then turn it off and wait for LTE or 5G to return.',
-        'Check data balance, bundle type and expiry before buying another bundle.',
-        'Restart the phone if the SIM was recently inserted, swapped or moved from another device.'
-      ],
-      steps: [
-        'Check whether calls or SMS work. If they do not, start with SIM or network registration rather than APN.',
-        'Confirm the correct SIM is selected for mobile data on dual-SIM phones.',
-        'Open one simple webpage in the browser, then test WhatsApp or app traffic after that.',
-        'Disable VPN, private DNS, data saver or app-specific mobile-data blocks temporarily while testing.',
-        'Check APN settings for your network if browsing still fails.',
-        'If the same SIM fails in another phone, contact official network support with balance, location and time of failure.'
-      ]
-    },
-    relatedFixSlugs: ['vodacom-apn-settings', 'mtn-apn-settings', 'telkom-apn-settings', 'phone-says-no-internet-south-africa', 'whatsapp-not-working-on-mobile-data']
   },
   'airtime-disappearing-south-africa': {
     title: 'Airtime disappearing in South Africa',
@@ -1587,41 +1892,6 @@ const priorityPageOverrides: Record<string, FixPageOverride> = {
 };
 
 const relatedFixGraphAdditions: Record<string, string[]> = {
-  'mobile-data-on-but-not-working': [
-    'vodacom-data-not-working',
-    'mtn-data-not-working',
-    'cell-c-data-not-working',
-    'rain-5g-not-working',
-    'lte-router-connected-no-internet'
-  ],
-  'phone-says-no-internet-south-africa': [
-    'mobile-data-on-but-not-working',
-    'lte-router-connected-no-internet',
-    'router-wifi-working-but-no-internet',
-    'vodacom-data-not-working',
-    'mtn-data-not-working'
-  ],
-  'mobile-hotspot-not-working-south-africa': [
-    'mobile-data-on-but-not-working',
-    'phone-says-no-internet-south-africa',
-    'lte-router-connected-no-internet',
-    'vodacom-data-balance-check',
-    'mtn-data-balance-check'
-  ],
-  'whatsapp-not-working-on-mobile-data': [
-    'mobile-data-on-but-not-working',
-    'phone-says-no-internet-south-africa',
-    'vodacom-data-not-working',
-    'mtn-data-not-working',
-    'cell-c-data-not-working'
-  ],
-  'cannot-receive-otp-mobile-data': [
-    'mobile-data-on-but-not-working',
-    'phone-says-no-internet-south-africa',
-    'how-to-check-your-own-number-south-africa',
-    'vodacom-data-not-working',
-    'mtn-data-not-working'
-  ],
   'vodacom-data-not-working': ['vodacom-apn-settings', 'vodacom-data-balance-check', 'lte-router-connected-no-internet'],
   'mtn-data-not-working': ['mtn-apn-settings', 'mtn-data-balance-check', 'lte-router-connected-no-internet'],
   'telkom-data-not-working': ['telkom-apn-settings', 'telkom-data-balance-check', 'lte-router-connected-no-internet'],
@@ -1783,7 +2053,7 @@ function buildFixMetaDescription(page: FixPage): string {
 }
 
 function applySeoLengthDefaults(page: FixPage): FixPage {
-  if (page.cluster === 'sim-security') return page;
+  if (page.cluster === 'sim-security' || phoneFixes.some((fix) => fix.slug === page.slug)) return page;
   return {
     ...page,
     seoTitle: buildFixSeoTitle(page),

@@ -588,12 +588,12 @@ export const comparisonGuideDefinitions: Record<ComparisonGuideSlug, ComparisonG
     slug: 'cheap-night-data-south-africa',
     mode: 'cheap-night',
     canonicalPath: '/guides/cheap-night-data-south-africa/',
-    title: 'Night Data South Africa 2026: Hours and Bundle Checks',
+    title: 'Night Data Times in South Africa | Live Bundle Checker',
     metaDescription:
-      'Compare night-only and split-allocation bundles, MTN Night Express hours, validity and the Vodacom Night Owl offer details that still need confirmation.',
-    h1: 'Night Data South Africa: Hours, Validity and Bundle Checks',
+      'Check whether your MTN, Vodacom, Telkom or Cell C night data window is open now. See start and stop times by bundle in South African time.',
+    h1: 'Night data times in South Africa',
     intro:
-      'This comparison includes night-only and split-allocation bundles. The MTN Night Express 250MB bundle is R5 and uses 00:01-04:59 under its dedicated terms. Split-bundle prices cover both allocations, so compare each allocation and any device restrictions separately. The standalone Vodacom Night Owl 250MB offer is withheld because its current price and availability could not be confirmed.',
+      'Vodacom Night Owl runs from midnight to 05:00. MTN Night Express lists 00:01 to 04:59. Choose your specific bundle to check when to start or stop downloading.',
     tableTitle: 'Bundles with Night Data: Allocation Comparison',
     quickHeading: 'How do the listed bundles with night data compare?',
     watchOuts: [
@@ -627,8 +627,8 @@ export const comparisonGuideDefinitions: Record<ComparisonGuideSlug, ComparisonG
       }
     ],
     links: [
-      { href: '/network/vodacom/night-data/', label: 'Vodacom night bundles', description: 'Vodacom night-data intent page.' },
-      { href: '/network/mtn/night-data/', label: 'MTN night bundles', description: 'MTN night-data intent page.' },
+      { href: '/network/vodacom/night-data/', label: 'Vodacom night bundles', description: 'Compare Night Owl allowances with the anytime data in each Prepaid LTE bundle.' },
+      { href: '/network/mtn/', label: 'MTN data bundles', description: 'Check which MTN offers include Night Express data.' },
       { href: '/network/telkom/', label: 'Telkom network page', description: 'Telkom pricing context and bundle categories.' },
       { href: '/network/cell-c/', label: 'Cell C network page', description: 'Cell C pricing context and bundle categories.' },
       { href: '/guides/why-is-my-data-finishing-so-fast/', label: 'Why data finishes fast', description: 'Reduce unexpected bundle drain.' },

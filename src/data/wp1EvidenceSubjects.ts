@@ -82,8 +82,6 @@ const CANONICAL_EVIDENCE_SUBJECT_MANIFEST: readonly Readonly<CanonicalEvidenceSu
   Object.freeze({"contentId":"price.mtn-hourly-150mb-data-price","kind":"price","owner":"price_collection","semanticFingerprint":"757e577ebd017f6a49b96c403129fb99db231c41b93add33ca633e839d4800cb"}),
   Object.freeze({"contentId":"price.mtn-daily-200mb-data-price","kind":"price","owner":"price_collection","semanticFingerprint":"e5eb88a9902b78d638146a175ac4d8e667720e5552f1f522648fe02ff6bb0994"}),
   Object.freeze({"contentId":"price.mtn-daily-1-5gb-data-price","kind":"price","owner":"price_collection","semanticFingerprint":"ec60e7e934ee25eedcba2a0f38f087959ff061ae4050c8c2493048792f944948"}),
-  Object.freeze({"contentId":"price.mtn-weekly-500mb-data-price","kind":"price","owner":"price_collection","semanticFingerprint":"9b809e1e29bc50e1b5dd70f7ee5a801288bd830a6292316ff374e409b0cec22e"}),
-  Object.freeze({"contentId":"price.mtn-weekly-1-2gb-data-price","kind":"price","owner":"price_collection","semanticFingerprint":"d62d74c6f5b640824df0d12415fe236da1d491790b5fa8b1b032f993501ec47c"}),
   Object.freeze({"contentId":"price.mtn-night-250mb-data-price","kind":"price","owner":"price_collection","semanticFingerprint":"ef0665cddc42bd55e1442a4fc1c4e363373b21e976d8235ca25c8db50466e1c4"}),
   Object.freeze({"contentId":"price.mtn-whatsapp-weekly-1gb-data-price","kind":"price","owner":"price_collection","semanticFingerprint":"7b3ff6f20d827c8f0fb549a34b4a82e14383f9e1385a74f96b1a0edd66534467"}),
   Object.freeze({"contentId":"price.vodacom-hourly-50mb-data-price","kind":"price","owner":"price_collection","semanticFingerprint":"18824e126141fcbcc8a44557d338d3e0129fa9059d085bc1d4b643c78bfe4534"}),

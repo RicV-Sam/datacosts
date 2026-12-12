@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { getIndexableRoutes } from '../src/config/routeCatalog';
 import { DATA_PROBLEM_PUBLISHING_ENTRIES } from '../src/config/dataProblemPublishing';
+import { settingsTitle, settingsDescription, settingsRoute } from '../src/data/internetSettings';
 import { guides } from '../src/data/guides';
 import { fixPages, getFixPath } from '../src/data/fixes';
 import { fibrePages } from '../src/data/fibre/fibrePages';
@@ -14,6 +15,7 @@ for (const guide of guides) metadata.set(guide.slug === 'best-data-deals-south-a
 for (const fix of fixPages) metadata.set(getFixPath(fix.slug), { title: fix.title, description: fix.metaDescription, keywords: fix.tags.join(' ') });
 for (const page of fibrePages) metadata.set(page.path, { title: page.h1, description: page.metaDescription });
 for (const page of Object.values(networkPages)) metadata.set(`/network/${page.slug}/`, { title: `${page.networkName} data bundles and network guide`, description: page.intro });
+metadata.set('/network/rain/', { title: 'Rain WiFi packages and 5G home internet prices', description: 'Compare home WiFi speeds, monthly prices, loan routers and rainOne Unlimited.', keywords: 'Rain WiFi deals home wireless packages router' });
 for (const tool of Object.values(decisionTools)) metadata.set(tool.path, { title: tool.title, description: tool.description });
 for (const entry of DATA_PROBLEM_PUBLISHING_ENTRIES.filter((entry) => entry.indexingStatus === 'index')) {
   const page = JSON.parse(readFileSync(`src/data/seo-pages/data-problems/${entry.fileName}`, 'utf8'));
@@ -26,6 +28,7 @@ metadata.set('/best-data-deals-south-africa/', { title: 'Monthly data deal compa
 metadata.set('/buy-data-airtime-south-africa/', { title: 'How to Buy Data and Airtime in South Africa', description: 'Compare top-up routes and check the network, allowance, expiry and full amount before paying.' });
 metadata.set('/ussd-codes-south-africa/', { title: 'USSD codes for South Africa', description: 'Find network balance, recharge and self-service instructions.' });
 metadata.set('/videos/', { title: 'Mobile Data and Fibre Videos', description: 'Watch quick guides to USSD balance codes, phone settings, bundles and fibre.' });
+metadata.set(settingsRoute, { title: settingsTitle, description: settingsDescription, keywords: 'MTN Vodacom Telkom Cell C Rain internet settings SMS APN Android iPhone router' });
 metadata.set('/guides/', { title: 'DataCost guides', description: 'Browse mobile data, airtime and connectivity guides.' });
 metadata.set('/network/', { title: 'Mobile networks', description: 'Browse operator data bundles and network guides.' });
 

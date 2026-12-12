@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet-async';
 import { bundles, networkMetadata } from '../data';
 import { ussdRepository } from '../data/ussd';
 import { networkPages } from '../data/networks';
+import { rainHomeWifi, rainHomeWifiSchema } from '../data/rainHomeWifi';
+import { RainHomeWifi } from '../components/RainHomeWifi';
 import { Footer } from '../components/Footer';
 import { TrustPanel } from '../components/TrustPanel';
 import { ArrowLeft, ChevronRight, ShieldCheck, Zap, Info, Smartphone, HelpCircle, Clock, Tag, ExternalLink, CheckCircle2, Link as LinkIcon } from 'lucide-react';
@@ -42,7 +44,6 @@ const getNetworkBundleType = (bundle: Bundle): string => {
   if (isHourlyBundle(bundle)) return 'Hourly';
   if (isDailyBundle(bundle)) return 'Daily';
   if (isWeeklyBundle(bundle)) return 'Weekly';
-  if (bundle.network === 'Rain' && isMonthlyBundle(bundle)) return 'Monthly plan';
   if (isMonthlyBundle(bundle) && bundle.validity.toLowerCase().includes('recurring')) return 'Monthly Recurring';
   if (isMonthlyBundle(bundle)) return 'Monthly Once-off';
   return bundle.type;
@@ -64,7 +65,9 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
 
   const networkKey = pageData?.networkName as NetworkName | undefined;
   const network = networkKey ? networkMetadata[networkKey] : null;
-  const networkBundles = bundles.filter(b => b.network === networkKey);
+  // The fixed-wireless comparison uses a dated home WiFi list and a separate schema.
+  const isRain = networkSlug === 'rain';
+  const networkBundles = isRain ? [] : bundles.filter(b => b.network === networkKey);
   const ussdCodes = ussdRepository.filter(u => u.network === networkKey);
 
   if (!network || !pageData) {
@@ -93,9 +96,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
   const hasManualRequiredRows = sortedBundles.some((bundle) => bundle.sourceConfidence === 'manual_required');
   const generalUseBundles = verifiedBundles.filter(
     (bundle) =>
-      (network.name === 'Rain'
-        ? bundle.productType === 'home_internet_fixed_lte'
-        : bundle.productType === 'smartphone_once_off_data') &&
+      bundle.productType === 'smartphone_once_off_data' &&
       !isNightBundle(bundle) &&
       !isSocialBundle(bundle) &&
       !isHourlyBundle(bundle)
@@ -122,9 +123,9 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
 
   const priorityNetworkMeta: Record<string, { title: string; description: string; heroHeading: string }> = {
     rain: {
-      title: 'Rain Data Plans: Home Internet & Mobile Options',
-      description: 'Compare the Rain home-internet plans listed here, understand how they differ from Rain mobile products, and find coverage and account-help links.',
-      heroHeading: 'Rain Data Prices'
+      title: 'Rain WiFi Packages in South Africa | 5G Home Internet Prices',
+      description: 'Compare Rain 5G home WiFi packages by monthly price, speed and router. See 12-month costs, first payment checks and how rainOne adds mobile data.',
+      heroHeading: 'Rain WiFi Packages in'
     },
     mtn: {
       title: 'MTN Data Bundles, Deals & USSD Codes in South Africa',
@@ -210,7 +211,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
     ]
   };
 
-  const bundleItemListSchema = buildBundleItemListSchema(
+  const bundleItemListSchema = isRain ? rainHomeWifiSchema(canonicalUrl) : buildBundleItemListSchema(
     `${network.name} Mobile Data Bundles`,
     canonicalUrl,
     verifiedBundles,
@@ -394,7 +395,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
 
       <main className="max-w-4xl mx-auto px-4 py-12">
         {/* HERO - Centered, high-impact */}
-        <header className="mb-16 text-center">
+        <header className={isRain ? 'mb-8 text-center' : 'mb-16 text-center'}>
           <div className="flex justify-center mb-6">
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-black shadow-lg"
@@ -410,20 +411,26 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-6 leading-[0.9]">
             {heroHeading} <span className="text-[#1b6d24]">South Africa</span>
           </h1>
-          <p className="text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mx-auto">{pageData.intro}</p>
+          <p className="text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mx-auto">
+            {isRain
+              ? `Rain lists unlimited 5G home WiFi from R${rainHomeWifi.plans[0].monthly} a month for up to 30 Mbps. The router is included on loan. Check coverage at your address before you choose a speed.`
+              : pageData.intro}
+          </p>
         </header>
+
+        {isRain && <RainHomeWifi />}
 
         <TrustPanel
           lastReviewed={lastUpdated}
-          sources={networkSlug === 'rain'
-            ? 'Rain official product pages, FAQ and legal terms. Listed plan prices retain their individual source-check dates.'
+          sources={isRain
+            ? 'Rain’s 5G home WiFi and rainOne plan lists, FAQ and service terms.'
             : `${network.name} public bundle pages, app or USSD self-service routes, listed prepaid bundles, and DataCost comparison tables.`}
           className="mb-12"
         />
 
-        <p className="-mt-8 mb-12 text-sm font-medium leading-relaxed text-slate-600">
+        {!isRain && <p className="-mt-8 mb-12 text-sm font-medium leading-relaxed text-slate-600">
           Pricing rows show their source-check status. Coverage, speed and reliability are not ranked here without a current independent benchmark; check the official coverage map and test the places that matter to you.
-        </p>
+        </p>}
 
         {networkSlug === 'vodacom' && (
           <section className="mb-12 bg-white border border-slate-100 rounded-[2.5rem] p-8 md:p-10 shadow-sm">
@@ -433,6 +440,10 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
             </p>
             <p className="mt-3 text-sm text-slate-600 font-medium leading-relaxed">
               Checking prices before a top-up? Confirm your <a href="/guides/how-to-check-vodacom-airtime-balance/" className="text-[#1b6d24] font-semibold hover:underline">Vodacom balance and airtime</a> first so you do not buy another bundle while old airtime, data, or validity is still active.
+            </p>
+            <p className="mt-3 text-sm text-slate-600 font-medium leading-relaxed">
+              If a bundle includes Night Owl data, compare the <a href="/network/vodacom/night-data/" className="text-[#1b6d24] font-semibold underline underline-offset-4">Vodacom night data allocations</a> and{' '}
+              <a href="/guides/cheap-night-data-south-africa/" className="text-[#1b6d24] font-semibold underline underline-offset-4">check when you can use night data</a> before starting a download.
             </p>
           </section>
         )}
@@ -485,14 +496,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
           </section>
         )}
 
-        {network.name === 'Rain' && (
-          <section className="mb-12 bg-white border border-slate-100 rounded-[2.5rem] p-8 md:p-10 shadow-sm">
-            <h2 className="text-2xl font-black tracking-tighter mb-4">Why Rain has fewer listed bundles</h2>
-            <p className="text-slate-700 font-medium leading-relaxed">
-              Rain is structurally different from prepaid mobile networks such as Vodacom, MTN, Telkom and Cell C. It is mainly app-managed and focused on unlimited-style monthly data products, so it has fewer standard prepaid bundle SKUs to list in a table.
-            </p>
-          </section>
-        )}
+        {!isRain && <>
         {/* SECTION: STRENGTHS & BEST FOR - Card style */}
         <section className="mb-16 grid md:grid-cols-2 gap-6">
           <div className="bg-white border border-slate-100 rounded-[2.5rem] p-8 shadow-sm">
@@ -559,12 +563,10 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
         <section id={networkSlug === 'vodacom' ? 'vodacom-data-prices' : undefined} className="mb-16 scroll-mt-24">
           <h2 className="text-2xl font-black tracking-tighter mb-6 flex items-center gap-2">
             <Tag className="w-6 h-6 text-[#1b6d24]" />
-            {networkSlug === 'rain' ? 'Listed Rain home-internet plans' : `${network.name} prepaid bundle prices`} ({sourceCheckedLabel})
+            {network.name} prepaid bundle prices ({sourceCheckedLabel})
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-5">
-            {networkSlug === 'rain'
-              ? 'The table lists the Rain home-internet plans in our source-checked data. These are different from Rain mobile products; check coverage and product-specific terms on Rain’s official site before choosing.'
-              : 'We track publicly listed prepaid bundle pricing, USSD access routes and network-specific offer patterns in South Africa to compare real value, not just headline GB size.'}
+            We track publicly listed prepaid bundle pricing, USSD access routes and network-specific offer patterns in South Africa to compare real value, not just headline GB size.
           </p>
           {networkSlug === 'mtn' && (
             <p className="text-slate-600 font-medium leading-relaxed mb-5">
@@ -573,7 +575,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
           )}
           <div className="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden">
             <div className="overflow-x-auto">
-              <table className={`w-full text-left ${networkSlug === 'rain' ? 'min-w-[1200px]' : 'min-w-[760px]'}`}>
+              <table className="w-full text-left min-w-[760px]">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-100">
                     <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Bundle Name</th>
@@ -592,9 +594,9 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
                     return (
                     <tr key={bundle.id} className="hover:bg-slate-50 transition-colors">
                       <td className="px-6 py-4 font-bold text-slate-900">
-                        <div className={`flex items-center gap-2 ${networkSlug === 'rain' ? 'flex-wrap' : ''}`}>
-                          <span className={networkSlug === 'rain' ? 'min-w-[160px]' : undefined}>{bundle.name}</span>
-                          {isHighlight && <span className={`inline-flex items-center px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-lg text-[10px] font-black uppercase tracking-widest ${networkSlug === 'rain' ? 'whitespace-nowrap' : ''}`}>Best Value</span>}
+                        <div className="flex items-center gap-2">
+                          <span>{bundle.name}</span>
+                          {isHighlight && <span className="inline-flex items-center px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-lg text-[10px] font-black uppercase tracking-widest">Best Value</span>}
                         </div>
                         <div className={`mt-1 text-[10px] font-black uppercase tracking-wider ${isVerifiedBundleSource(bundle) ? 'text-emerald-700' : 'text-amber-700'}`}>
                           {isVerifiedBundleSource(bundle) ? 'Source checked' : 'Confirm live - excluded from leader claims'}
@@ -603,19 +605,19 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
                           <div className="mt-1 text-[10px] font-medium text-slate-500">{sourceSummary}</div>
                         )}
                       </td>
-                      <td className={`px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wide ${networkSlug === 'rain' ? 'whitespace-nowrap' : ''}`}>{getNetworkBundleType(bundle)}</td>
+                      <td className="px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wide">{getNetworkBundleType(bundle)}</td>
                       <td className="px-6 py-4">
-                        <span className={`text-lg font-black ${networkSlug === 'rain' ? 'whitespace-nowrap' : ''}`}>{isVerifiedBundleSource(bundle) ? formatCurrency(bundle.price) : 'Confirm'}</span>
+                        <span className="text-lg font-black">{isVerifiedBundleSource(bundle) ? formatCurrency(bundle.price) : 'Confirm'}</span>
                         {!isVerifiedBundleSource(bundle) && <span className="block text-xs text-slate-500">Recorded reference: {formatCurrency(bundle.price)}</span>}
                       </td>
-                      <td className={`px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wide ${networkSlug === 'rain' ? 'whitespace-nowrap' : ''}`}>{bundle.validity}</td>
+                      <td className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wide">{bundle.validity}</td>
                       <td className="px-6 py-4">
-                        <span className={`inline-flex items-center px-2 py-1 bg-blue-50 text-blue-700 rounded-lg ${networkSlug === 'rain' ? 'min-w-[140px] text-xs font-medium' : 'text-[10px] font-black uppercase tracking-widest'}`}>
+                        <span className="inline-flex items-center px-2 py-1 bg-blue-50 text-blue-700 rounded-lg text-[10px] font-black uppercase tracking-widest">
                           {isVerifiedBundleSource(bundle) ? formatValue(bundle) : 'Confirm price and terms first'}
                         </span>
                       </td>
-                      <td className={`px-6 py-4 text-sm font-medium text-slate-600 ${networkSlug === 'rain' ? 'min-w-[160px]' : ''}`}>{isVerifiedBundleSource(bundle) ? bundle.bestFor || 'General prepaid use' : 'Confirm current terms'}</td>
-                      <td className={`px-6 py-4 text-sm font-medium text-amber-700 ${networkSlug === 'rain' ? 'min-w-[200px]' : ''}`}>{getBundleWatchOut(bundle)}</td>
+                      <td className="px-6 py-4 text-sm font-medium text-slate-600">{isVerifiedBundleSource(bundle) ? bundle.bestFor || 'General prepaid use' : 'Confirm current terms'}</td>
+                      <td className="px-6 py-4 text-sm font-medium text-amber-700">{getBundleWatchOut(bundle)}</td>
                     </tr>
                     );
                   })}
@@ -624,14 +626,16 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
             </div>
             <div className="p-4 bg-slate-50 border-t border-slate-100">
               <p className="text-[10px] text-slate-500 font-medium italic">
-                {networkSlug === 'mtn' || networkSlug === 'rain'
+                {networkSlug === 'mtn'
                   ? 'Prices and availability can change. Personalised offers vary by SIM, tariff and campaign. Confirm the price, allowance, validity and restrictions shown on your own line before buying.'
                   : 'Prices and offer availability can change. Personalised deals such as Just 4 You vary by user and are not identical across all SIMs.'}
                 {hasManualRequiredRows && ` ${MANUAL_PRICE_CHECK_NOTE}`}
               </p>
             </div>
           </div>
-        </section>        {pageData.howToBuySection && (
+        </section>
+        </>}
+        {pageData.howToBuySection && (
           <>
             <section className="mb-16 bg-white border border-slate-100 rounded-[2.5rem] p-8 md:p-10 shadow-sm">
               <h2 className="text-2xl font-black tracking-tighter mb-6">{pageData.howToBuySection.title}</h2>
@@ -702,9 +706,9 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
         <section className="mb-16">
           <h2 className="text-2xl font-black tracking-tighter mb-4 flex items-center gap-2">
             <Smartphone className="w-6 h-6 text-[#1b6d24]" />
-            {networkSlug === 'rain' ? 'Rain account and balance help' : `${network.name} USSD codes`}
+            {isRain ? 'Rain account and balance help' : `${network.name} USSD codes`}
           </h2>
-          {networkSlug === 'rain' ? (
+          {isRain ? (
             <p className="text-slate-600 font-medium leading-relaxed">
               Use the Rain app or your online account for the actions available to your plan. Rain's{' '}
               <a href="https://www.rain.co.za/legal" className="text-[#1b6d24] font-semibold hover:underline">legacy 4G Mobile Services terms</a>
@@ -840,7 +844,8 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
               ))}
             </div>
           </section>
-        )}        {/* SECTION 5: QUICK LINKS */}
+        )}
+        {/* SECTION 5: QUICK LINKS */}
         {pageData.narrowSearchLinks && pageData.narrowSearchLinks.length > 0 && (
           <section className="mb-16">
             <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-6">Narrow your search</h2>
@@ -855,7 +860,13 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
         )}
 
         <section className="mb-16 bg-white border border-slate-100 rounded-[2.5rem] p-8 md:p-10 shadow-sm">
-          <h2 className="text-2xl font-black tracking-tighter mb-6">{network.name} action hub links</h2>
+          <h2 className="text-2xl font-black tracking-tighter mb-4">More help with {network.name}</h2>
+          <p className="mb-6 text-slate-700">
+            {isRain ? 'Setting up a Rain connection? ' : 'Got data but no connection? '}
+            <a href="/guides/internet-settings-south-africa/" className="font-semibold text-[#1b6d24] underline underline-offset-4">
+              Check {network.name} internet settings for your device
+            </a>.
+          </p>
           <div className="grid sm:grid-cols-2 gap-4">
             {operatorActionLinks.slice(0, 8).map((link) => (
               <a key={link.href} href={link.href} className="p-5 bg-slate-50 border border-slate-100 rounded-2xl hover:border-[#1b6d24] transition-colors">
@@ -926,6 +937,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
         </div>
       </main>
 
-      <Footer onScrollTo={onScrollTo} onNavigateTo={onNavigate} />    </div>
+      <Footer onScrollTo={onScrollTo} onNavigateTo={onNavigate} />
+    </div>
   );
 };

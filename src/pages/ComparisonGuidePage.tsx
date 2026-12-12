@@ -1,5 +1,6 @@
 import React from 'react';
 import { NightDataRules } from '../components/NightDataRules';
+import { NightDataChecker } from '../components/NightDataChecker';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, BarChart3, CheckCircle2, ExternalLink, Info, ShieldCheck, Tag } from 'lucide-react';
@@ -340,7 +341,7 @@ export const ComparisonGuidePage: React.FC<ComparisonGuidePageProps> = ({ guideS
       </nav>
 
       <main className="max-w-4xl mx-auto px-4 py-12">
-        <header className="mb-12 text-center">
+        <header className={definition.mode === 'cheap-night' ? 'mb-6 text-center' : 'mb-12 text-center'}>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#a0f399]/20 text-[#217128] rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-[#a0f399]/30">
             <Tag className="w-3 h-3" />
             South Africa Telecom Comparison
@@ -349,9 +350,12 @@ export const ComparisonGuidePage: React.FC<ComparisonGuidePageProps> = ({ guideS
           <p className="text-lg text-slate-600 font-medium leading-relaxed max-w-3xl mx-auto">{definition.intro}</p>
         </header>
 
+        {definition.mode === 'cheap-night' && <NightDataChecker />}
+
         <section className="mb-8 bg-white border border-slate-100 rounded-3xl p-6 md:p-8 shadow-sm">
           <h2 className="text-lg font-black tracking-tight mb-4">On This Page</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {definition.mode === 'cheap-night' && <a href="#night-data-hours" className="min-h-[44px] rounded-2xl px-4 py-3 bg-slate-50 border border-slate-100 text-sm font-bold text-slate-700 hover:border-[#1b6d24] hover:text-[#1b6d24]">Night data times</a>}
             <a href="#quick-answer" className="min-h-[44px] rounded-2xl px-4 py-3 bg-slate-50 border border-slate-100 text-sm font-bold text-slate-700 hover:border-[#1b6d24] hover:text-[#1b6d24] transition-colors">Quick answer</a>
             <a href="#comparison-table" className="min-h-[44px] rounded-2xl px-4 py-3 bg-slate-50 border border-slate-100 text-sm font-bold text-slate-700 hover:border-[#1b6d24] hover:text-[#1b6d24] transition-colors">Comparison table</a>
             {definition.whoShouldBuy && definition.whoShouldBuy.length > 0 && <a href="#who-should-buy" className="min-h-[44px] rounded-2xl px-4 py-3 bg-slate-50 border border-slate-100 text-sm font-bold text-slate-700 hover:border-[#1b6d24] hover:text-[#1b6d24] transition-colors">Who should buy this size</a>}
@@ -394,7 +398,9 @@ export const ComparisonGuidePage: React.FC<ComparisonGuidePageProps> = ({ guideS
               ))}
             </div>
           ) : (
-            <p className="text-slate-200">{broaderDealSize
+            <p className="text-slate-200">{definition.mode === 'cheap-night'
+              ? 'Compare night data separately from anytime data. For example, a 5GB anytime + 5GB night bundle gives you 5GB for daytime use. The recorded prices below need checking before you buy.'
+              : broaderDealSize
               ? `No source-checked exact ${broaderDealSize}GB bundle meets this table’s filters. This does not mean no ${broaderDealSize}GB-class offers are available; use the broader comparison above.`
               : 'No clear listings are currently available for this comparison in the active dataset.'}</p>
           )}

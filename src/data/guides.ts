@@ -49,10 +49,10 @@ export const guides: Guide[] = [
   },
   {
     slug: 'cheap-night-data-south-africa',
-    title: 'Night Data South Africa 2026: Hours and Bundle Checks',
-    metaDescription: 'Compare MTN Night Express hours, night-only and split bundles, and the Vodacom Night Owl details to confirm before buying or scheduling downloads.',
-    h1: 'Night Data South Africa: Hours, Validity and Bundle Checks',
-    intro: 'Night data can be useful for downloads, updates or streaming during a restricted off-peak window. The listed MTN Night Express 250MB bundle follows its dedicated terms: R5, usable from 00:01-04:59. The previously listed standalone Vodacom Night Owl 250MB offer is withheld from the comparison because its current price and availability could not be confirmed.',
+    title: 'Night Data Times in South Africa | Live Bundle Checker',
+    metaDescription: 'Check whether your MTN, Vodacom, Telkom or Cell C night data window is open now. See start and stop times by bundle in South African time.',
+    h1: 'Night data times in South Africa',
+    intro: 'Vodacom Night Owl runs from midnight to 05:00. MTN Night Express lists 00:01 to 04:59. Choose your specific bundle to check when to start or stop downloading.',
     comparisonType: 'night',
     stepsTitle: 'How to Maximise Your Night Data',
     steps: [

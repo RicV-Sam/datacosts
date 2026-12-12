@@ -27,12 +27,12 @@ const STATIC_ROUTE_MODIFIED_ISO: Record<string, string> = {
   // Other fibre guides retain their existing dates; this is not a full source refresh.
   '/fibre/': '2026-11-01T00:00:00.000Z',
   '/fibre/fibre-prices-south-africa/': '2026-12-02T00:00:00.000Z',
-  '/fibre/cheapest-fibre-packages-south-africa/': '2026-11-01T00:00:00.000Z',
+  '/fibre/cheapest-fibre-packages-south-africa/': '2026-12-12T00:00:00.000Z',
   '/fibre/prepaid-fibre-south-africa/': '2026-11-01T00:00:00.000Z',
   '/fibre/prepaid-fibre-vs-month-to-month-fibre/': '2026-11-01T00:00:00.000Z',
   '/fibre/openserve-fibre-south-africa/': '2026-11-01T00:00:00.000Z',
   '/fibre/vumatel-fibre-south-africa/': '2026-11-01T00:00:00.000Z',
-  '/fibre/frogfoot-fibre-south-africa/': '2026-11-01T00:00:00.000Z',
+  '/fibre/frogfoot-fibre-south-africa/': '2026-12-12T00:00:00.000Z',
   '/fibre/octotel-fibre-south-africa/': '2026-11-01T00:00:00.000Z',
   '/fibre/vuma-reach-prepaid-fibre-south-africa/': '2026-11-01T00:00:00.000Z',
   '/fibre/fibre-vs-lte-south-africa/': EDITORIAL_AUDIT_MODIFIED_ISO,
@@ -64,7 +64,7 @@ const STATIC_ROUTE_MODIFIED_ISO: Record<string, string> = {
   '/terms/': '2026-05-10T00:00:00.000Z',
   '/trust/': PUBLISHER_REVIEW_MODIFIED_ISO,
   '/travel-sims-south-africa/': EDITORIAL_AUDIT_MODIFIED_ISO,
-  '/ussd-codes-south-africa/': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
+  '/ussd-codes-south-africa/': '2026-12-12T00:00:00.000Z',
   '/vodacom-ussd-codes/': PRICING_AUDIT_MODIFIED_ISO
 };
 
@@ -72,35 +72,41 @@ const DATA_PROBLEM_ROUTE_MODIFIED_ISO: Record<string, string> = {
   '/data-problems/how-to-check-data-balance-vodacom-ussd/': '2026-11-01T00:00:00.000Z',
   '/data-problems/how-to-check-wasp-subscriptions-mtn/': '2026-04-19T00:00:00.000Z',
   '/data-problems/how-to-check-wasp-subscriptions-vodacom/': '2026-04-19T00:00:00.000Z',
-  '/data-problems/how-to-stop-airtime-disappearing-cell-c/': '2026-10-22T00:00:00.000Z',
+  '/data-problems/how-to-stop-airtime-disappearing-cell-c/': '2026-11-29T00:00:00.000Z',
   '/data-problems/how-to-stop-airtime-disappearing-mtn/': '2026-04-18T00:00:00.000Z',
-  '/data-problems/how-to-stop-airtime-disappearing-telkom/': '2026-07-18T00:00:00.000Z',
-  '/data-problems/how-to-stop-airtime-disappearing-vodacom/': '2026-10-22T00:00:00.000Z',
-  '/data-problems/how-to-stop-apps-using-data-in-background-samsung/': '2026-04-19T00:00:00.000Z',
+  '/data-problems/how-to-stop-airtime-disappearing-telkom/': '2026-12-12T00:00:00.000Z',
+  '/data-problems/how-to-stop-airtime-disappearing-vodacom/': '2026-11-29T00:00:00.000Z',
+  '/data-problems/how-to-stop-apps-using-data-in-background-samsung/': '2026-12-12T00:00:00.000Z',
   '/data-problems/how-to-stop-background-data-usage-android/': '2026-10-22T00:00:00.000Z',
   '/data-problems/how-to-stop-data-disappearing-cell-c/': '2026-10-12T00:00:00.000Z',
   '/data-problems/how-to-stop-data-disappearing-mtn/': '2026-04-19T00:00:00.000Z',
   '/data-problems/how-to-stop-data-disappearing-telkom/': '2026-10-12T00:00:00.000Z',
   '/data-problems/how-to-stop-data-disappearing-vodacom/': '2026-10-12T00:00:00.000Z',
   '/data-problems/how-to-stop-wasp-charges-cell-c/': '2026-04-19T00:00:00.000Z',
-  '/data-problems/how-to-stop-wasp-charges-mtn/': '2026-04-18T00:00:00.000Z',
+  '/data-problems/how-to-stop-wasp-charges-mtn/': '2026-12-12T00:00:00.000Z',
   '/data-problems/how-to-stop-wasp-charges-telkom/': '2026-04-19T00:00:00.000Z',
   '/data-problems/how-to-stop-wasp-charges-vodacom/': '2026-04-18T00:00:00.000Z',
-  '/data-problems/why-does-my-data-run-out-so-fast-cell-c/': '2026-10-22T00:00:00.000Z',
-  '/data-problems/why-does-my-data-run-out-so-fast-mtn/': '2026-10-22T00:00:00.000Z',
+  '/data-problems/why-does-my-data-run-out-so-fast-cell-c/': '2026-11-29T00:00:00.000Z',
+  '/data-problems/why-does-my-data-run-out-so-fast-mtn/': '2026-11-29T00:00:00.000Z',
   '/data-problems/why-does-my-data-run-out-so-fast-telkom/': '2026-07-18T00:00:00.000Z',
   '/data-problems/why-is-my-airtime-disappearing-cell-c/': '2026-05-02T00:00:00.000Z',
-  '/data-problems/why-is-my-airtime-disappearing-mtn-prepaid/': '2026-10-22T00:00:00.000Z',
+  '/data-problems/why-is-my-airtime-disappearing-mtn-prepaid/': '2026-11-29T00:00:00.000Z',
   '/data-problems/why-is-my-airtime-disappearing-telkom/': '2026-05-02T00:00:00.000Z',
-  '/data-problems/why-is-my-airtime-disappearing-vodacom-prepaid/': '2026-10-22T00:00:00.000Z',
+  '/data-problems/why-is-my-airtime-disappearing-vodacom-prepaid/': '2026-11-29T00:00:00.000Z',
   '/data-problems/why-is-my-data-disappearing-cell-c/': '2026-05-02T00:00:00.000Z',
   '/data-problems/why-is-my-data-disappearing-mtn/': '2026-04-18T00:00:00.000Z',
-  '/data-problems/why-is-my-data-disappearing-overnight-android/': '2026-10-22T00:00:00.000Z',
+  '/data-problems/why-is-my-data-disappearing-overnight-android/': '2026-12-12T00:00:00.000Z',
   '/data-problems/why-is-my-data-disappearing-telkom/': '2026-05-02T00:00:00.000Z',
   '/data-problems/why-is-my-data-disappearing-vodacom/': '2026-11-02T00:00:00.000Z'
 };
 
 const FIX_ROUTE_MODIFIED_ISO: Record<string, string> = {
+  '/fix/phone-says-no-internet-south-africa/': '2026-12-12T00:00:00.000Z',
+  '/fix/mobile-hotspot-not-working-south-africa/': '2026-12-12T00:00:00.000Z',
+  '/fix/whatsapp-not-working-on-mobile-data/': '2026-12-12T00:00:00.000Z',
+  '/fix/cannot-receive-otp-mobile-data/': '2026-12-12T00:00:00.000Z',
+  '/fix/how-to-check-your-own-number-south-africa/': '2026-12-12T00:00:00.000Z',
+  '/fix/mobile-data-on-but-not-working/': '2026-12-12T00:00:00.000Z',
   '/fix/sim-swap-fraud-south-africa/': '2026-10-16T00:00:00.000Z',
   '/fix/cell-c-data-not-working/': '2026-07-30T00:00:00.000Z',
   '/fix/huawei-router-login-192-168-8-1/': '2026-07-24T00:00:00.000Z',
@@ -110,6 +116,7 @@ const FIX_ROUTE_MODIFIED_ISO: Record<string, string> = {
 };
 
 const GUIDE_MODIFIED_BY_SLUG: Record<string, string> = {
+  'internet-settings-south-africa': '2026-12-12T00:00:00.000Z',
   'icasa-data-rollover-rules-south-africa': '2026-10-12T00:00:00.000Z',
   'port-number-south-africa': '2026-10-12T00:00:00.000Z',
   'vodacom-prepaid-esim-setup': '2026-10-12T00:00:00.000Z',
@@ -119,7 +126,7 @@ const GUIDE_MODIFIED_BY_SLUG: Record<string, string> = {
   'mtn-bozzagigs-eligibility': '2026-10-12T00:00:00.000Z',
   'airtime-data-saving-tips-south-africa': '2026-07-30T00:00:00.000Z',
   'best-data-deals-south-africa': MONTHLY_DEAL_REVIEW_MODIFIED_ISO,
-  'cheap-night-data-south-africa': '2026-10-12T00:00:00.000Z',
+  'cheap-night-data-south-africa': '2026-12-12T00:00:00.000Z',
   'cheapest-1gb-data-south-africa': '2026-10-12T00:00:00.000Z',
   'convert-airtime-to-data-south-africa': '2026-08-02T00:00:00.000Z',
   'buy-data-with-bank-apps-south-africa': '2026-06-18T00:00:00.000Z',
@@ -164,7 +171,7 @@ const GUIDE_MODIFIED_BY_SLUG: Record<string, string> = {
 const COMPARISON_GUIDE_MODIFIED_BY_SLUG: Record<string, string> = {
   'best-monthly-data-deals-south-africa': '2026-10-12T00:00:00.000Z',
   'best-prepaid-data-deals-south-africa': '2026-10-12T00:00:00.000Z',
-  'cheap-night-data-south-africa': '2026-10-12T00:00:00.000Z',
+  'cheap-night-data-south-africa': '2026-12-12T00:00:00.000Z',
   'cheapest-1gb-data-south-africa': '2026-10-12T00:00:00.000Z',
   'cheapest-2gb-data-south-africa': '2026-12-02T00:00:00.000Z',
   'cheapest-5gb-data-south-africa': '2026-12-02T00:00:00.000Z',
@@ -187,7 +194,7 @@ const NETWORK_PAGE_MODIFIED_BY_SLUG: Record<string, string> = {
   'cell-c': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
   // Scoped page-copy corrections; pricing and USSD audit dates remain separate.
   mtn: '2026-10-22T00:00:00.000Z',
-  rain: '2026-10-22T00:00:00.000Z',
+  rain: '2026-12-12T00:00:00.000Z',
   telkom: '2026-10-12T00:00:00.000Z',
   vodacom: OCTOBER_PRICING_REVIEW_MODIFIED_ISO
 };

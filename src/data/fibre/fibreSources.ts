@@ -91,6 +91,36 @@ export const fibreSources: FibreSource[] = [
     note: 'FNO page for FTTH, Frogfoot Air and ordering through preferred ISPs.'
   },
   {
+    id: 'frogfoot-coverage',
+    label: 'Check a Frogfoot address',
+    url: 'https://www.frogfoot.co.za/coverage/',
+    note: 'Enter your street address on the network map and check the result for your property.'
+  },
+  {
+    id: 'frogfoot-faqs',
+    label: 'Frogfoot coverage and installation questions',
+    url: 'https://www.frogfoot.co.za/faqs/',
+    note: 'What the rollout status means and who can check the progress of an order.'
+  },
+  {
+    id: 'frogfoot-air',
+    label: 'Frogfoot Air coverage and equipment',
+    url: 'https://www.frogfoot.co.za/enhancedair/',
+    note: 'Check for the Wi-Fi-only service at a specific complex or unit.'
+  },
+  {
+    id: 'axxess-frogfoot-air',
+    label: 'Axxess Frogfoot Air',
+    url: 'https://www.axxess.co.za/fibre/provider/frogfoot-air',
+    note: 'Check the Air package and eligibility for installation offers.'
+  },
+  {
+    id: 'axxess-frogfoot',
+    label: 'Axxess standard Frogfoot fibre',
+    url: 'https://www.axxess.co.za/fibre/provider/frogfoot',
+    note: 'Compare upload speeds, router delivery charges and promotional conditions.'
+  },
+  {
     id: 'octotel',
     label: 'Octotel',
     url: 'https://octotel.co.za/',

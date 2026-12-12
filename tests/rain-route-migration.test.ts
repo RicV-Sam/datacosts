@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { getIndexableRoutes, getPrerenderRoutes, getSitemapRoutes } from '../src/config/routeCatalog';
 import { getRedirectAlias, REDIRECT_ALIASES } from '../src/config/redirectAliases';
 import { bundles } from '../src/data';
+import { rainHomeWifi, rainHomeWifiSchema } from '../src/data/rainHomeWifi';
 import { NetworkPage } from '../src/pages/NetworkPage';
 import { getNetworkModifiedIso, getNetworkPageModifiedIso, getNetworkUssdModifiedIso } from '../src/seo/contentDates';
 
@@ -48,18 +49,49 @@ test('Rain renders unlimited home plans and qualified account help without prepa
   const html = renderNetwork('rain');
   const table = html.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/)?.[1] ?? '';
   assert.ok(table, 'Rain price table must render without JavaScript');
-  assert.equal((table.match(/Not applicable — unlimited plan/g) ?? []).length, 2);
-  assert.equal((table.match(/Monthly plan/g) ?? []).length, 2);
-  assert.match(html, /Not applicable — unlimited plan/);
-  assert.doesNotMatch(html, /R0\.00\/GB|Monthly Once-off|Rain prepaid bundle prices|Rain airtime advance codes|commonly used Rain USSD/);
-  assert.match(html, /Listed Rain home-internet plans/);
+  assert.equal((table.match(/<tr\b/g) ?? []).length, 3);
+  assert.equal((html.match(/<table\b/g) ?? []).length, 1);
+  assert.doesNotMatch(html, /\/GB|Best Value|Monthly Once-off|Rain prepaid bundle prices|Rain airtime advance codes|commonly used Rain USSD/);
+  assert.match(html, /Rain 5G home WiFi prices/);
+  assert.match(html, /month to month/);
+  assert.match(html, /12 December 2026/);
+  assert.match(html, /amount due today, the delivery charge and your next payment date/);
+  assert.match(html, /return loaned equipment/);
+  assert.match(html, /R995 a month/);
   assert.match(html, /Rain account and balance help/);
   assert.match(html, /legacy 4G Mobile Services terms/);
   assert.match(html, /href="https:\/\/www\.rain\.co\.za\/faqs"[^>]*>Rain&#x27;s official FAQ/);
   assert.match(html, /Official Rain account help/);
   assert.doesNotMatch(html, /href="\/fix\/rain-balance-check\/"/);
-  assert.match(table, /R679/);
-  assert.match(table, /R799/);
+  const compact = table.replace(/\s/g, '');
+  assert.match(compact, /Upto30Mbps.*R679.*R8148/);
+  assert.match(compact, /Upto60Mbps.*R799.*R9588/);
+  assert.match(compact, /Noplanspeedcap.*twoWiFiextenders.*R1199.*R14388/);
+  for (const url of Object.values(rainHomeWifi.sources)) {
+    assert.ok(html.includes(`href="${url}"`), `missing source link to ${url}`);
+  }
+});
+
+test('Rain schema lists fixed home services, monthly costs and no implied stock status', () => {
+  const schema = rainHomeWifiSchema('https://datacost.co.za/network/rain/');
+  assert.deepEqual(schema.itemListElement.map(({ item }) => item.offers.priceSpecification.price), [679, 799, 1199]);
+  for (const { item } of schema.itemListElement) {
+    assert.equal(item.serviceType, '5G home WiFi');
+    assert.equal(item.offers.priceSpecification.unitCode, 'MON');
+    assert.equal(item.offers.priceSpecification.priceCurrency, 'ZAR');
+    assert.ok(!('availability' in item.offers));
+  }
+});
+
+test('each operator links to settings and Vodacom connects the two night data tools', () => {
+  for (const slug of ['cell-c', 'mtn', 'rain', 'telkom', 'vodacom']) {
+    const html = renderNetwork(slug);
+    assert.ok(html.includes('href="/guides/internet-settings-south-africa/"'), slug);
+    if (slug === 'vodacom') {
+      assert.ok(html.includes('href="/network/vodacom/night-data/"'));
+      assert.ok(html.includes('href="/guides/cheap-night-data-south-africa/"'));
+    }
+  }
 });
 
 test('finite MTN value formatting and other operator copy survive the scoped corrections', () => {
@@ -75,9 +107,10 @@ test('finite MTN value formatting and other operator copy survive the scoped cor
   assert.doesNotMatch(vodacom, /Not applicable — unlimited plan/);
 });
 
-test('page corrections do not recertify Rain or MTN pricing and USSD evidence', () => {
+test('reviewing Rain home WiFi does not recertify historic pricing or USSD evidence', () => {
+  assert.equal(getNetworkPageModifiedIso('rain'), '2026-12-12T00:00:00.000Z');
+  assert.equal(getNetworkPageModifiedIso('mtn'), '2026-10-22T00:00:00.000Z');
   for (const slug of ['rain', 'mtn']) {
-    assert.equal(getNetworkPageModifiedIso(slug), '2026-10-22T00:00:00.000Z');
     assert.equal(getNetworkModifiedIso(slug), '2026-10-02T00:00:00.000Z');
     assert.equal(getNetworkUssdModifiedIso(slug), '2026-09-01T00:00:00.000Z');
   }

@@ -32,6 +32,7 @@ const sitemapGroups: SitemapGroup[] = [
       ...Object.values(decisionTools).map((tool) => ({ href: tool.path, label: tool.title })),
       { href: '/tools/daily-vs-monthly-data-calculator/', label: 'Daily vs Monthly Data Bundle Calculator' },
       { href: '/network/', label: 'Network Comparison Hub' },
+      { href: '/guides/internet-settings-south-africa/', label: 'Phone and router internet settings' },
       { href: '/guides/', label: 'South Africa Mobile Data Guides' },
       { href: '/ussd-codes-south-africa/', label: 'USSD Codes South Africa' },
       { href: '/alerts/', label: 'Data Deal Alerts' },
