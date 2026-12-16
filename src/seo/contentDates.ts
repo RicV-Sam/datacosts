@@ -42,7 +42,7 @@ const STATIC_ROUTE_MODIFIED_ISO: Record<string, string> = {
   '/fibre/coverage-by-area/': FIBRE_REVIEW_MODIFIED_ISO,
   '/fix/': '2026-10-16T00:00:00.000Z',
   '/videos/': '2026-11-03T00:00:00.000Z',
-  '/guides/': '2026-10-16T00:00:00.000Z',
+  '/guides/': '2026-12-16T00:00:00.000Z',
   '/tools/usable-data-cost-calculator/': '2026-10-12T00:00:00.000Z',
   '/tools/contract-vs-prepaid-phone-calculator/': '2026-10-12T00:00:00.000Z',
   '/tools/data-bundle-selector/': '2026-12-02T00:00:00.000Z',
@@ -63,7 +63,7 @@ const STATIC_ROUTE_MODIFIED_ISO: Record<string, string> = {
   '/telkom-ussd-codes/': '2026-12-02T00:00:00.000Z',
   '/terms/': '2026-05-10T00:00:00.000Z',
   '/trust/': PUBLISHER_REVIEW_MODIFIED_ISO,
-  '/travel-sims-south-africa/': EDITORIAL_AUDIT_MODIFIED_ISO,
+  '/travel-sims-south-africa/': '2026-12-16T00:00:00.000Z',
   '/ussd-codes-south-africa/': '2026-12-12T00:00:00.000Z',
   '/vodacom-ussd-codes/': PRICING_AUDIT_MODIFIED_ISO
 };
@@ -119,7 +119,7 @@ const GUIDE_MODIFIED_BY_SLUG: Record<string, string> = {
   'internet-settings-south-africa': '2026-12-12T00:00:00.000Z',
   'icasa-data-rollover-rules-south-africa': '2026-10-12T00:00:00.000Z',
   'port-number-south-africa': '2026-10-12T00:00:00.000Z',
-  'vodacom-prepaid-esim-setup': '2026-10-12T00:00:00.000Z',
+  'vodacom-prepaid-esim-setup': '2026-12-16T00:00:00.000Z',
   'vodacom-prepaid-lte-price-plan': '2026-10-12T00:00:00.000Z',
   'data-expiry-rollover-south-africa': '2026-10-12T00:00:00.000Z',
   'mobile-complaints-icasa-south-africa': '2026-10-12T00:00:00.000Z',
@@ -193,10 +193,10 @@ const NETWORK_MODIFIED_BY_SLUG: Record<string, string> = {
 const NETWORK_PAGE_MODIFIED_BY_SLUG: Record<string, string> = {
   'cell-c': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
   // Scoped page-copy corrections; pricing and USSD audit dates remain separate.
-  mtn: '2026-10-22T00:00:00.000Z',
-  rain: '2026-12-12T00:00:00.000Z',
+  mtn: '2026-12-16T00:00:00.000Z',
+  rain: '2026-12-16T00:00:00.000Z',
   telkom: '2026-10-12T00:00:00.000Z',
-  vodacom: OCTOBER_PRICING_REVIEW_MODIFIED_ISO
+  vodacom: '2026-12-16T00:00:00.000Z'
 };
 
 const NETWORK_USSD_MODIFIED_BY_SLUG: Record<string, string> = {

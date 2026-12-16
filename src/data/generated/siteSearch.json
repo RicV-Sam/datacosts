@@ -401,8 +401,9 @@
   },
   {
     "path": "/travel-sims-south-africa/",
-    "title": "Travel sims south africa",
-    "description": "Open this DataCost guide."
+    "title": "South Africa travel SIMs and eSIMs | Prices and ratings",
+    "description": "Compare South Africa travel eSIM prices in rand, networks, hotspot limits, Trustpilot and app ratings. Check local prepaid options, RICA and airport setup.",
+    "keywords": "traveller tourist travel SIM card eSIMs RICA roaming prepaid Android iPhone Ubigi Nomad Roamless Yesim Jetpac Saily Airalo Holafly Roamfly"
   },
   {
     "path": "/guides/buy-data-with-bank-apps-south-africa/",
@@ -632,8 +633,8 @@
   },
   {
     "path": "/guides/vodacom-prepaid-esim-setup/",
-    "title": "Vodacom Prepaid eSIM Setup and SIM Swap: What to Check",
-    "description": "Set up a Vodacom prepaid eSIM: check compatibility, RICA, the till-slip QR code, swap approval, device changes and lost-code recovery."
+    "title": "Vodacom prepaid eSIM setup, swap fees and airtime needed",
+    "description": "Check Vodacom’s R15 iPhone conversion fee and R20 airtime minimum, the R25 VodaPay swap and how to register a new prepaid eSIM with a store QR code."
   },
   {
     "path": "/guides/vodacom-prepaid-lte-price-plan/",
@@ -1174,12 +1175,14 @@
   {
     "path": "/network/vodacom/",
     "title": "Vodacom data bundles and network guide",
-    "description": "Compare Vodacom data bundles, prepaid deals, USSD codes, price, validity, and use case before you buy. Check coverage in the places that matter to you, and verify personalised offers live on your own line."
+    "description": "Compare Vodacom data bundles, prepaid deals, USSD codes, price, validity, and use case before you buy. Check coverage in the places that matter to you, and verify personalised offers live on your own line.",
+    "keywords": "How much airtime do I need for a Vodacom prepaid eSIM?"
   },
   {
     "path": "/network/mtn/",
     "title": "MTN data bundles and network guide",
-    "description": "Compare MTN data bundles, prepaid deals, USSD codes, price, validity, and use case before you buy. Made4U and other personalised offers can differ by SIM, tariff, location and campaign."
+    "description": "Compare MTN data bundles, prepaid deals, USSD codes, price, validity, and use case before you buy. Made4U and other personalised offers can differ by SIM, tariff, location and campaign.",
+    "keywords": "Can I get an MTN prepaid eSIM online?"
   },
   {
     "path": "/network/telkom/",
@@ -1195,7 +1198,7 @@
     "path": "/network/rain/",
     "title": "Rain WiFi packages and 5G home internet prices",
     "description": "Compare home WiFi speeds, monthly prices, loan routers and rainOne Unlimited.",
-    "keywords": "Rain WiFi deals home wireless packages router"
+    "keywords": "Rain WiFi deals home wireless packages router LoopPhone eSIM"
   },
   {
     "path": "/network/vodacom/cheapest-1gb/",

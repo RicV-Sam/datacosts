@@ -422,9 +422,11 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
 
         <TrustPanel
           lastReviewed={lastUpdated}
-          sources={isRain
+          sources={(isRain
             ? 'Rain’s 5G home WiFi and rainOne plan lists, FAQ and service terms.'
-            : `${network.name} public bundle pages, app or USSD self-service routes, listed prepaid bundles, and DataCost comparison tables.`}
+            : `${network.name} public bundle pages, app or USSD self-service routes, listed prepaid bundles, and DataCost comparison tables.`) + (pageData.esim
+            ? ` The ${formatIsoForDisplay(pageData.esim.checkedAt)} review covers eSIM guidance only. See separate dates for price checks.`
+            : '')}
           className="mb-12"
         />
 
@@ -699,6 +701,18 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
                 </tbody>
               </table>
             </div>
+          </section>
+        )}
+
+        {pageData.esim && (
+          <section id="esim" aria-labelledby="network-esim" className="google-anno-skip mb-12 scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6">
+            <h2 id="network-esim" className="text-2xl font-black tracking-tight">{pageData.esim.title}</h2>
+            <p className="mt-3 text-slate-700 leading-relaxed">{pageData.esim.advice}</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-[#176329]">
+              {pageData.esim.links.map(item => <a key={item.href} className="underline underline-offset-4" href={item.href}>{item.label}</a>)}
+              <a className="underline underline-offset-4" href="/travel-sims-south-africa/">Travel eSIM prices and ratings</a>
+            </div>
+            <p className="mt-4 text-xs text-slate-600">eSIM guidance checked {formatIsoForDisplay(pageData.esim.checkedAt)}</p>
           </section>
         )}
 

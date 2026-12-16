@@ -4,7 +4,6 @@ import { Router, TowerControl, Signal, Globe, Zap, ArrowRight } from 'lucide-rea
 import { NetworkName } from '../types';
 import { networkMetadata, bundles } from '../data';
 import { networkPages } from '../data/networks';
-import { formatIsoForDisplay, getNetworkPageModifiedIso } from '../seo/contentDates';
 
 interface NetworkCardProps {
   network: NetworkName;
@@ -34,7 +33,11 @@ export const NetworkCard: React.FC<NetworkCardProps & { hasLowestReviewedCostPer
     : Infinity;
   const minimumListedPrice = Math.min(...allNetworkBundles.map(b => b.price));
   const networkPage = Object.values(networkPages).find(p => p.networkName === network);
-  const lastUpdated = networkPage ? formatIsoForDisplay(getNetworkPageModifiedIso(networkPage.slug)) : '';
+  // An eSIM or support edit on the network page does not recheck any bundle.
+  const lastCheck = verifiedBundles.map(b => b.lastVerified!).sort().at(-1);
+  const lastUpdated = lastCheck && new Date(lastCheck).toLocaleDateString('en-GB', {
+    timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
+  });
 
   return (
     <motion.div
@@ -92,7 +95,7 @@ export const NetworkCard: React.FC<NetworkCardProps & { hasLowestReviewedCostPer
       </div>
 
       <div className="mb-6">
-        <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Updated: {lastUpdated}</span>
+        <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{lastUpdated ? 'Latest bundle check · ' + lastUpdated : 'Confirm current prices'}</span>
       </div>
 
       <a

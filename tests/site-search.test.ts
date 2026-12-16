@@ -13,6 +13,11 @@ test('search covers canonical indexable routes once and never exposes drafts or 
 });
 test('existing help, fibre and tools are discoverable beyond the former eight guides', () => {
   for (const [query, path] of [
+    ['Holafly', '/travel-sims-south-africa/'],
+    ['travel esim', '/travel-sims-south-africa/'],
+    ['Vodacom eSIM', '/guides/vodacom-prepaid-esim-setup/'],
+    ['MTN eSIM', '/network/mtn/'],
+    ['Rain eSIM', '/network/rain/'],
     ['MTN APN', '/fix/mtn-apn-settings/'],
     ['fiber installation', '/fibre/fibre-installation-costs-south-africa/'],
     ['rollover', '/guides/icasa-data-rollover-rules-south-africa/'],

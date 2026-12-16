@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { providers, ratings, priceCheck, ratingCheck, travelRoute } from '../src/data/travelEsims';
+import { fixedOffers, isRecentPriceCheck, localBundles, sortRatings, zar } from '../src/utils/travelEsims';
+import { getRouteModifiedIso } from '../src/seo/contentDates';
+import { discoveryGuides } from '../src/data/discoveryGuides';
+
+test('the travel sample covers the requested days and GB with one qualifying package per provider', () => {
+  for (const days of [7, 14, 30]) for (const gb of [1, 3, 5, 10, 20]) {
+    const rows = fixedOffers(gb, days);
+    assert.equal(rows.length, 6);
+    assert.equal(new Set(rows.map(r => r.name)).size, rows.length);
+    rows.forEach((r, index) => {
+      const eligible = providers.find(p => p.name === r.name)!.plans.filter(([size, duration]) => size >= gb && duration >= days);
+      assert.equal(r.usd, Math.min(...eligible.map(p => p[2])));
+      assert.ok(r.size >= gb && r.duration >= days);
+      assert.ok(!index || rows[index-1].usd <= r.usd);
+      assert.ok(r.source.startsWith('https://'));
+      assert.doesNotMatch(r.source, /affiliate|utm_|partnero|impact\.com/i);
+    });
+  }
+  assert.deepEqual(fixedOffers(10, 31), []);
+  assert.deepEqual(fixedOffers(0, 30), []);
+  assert.deepEqual(fixedOffers(10, NaN), []);
+  const month = fixedOffers(10, 30);
+  assert.deepEqual(month.map(row => row.name), ['Nomad','Ubigi','Roamless','Yesim','Jetpac','Saily']);
+  assert.deepEqual(month.filter(row => row.promotion).map(row => row.name), ['Yesim', 'Jetpac']);
+  assert.equal(zar(month[0].usd), 317);
+  assert.equal(month[1].networks, 'MTN / Telkom');
+  assert.equal(fixedOffers(10, 7).find(row => row.name === 'Ubigi')!.networks, null);
+  assert.deepEqual(fixedOffers(10, 7).filter(r => r.usd === 18).map(r => r.name), ['Nomad','Ubigi']);
+  assert.equal(fixedOffers(3, 14).find(row => row.name === 'Ubigi')!.duration, 15);
+  assert.equal(fixedOffers(3, 30).find(row => row.name === 'Ubigi')!.size, 10);
+});
+
+test('local prepaid examples exclude promotional extras and honour duration', () => {
+  assert.deepEqual(localBundles(10, 7), {air:[10,150], bank:[10,7,99]});
+  assert.deepEqual(localBundles(10, 14).bank, [10,30,150]);
+  assert.deepEqual(localBundles(20, 30), {air:undefined, bank:[20,30,250]});
+  assert.deepEqual(localBundles(3, 30).air, [5,100]);
+});
+
+test('ratings keep unknown scores out of ties and link to each public listing', () => {
+  assert.equal(ratings.length, 9);
+  for (const row of ratings) {
+    assert.ok(row.apple.url.startsWith('https://apps.apple.com/za/'));
+    assert.equal(new URL(row.play.url).searchParams.get('gl'), 'ZA');
+    if (row.trust) assert.equal(new URL(row.trust.url).hostname, 'www.trustpilot.com');
+    for (const value of [row.apple, row.play, row.trust]) {
+      if (value?.score == null) assert.equal(row.name, 'Roamfly');
+      else assert.ok(value.score > 0 && value.score <= 5 && Number(value.count) > 0);
+    }
+  }
+  for (const key of ['trust', 'apple', 'play'] as const) {
+    const sorted = sortRatings(key);
+    assert.equal(sorted.at(-1)?.name, 'Roamfly');
+    assert.equal(sorted[0].name, 'Holafly');
+  }
+  assert.deepEqual(sortRatings('trust').slice(0,3).map(row => row.name), ['Holafly','Saily','Jetpac']);
+  assert.equal(sortRatings('name')[0].name, 'Airalo');
+});
+
+test('pricing recency is independent of route metadata and falls back to historical examples', () => {
+  assert.equal(priceCheck, '2026-12-16');
+  assert.equal(ratingCheck, '2026-12-16');
+  assert.equal(isRecentPriceCheck(new Date('2026-12-15T23:59:59Z')), false);
+  assert.equal(isRecentPriceCheck(new Date('2027-01-14T23:59:59Z')), true);
+  assert.equal(isRecentPriceCheck(new Date('2027-01-15T00:00:00Z')), false);
+  const guide = discoveryGuides.find(g => g.slug === 'vodacom-prepaid-esim-setup')!;
+  for (const route of [travelRoute, '/guides/' + guide.slug + '/']) {
+    assert.equal(getRouteModifiedIso(route), '2026-12-16T00:00:00.000Z');
+  }
+  assert.equal(guide.lastReviewedAt, '2026-12-16');
+  assert.match(guide.intro, /R15.*R20 airtime.*VodaPay.*R25/);
+  assert.ok(guide.officialSources?.some(s => s.href.endsWith('/terms/esim-transfer')));
+  assert.ok(guide.officialSources?.some(s => s.href.endsWith('/help/sim-cards-esim-and-puk')));
+});

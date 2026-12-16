@@ -9,6 +9,7 @@ import { getRedirectAlias, REDIRECT_ALIASES } from '../src/config/redirectAliase
 import { bundles } from '../src/data';
 import { rainHomeWifi, rainHomeWifiSchema } from '../src/data/rainHomeWifi';
 import { NetworkPage } from '../src/pages/NetworkPage';
+import { NetworkCard } from '../src/components/NetworkCards';
 import { getNetworkModifiedIso, getNetworkPageModifiedIso, getNetworkUssdModifiedIso } from '../src/seo/contentDates';
 
 const LEGACY_RAIN_PATH = '/network/rain/rain-unlimited-4g-data-price/';
@@ -107,10 +108,16 @@ test('finite MTN value formatting and other operator copy survive the scoped cor
   assert.doesNotMatch(vodacom, /Not applicable — unlimited plan/);
 });
 
-test('reviewing Rain home WiFi does not recertify historic pricing or USSD evidence', () => {
-  assert.equal(getNetworkPageModifiedIso('rain'), '2026-12-12T00:00:00.000Z');
-  assert.equal(getNetworkPageModifiedIso('mtn'), '2026-10-22T00:00:00.000Z');
-  for (const slug of ['rain', 'mtn']) {
+test('updating eSIM guidance does not recertify historic pricing or USSD evidence', () => {
+  for (const slug of ['rain', 'mtn', 'vodacom']) {
+    assert.equal(getNetworkPageModifiedIso(slug), '2026-12-16T00:00:00.000Z');
+    const network = slug === 'mtn' ? 'MTN' : slug === 'rain' ? 'Rain' : 'Vodacom';
+    const card = renderToStaticMarkup(React.createElement(NetworkCard, { network, onViewDeals: () => {} }));
+    assert.match(card, /Latest bundle check · 2 October 2026/);
+    assert.doesNotMatch(card, /16 December 2026/);
+    const html = renderNetwork(slug);
+    assert.match(html, /eSIM guidance checked 16 December 2026/);
+    assert.ok(html.includes('href="/travel-sims-south-africa/"'));
     assert.equal(getNetworkModifiedIso(slug), '2026-10-02T00:00:00.000Z');
     assert.equal(getNetworkUssdModifiedIso(slug), '2026-09-01T00:00:00.000Z');
   }

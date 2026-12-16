@@ -68,26 +68,33 @@ export const discoveryGuides: Guide[] = ([
   },
   {
     slug: 'vodacom-prepaid-esim-setup',
-    title: 'Vodacom Prepaid eSIM Setup and SIM Swap: What to Check',
+    title: 'Vodacom prepaid eSIM setup, swap fees and airtime needed',
     h1: 'Vodacom prepaid eSIM setup and SIM swaps',
-    metaDescription: 'Set up a Vodacom prepaid eSIM: check compatibility, RICA, the till-slip QR code, swap approval, device changes and lost-code recovery.',
-    intro: 'Vodacom’s current prepaid route uses an eSIM QR code printed on a till slip. New activation and moving an existing number onto eSIM follow different approval steps. Check the exact device and store quote before buying.',
-    stepsTitle: 'Choose the right activation path',
+    metaDescription: 'Check Vodacom’s R15 iPhone conversion fee and R20 airtime minimum, the R25 VodaPay swap and how to register a new prepaid eSIM with a store QR code.',
+    intro: 'Keeping your Vodacom prepaid number? A supported iPhone conversion or transfer costs R15 and needs at least R20 airtime. A physical SIM to eSIM swap in VodaPay costs R25 and needs R25 airtime. For a new prepaid number, ask the store for the current eSIM price and complete RICA before scanning the QR code.',
+    stepsTitle: 'Which eSIM setup do you need?',
     steps: [
-      { title: 'Check compatibility and get connected', description: 'Confirm eSIM support for your exact phone model and software with the manufacturer and Vodacom. Update the phone, and use a reliable internet connection for profile download. Vodacom’s shopping FAQ requires activation within South Africa.' },
-      { title: 'New prepaid number: register before scanning', description: 'Buy through a Vodacom branded store and retain the printed QR slip. Complete RICA before scanning. Vodacom’s RICA help lists a South African ID for citizens or a valid passport for foreign nationals; address evidence can depend on registration type. Use its official help page to reach an approved registration channel.' },
-      { title: 'Existing number: finish the swap first', description: 'Tell the agent you want a physical-SIM-to-eSIM swap. The number must be active and able to receive SMS. Vodacom validates the request and sends a confirmation code to that number; its terms say agents cannot view that code and you must not share it. Scan only after the swap has completed.' },
-      { title: 'Install and test', description: 'Use the phone’s built-in SIM or mobile-network settings to add the provider’s QR profile, then follow the device prompts. Select the intended line for data if using two SIMs. Test incoming SMS, calls and data before relying on the new setup.' },
-      { title: 'Changing phones or losing the QR slip', description: 'Vodacom’s current FAQ says a device move requires a SIM swap; do not assume phone-to-phone self-service transfer is supported. A lost prepaid QR slip cannot be reprinted under the terms: a replacement eSIM purchase may be needed. Ask support before deleting a working profile or trying a QR on another phone.' },
-      { title: 'Keep provider rules separate', description: 'This is a Vodacom prepaid guide. Contract and Top Up QR delivery uses email, and other providers have their own fees and transfer processes. Current store charges have not been independently confirmed here; ask for the new-activation or swap price before paying.' }
+      { title: 'Check the phone and the line', description: 'Confirm your exact model with Vodacom, update the software and connect to reliable Wi-Fi. Choose one method and finish it there. A pending SIM swap can block an iPhone transfer.' },
+      { title: 'Convert on an eligible iPhone or transfer to another iPhone', description: 'Vodacom’s Apple terms require a supported device on iOS 16 or later. Sign in to your Apple account and use the mobile network settings on the device. Keep both phones nearby for a transfer. The R15 fee comes from your prepaid airtime. The R20 minimum is the balance you need before you start.' },
+      { title: 'Swap a physical SIM using VodaPay', description: 'Vodacom’s SIM help page lists a once-off R25 fee. Have at least R25 airtime on prepaid. Follow the VodaPay app prompts. The physical SIM stops working when the eSIM activates.' },
+      { title: 'Get a new prepaid number in store', description: 'Ask a Vodacom store for a prepaid eSIM. Keep the separate QR slip and receipt safe. Register with RICA before you scan. South African citizens need a valid South African ID and foreign nationals need a valid passport. Address evidence can depend on the registration route. Confirm the store price separately.' },
+      { title: 'Use a store QR code for an existing number', description: 'Keep your active SIM available to receive the SMS confirmation code. Never share it with anyone, including a store agent. Wait for the old SIM to lose service after the authorised swap. Only then scan the QR code in your phone’s SIM settings and enter the code when prompted.' },
+      { title: 'Test the new profile', description: 'Select the intended line for data and test incoming SMS, calls and mobile data. Ask Vodacom before deleting a working profile. A lost prepaid QR slip cannot be reprinted and you may need to buy a replacement.' }
     ],
     faq: [
-      { question: 'Does an eSIM avoid RICA?', answer: 'No. A new Vodacom eSIM must complete RICA before the QR profile is scanned.' },
-      { question: 'Is this the same as porting?', answer: 'No. A SIM swap changes the SIM serving an existing Vodacom line. Porting moves a number between providers.' }
+      { question: 'Is R20 the Vodacom prepaid eSIM fee?', answer: 'The fee is R15 for an eligible conversion or transfer through iPhone settings. R20 is the minimum airtime balance for that route. A physical SIM to eSIM swap in VodaPay needs R25 airtime and costs R25.' },
+      { question: 'Can I move my Vodacom eSIM while abroad?', answer: 'Vodacom’s general FAQ says to activate in South Africa. Its separate Apple terms allow eligible conversions and transfers abroad with international roaming enabled. Roaming charges can apply. For a new store QR activation, plan to be in South Africa.' },
+      { question: 'What if my old iPhone is missing?', answer: 'Apple transfer requires both devices. Contact Vodacom to protect the old line and arrange a replacement SIM. The transfer terms direct customers with a lost or stolen device to a physical SIM swap.' },
+      { question: 'Does an eSIM avoid RICA?', answer: 'No. Complete RICA on a new Vodacom eSIM before scanning the profile.' },
+      { question: 'Is this the same as porting?', answer: 'A SIM swap keeps your line with Vodacom. Porting moves the number to another provider.' }
     ],
-    sourceSummary: 'Vodacom activation terms, shopping FAQ and RICA help read 12 October 2026. No handset compatibility list or current store fee is assumed.',
-    officialSources: [esim, esimHelp, rica],
-    nextSteps: [link('port-number-south-africa', 'Switch providers while keeping a number', 'A port is different from an eSIM swap.'), { href: '/travel-sims-south-africa/', label: 'Visitor SIM and travel eSIM choices', description: 'Compare the separate travel use case.', action: 'route' }]
+    sourceSummary: 'Vodacom’s Apple transfer terms, VodaPay swap guidance, prepaid QR terms, setup FAQ and RICA guidance checked 16 December 2026. Store fees remain unconfirmed.',
+    officialSources: [
+      source('Vodacom Apple transfer and conversion terms', 'https://www.vodacom.co.za/vodacom/terms/esim-transfer', 'Eligible iPhones, R15 service fee, R20 prepaid airtime minimum, transfer abroad and device requirements.'),
+      source('Vodacom SIM and eSIM help', 'https://www.vodacom.co.za/vodacom/help/sim-cards-esim-and-puk', 'VodaPay physical SIM conversion fee, airtime and deactivation of the old SIM.'),
+      esim, esimHelp, rica,
+    ],
+    nextSteps: [link('port-number-south-africa', 'Keep your number when switching provider', 'Check the separate porting procedure.'), { href: '/travel-sims-south-africa/', label: 'Compare travel eSIM prices and app ratings', description: 'Compare visitor data with a local South African line.', action: 'route' }]
   },
   {
     slug: 'vodacom-prepaid-lte-price-plan',
@@ -179,4 +186,4 @@ export const discoveryGuides: Guide[] = ([
     officialSources: [bozza],
     nextSteps: [{ href: '/tools/usable-data-cost-calculator/', label: 'Calculate value for your usage', description: 'Exclude night data you will not use.', action: 'route' }, { href: '/network/mtn/', label: 'MTN network page', description: 'Other public and personalised products have different rules.', action: 'route' }]
   }
-] satisfies Omit<Guide, 'comparisonType'>[]).map((guide) => ({ ...guide, nextStepsTitle: 'Useful next steps', nextStepsIntro: 'Use the relevant checklist or calculator below to continue with your decision.', comparisonType: 'all' as const, publishedAt: '2026-10-12', lastReviewedAt: '2026-10-12' }));
+] satisfies Omit<Guide, 'comparisonType'>[]).map((guide) => ({ ...guide, nextStepsTitle: 'Useful next steps', nextStepsIntro: 'Use the relevant checklist or calculator below to continue with your decision.', comparisonType: 'all' as const, publishedAt: '2026-10-12', lastReviewedAt: guide.slug === 'vodacom-prepaid-esim-setup' ? '2026-12-16' : '2026-10-12' }));

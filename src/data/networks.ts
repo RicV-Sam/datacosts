@@ -3,6 +3,10 @@ import { NetworkName } from '../types';
 export interface NetworkPageData {
   slug: string;
   networkName: NetworkName;
+  esim?: {
+    title: string; advice: string; checkedAt: string;
+    links: { label: string; href: string }[];
+  };
   intro: string;
   tips: string[];
   extraSavingsTips?: string[];
@@ -30,6 +34,16 @@ export const networkPages: Record<string, NetworkPageData> = {
   'vodacom': {
     slug: 'vodacom',
     networkName: 'Vodacom',
+    esim: {
+      title: 'How much airtime do I need for a Vodacom prepaid eSIM?',
+      advice: 'On a supported iPhone, conversion or transfer in settings costs R15 and requires at least R20 airtime. A physical SIM to eSIM swap in VodaPay costs R25 and requires R25 airtime. A new prepaid number follows the store QR and RICA process.',
+      checkedAt: '2026-12-16',
+      links: [
+        { label: 'Vodacom prepaid eSIM setup', href: '/guides/vodacom-prepaid-esim-setup/' },
+        { label: 'Apple transfer terms', href: 'https://www.vodacom.co.za/vodacom/terms/esim-transfer' },
+        { label: 'VodaPay swap guidance', href: 'https://www.vodacom.co.za/vodacom/help/sim-cards-esim-and-puk' },
+      ],
+    },
     intro: 'Compare Vodacom data bundles, prepaid deals, USSD codes, price, validity, and use case before you buy. Check coverage in the places that matter to you, and verify personalised offers live on your own line.',
     bestFor: 'Comparing public and personalised offers after a local coverage check',
     verdictSummary: 'Compare bundle validity, allocation and the live personalised menu on your own line, then check the official coverage map and test locally before choosing.',
@@ -167,6 +181,16 @@ export const networkPages: Record<string, NetworkPageData> = {
   'mtn': {
     slug: 'mtn',
     networkName: 'MTN',
+    esim: {
+      title: 'Can I get an MTN prepaid eSIM online?',
+      advice: 'MTN offers online signup and RICA for a new prepaid number. To move an existing MTN prepaid number from a physical SIM to eSIM, its switching guide directs you to an MTN store. Its general terms also describe store QR activation. Check your phone and the route for your specific line before starting.',
+      checkedAt: '2026-12-16',
+      links: [
+        { label: 'MTN eSIM setup and switching', href: 'https://www.mtn.co.za/home/esim/' },
+        { label: 'MTN eSIM terms', href: 'https://www.mtn.co.za/home/terms-and-conditions/content/esim-smartphone-and-wearable-product-terms-and-conditions' },
+        { label: 'Port a number from another provider', href: '/guides/port-number-south-africa/' },
+      ],
+    },
     intro: 'Compare MTN data bundles, prepaid deals, USSD codes, price, validity, and use case before you buy. Made4U and other personalised offers can differ by SIM, tariff, location and campaign.',
     bestFor: 'Comparing public and personalised prepaid options',
     verdictSummary: 'Compare MTN public and personalised offers on the same allocation and validity, then check the official coverage map and test the locations that matter to you.',
@@ -489,6 +513,12 @@ export const networkPages: Record<string, NetworkPageData> = {
   'rain': {
     slug: 'rain',
     networkName: 'Rain',
+    esim: {
+      title: 'Can I use a Rain eSIM in my own phone?',
+      advice: 'Rain confirms that its LoopPhone uses eSIM only and is locked to Rain in South Africa. Support for an eSIM on your own handset remains unconfirmed here. Ask Rain about your exact model and plan before changing your line.',
+      checkedAt: '2026-12-16',
+      links: [{ label: 'Rain LoopPhone FAQ', href: 'https://www.rain.co.za/faqs' }],
+    },
     intro: 'Rain is different from the prepaid mobile networks in this comparison because it focuses on app- and web-managed monthly products instead of large prepaid USSD bundle menus. Current public families include unlimited home, rainOne Unlimited, unlimited mobile with LoopPhone, and the loop portable router, so compare the product family before treating a Rain price as a normal mobile-data bundle.',
     bestFor: 'Home, fixed-use, and high-volume data where Rain coverage fits',
     strengths: [

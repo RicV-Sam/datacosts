@@ -332,7 +332,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-mesh text-[#1a1c1c] font-sans pb-24">
+    <div className={`min-h-screen text-[#1a1c1c] font-sans pb-24 ${guide.slug === 'vodacom-prepaid-esim-setup' ? 'bg-[#f5f8f7] google-anno-skip' : 'bg-mesh'}`}>
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={guide.metaDescription} />

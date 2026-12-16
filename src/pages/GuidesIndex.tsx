@@ -56,7 +56,7 @@ export const GuidesIndex: React.FC<GuidesIndexProps> = ({ onNavigate, onScrollTo
     { slug: 'cheapest-5gb-data-south-africa', title: 'Cheapest 5GB Data South Africa', description: 'Mid-range prepaid comparison for moderate monthly usage.', path: '/guides/cheapest-5gb-data-south-africa/' },
     { slug: 'cheapest-10gb-data-south-africa', title: 'Cheapest 10GB Data South Africa', description: 'Compare currently listed 10GB bundles for practical monthly middle-usage plans.', path: '/guides/cheapest-10gb-data-south-africa/' },
     { slug: 'vodacom-vs-mtn-data-prices', title: 'Vodacom vs MTN Data Prices', description: 'A side-by-side comparison for travellers, commuters, and regular prepaid users.', path: '/guides/vodacom-vs-mtn-data-prices/' },
-    { slug: 'travel-sims-south-africa', title: 'Best Travel SIMs & eSIMs for South Africa', description: 'Practical arrival advice for airport connectivity, local SIMs, and travel eSIM convenience.', path: '/travel-sims-south-africa/' }
+    { slug: 'travel-sims-south-africa', title: 'Travel SIMs and eSIMs for South Africa', description: 'Compare travel data in rand, local prepaid bundles, activation rules and provider ratings.', path: '/travel-sims-south-africa/' }
   ];
 
   const hubSections = [
@@ -97,7 +97,8 @@ export const GuidesIndex: React.FC<GuidesIndexProps> = ({ onNavigate, onScrollTo
       snippet: "If you are choosing between networks, these pages help you compare prices and then check network-specific pages before you buy.",
       links: [
         { slug: 'vodacom-vs-mtn-data-prices', title: 'Vodacom vs MTN Data Prices', path: '/guides/vodacom-vs-mtn-data-prices/' },
-        { slug: 'travel-sims-south-africa', title: 'Best Travel SIMs & eSIMs for South Africa', path: '/travel-sims-south-africa/' },
+        { slug: 'vodacom-prepaid-esim-setup' },
+        { slug: 'travel-sims-south-africa', title: 'Travel SIMs and eSIMs for South Africa', path: '/travel-sims-south-africa/' },
         { slug: 'network-hub', title: 'All South Africa Networks', description: 'Browse Vodacom, MTN, Telkom, Cell C, and Rain pages in one place.', path: '/network/' },
         { slug: 'vodacom-network', title: 'Vodacom Network Page', description: 'Current pricing context, coverage notes, and practical buying tips.', path: '/network/vodacom/' },
         { slug: 'mtn-network', title: 'MTN Network Page', description: 'Plan comparison context and links to current MTN bundle options.', path: '/network/mtn/' }
@@ -203,7 +204,7 @@ export const GuidesIndex: React.FC<GuidesIndexProps> = ({ onNavigate, onScrollTo
       {
         "@type": "ListItem",
         "position": guides.length + 2,
-        "name": "Best Travel SIMs & eSIMs for South Africa",
+        "name": "Travel SIMs and eSIMs for South Africa",
         "url": toCanonicalUrl('/travel-sims-south-africa/')
       }
     ]
