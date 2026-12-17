@@ -79,6 +79,18 @@ export const fibreSources: FibreSource[] = [
     note: 'Public featured fibre packages and address-specific availability language.'
   },
   {
+    id: 'vox-frogfoot-sheet',
+    label: 'Vox home fibre product sheet (PDF, page 3)',
+    url: 'https://www.vox.co.za/wp-content/uploads/2026/05/V387_FTTH-Product-Sheet_FA2_260526.pdf',
+    note: 'The pricing table identifies the 25/10 Mbps Air offer on Frogfoot and shows a starting price only.'
+  },
+  {
+    id: 'vox-frogfoot-terms',
+    label: 'Vox home fibre terms (PDF, section 18)',
+    url: 'https://www.vox.co.za/wp-content/uploads/2026/11/20260903-Vox-FTTH-Broadband-1.pdf',
+    note: 'Frogfoot Air device limits, Wi-Fi band and Ethernet restrictions.'
+  },
+  {
     id: 'vumatel',
     label: 'Vuma fibre',
     url: 'https://vumatel.co.za/',

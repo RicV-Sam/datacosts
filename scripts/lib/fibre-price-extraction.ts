@@ -135,10 +135,18 @@ export function extractFibrePrice(row: FibrePricePackage, html: string): PriceEx
       return matched(price ? parseRand(price[1]) : null);
     }
     case 'vox': {
-      if (row.id !== 'vox-25-10-featured' || row.fnoId !== 'multi-network') return unresolved('Unknown Vox product identity');
-      const block = /25\/10\s*Mbps([\s\S]*?)(?:60\/30\s*Mbps|Our fibre partners|$)/i.exec(textOnly(html));
-      const prices = [...(block?.[1] ?? '').matchAll(/R\s*([\d\s.,]+)\s*pm/gi)];
-      return prices.length === 1 ? matched(parseRand(prices[0][1])) : unresolved('No unique featured Vox 25/10 price');
+      if (row.id !== 'vox-25-10-featured' || row.fnoId !== 'frogfoot' || row.downloadMbps !== 25 ||
+          row.uploadMbps !== 10 || row.priceBasis !== 'advertised_from' || row.confidence !== 'low') {
+        return unresolved('Unknown Vox offer or price basis');
+      }
+      const text = textOnly(html);
+      if (!/promo pricing shown for Frogfoot FNO/i.test(text)) return unresolved('Cannot confirm the Vox network');
+      const cards = text.split(/(?<![\d.,])25\s*Mbps down\s*10\s*Mbps up\b/i);
+      if (cards.length !== 2) return unresolved('Expected a single Vox 25/10 card');
+      const block = cards[1].split(/check coverage|\b\d+\s*Mbps down/i)[0];
+      const price = /\bfrom\s*R\s*([\d\s.,]+)\s*pm\b/i.exec(block);
+      return price && (block.match(/\bR\s*\d/gi) ?? []).length === 1
+        ? matched(parseRand(price[1])) : unresolved('No unique advertised Vox starting price');
     }
     case 'mweb': return unresolved('Mweb exact product, installation eligibility and promotion terms require manual review');
     default: return unresolved(`No extractor for provider ${row.ispId}`);

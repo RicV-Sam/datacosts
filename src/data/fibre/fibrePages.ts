@@ -494,7 +494,7 @@ export const fibrePages: FibrePageDefinition[] = [
       { label: 'Compare speed', text: 'Look at upload speed too, especially for work and cloud backups.' },
       { label: 'Compare terms', text: 'Free installation can still include clawback rules.' }
     ],
-    sourceIds: ['webafrica-fibre', 'axxess-fibre', 'rsaweb-ftth', 'vox-fibre', 'afrihost-prepaid', 'mweb-openserve'],
+    sourceIds: ['webafrica-fibre', 'axxess-fibre', 'rsaweb-ftth', 'vox-fibre', 'vox-frogfoot-sheet', 'afrihost-prepaid', 'mweb-openserve'],
     blocks: [
       {
         type: 'bullets',
@@ -519,7 +519,7 @@ export const fibrePages: FibrePageDefinition[] = [
       },
       { type: 'price-table', id: 'all-prices', title: 'Checked public price examples', limit: 20 },
       { type: 'table', id: 'cost-parts', title: 'Costs to compare beyond monthly price', rows: costRows },
-      standardSourceBlock(['webafrica-fibre', 'axxess-fibre', 'rsaweb-ftth', 'vox-fibre', 'afrihost-prepaid', 'mweb-openserve'])
+      standardSourceBlock(['webafrica-fibre', 'axxess-fibre', 'rsaweb-ftth', 'vox-fibre', 'vox-frogfoot-sheet', 'afrihost-prepaid', 'mweb-openserve'])
     ],
     relatedLinks: [hubLink, budgetFibreLink, coreFibreLinks[4], coreFibreLinks[3], providerLinks[3]]
   }),
@@ -952,7 +952,7 @@ export const fibrePages: FibrePageDefinition[] = [
       { label: 'Work in progress', text: 'The date on the map is an estimate. Keep your current connection until activation.' },
       { label: 'Live', text: 'Confirm the unit number and package with your ISP. A live area can still require a home installation.' }
     ],
-    sourceIds: ['frogfoot', 'frogfoot-faqs', 'frogfoot-air', 'axxess-frogfoot-air', 'axxess-frogfoot'],
+    sourceIds: ['frogfoot', 'frogfoot-faqs', 'frogfoot-air', 'axxess-frogfoot-air', 'axxess-frogfoot', 'vox-frogfoot-sheet', 'vox-frogfoot-terms'],
     blocks: [
       {
         type: 'bullets',
@@ -983,15 +983,17 @@ export const fibrePages: FibrePageDefinition[] = [
         title: 'Compare two providers on the same line',
         bullets: [
           'In the examples above, the extra R211 a month buys three times the upload speed. If your family often backs up photos while someone works on a video call, include upload speed in your decision.',
+          'Vox advertises Frogfoot Air 25/10 Mbps from R435 a month, checked 17 December 2026. Its product sheet gives no regular rate. Ask for the ongoing price before comparing it with Axxess. The Vox gateway supports up to 10 devices on 2.4 GHz Wi-Fi and has no usable Ethernet ports.',
           'Ask each ISP to quote the same product and speed at your address. Match Air with Air and compare both upload and download rates on standard packages.',
           'Request the amount due before activation, the first invoice and the normal monthly debit. Check whether installation, delivery or a loan router adds a fee if you cancel early.',
           'Get the order reference from your ISP. Once it accepts the order and the zone is live, the installation team can arrange access.'
         ],
+        sourceIds: ['vox-frogfoot-sheet', 'vox-frogfoot-terms'],
         links: [coreFibreLinks[4], budgetFibreLink]
       },
       { type: 'price-table', id: 'frogfoot-prices', title: 'Other Frogfoot provider examples', filter: { fnoIds: ['frogfoot'] }, currentOnly: true, limit: 6 },
       { type: 'company-grid', id: 'frogfoot-profile', title: 'Frogfoot role', companyIds: ['frogfoot'] },
-      standardSourceBlock(['frogfoot', 'frogfoot-faqs', 'frogfoot-air', 'axxess-frogfoot-air', 'axxess-frogfoot'])
+      standardSourceBlock(['frogfoot', 'frogfoot-faqs', 'frogfoot-air', 'axxess-frogfoot-air', 'axxess-frogfoot', 'vox-frogfoot-sheet', 'vox-frogfoot-terms'])
     ],
     faqs: [
       { question: 'Does Frogfoot Air need a fibre line?', answer: 'Yes. The line runs to a Wi-Fi gateway inside your home. Air describes how you connect devices to that gateway.' },

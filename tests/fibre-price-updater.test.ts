@@ -2,8 +2,26 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import type { FibrePricePackage, FibrePriceSnapshot } from '../src/data/fibre/fibrePricing';
+import { getFibrePriceSnapshot, getFreshFibrePrices, type FibrePricePackage, type FibrePriceSnapshot } from '../src/data/fibre/fibrePricing';
 import { parseRand, extractFibrePrice, extractRsawebPrice, extractAxxessPrice, extractAfrihostPrepaidPrice, isApprovedFibreSource, prepareFibrePriceDraft, requireCompleteFibreRefresh } from '../scripts/lib/fibre-price-extraction';
+
+test('Vox Frogfoot Air from-price stays outside ongoing price comparisons', () => {
+  const vox = getFibrePriceSnapshot().prices.find(item => item.id === 'vox-25-10-featured')!;
+  assert.equal(vox.fnoId, 'frogfoot');
+  assert.equal(vox.priceBasis, 'advertised_from');
+  assert.ok(!getFreshFibrePrices({}, new Date(vox.checkedAt)).some(item => item.id === vox.id));
+  const offer = '<p>25 Mbps down</p><p>10 Mbps up</p><p>FROM R435 pm*</p>Check coverage';
+  const network = 'Promo pricing shown for Frogfoot FNO';
+  const result = extractFibrePrice(vox, offer + network);
+  assert.equal(result.status, 'matched');
+  if (result.status === 'matched') assert.equal(result.monthlyPrice, 435);
+  for (const html of [offer, offer + offer + network, offer.replace('FROM', 'R450 FROM') + network,
+    offer.replace('FROM R435 pm', '') + '60 Mbps down 30 Mbps up FROM R627 pm ' + network]) {
+    assert.equal(extractFibrePrice(vox, html).status, 'unresolved');
+  }
+  assert.equal(extractFibrePrice({ ...vox, fnoId: 'multi-network' }, offer + network).status, 'unresolved');
+  assert.equal(extractFibrePrice({ ...vox, priceBasis: undefined }, offer + network).status, 'unresolved');
+});
 
 const row: FibrePricePackage = {
   id: 'rsaweb-openserve-webconnect-40-20', ispId: 'rsaweb', fnoId: 'openserve', planName: 'Openserve 40/20',

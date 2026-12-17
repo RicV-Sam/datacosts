@@ -572,12 +572,12 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
           </p>
           {networkSlug === 'vodacom' && (
             <p className="text-slate-600 font-medium leading-relaxed mb-5">
-              On 17 December 2026, we could not confirm the weekly 750MB and 1.5GB or the 30-day 1.5GB and 3GB offers in <a href="https://www.vodacom.co.za/vodacom/shopping/data/prepaid-data" className="text-[#1b6d24] font-semibold hover:underline">Vodacom’s prepaid menu</a>. Check the price and validity on your SIM before buying.
+              On 17 December 2026, we could not confirm the standalone weekly 750MB and 1.5GB or 30-day 1.5GB and 3GB offers in <a href="https://www.vodacom.co.za/vodacom/shopping/data/prepaid-data" className="text-[#1b6d24] font-semibold hover:underline">Vodacom’s prepaid menu</a>. The weekly 1.5GB offer shown there includes another 1.5GB of Night Owl data. Only the first 1.5GB is available all day.
             </p>
           )}
           {networkSlug === 'mtn' && (
             <p className="text-slate-600 font-medium leading-relaxed mb-5">
-              On 17 December 2026, <a href="https://www.mtn.co.za/home/terms-and-conditions/content/mtn-internet-bundles" className="text-[#1b6d24] font-semibold hover:underline">MTN’s price list</a> and its <a href="https://www.mtn.co.za/home/terms-and-conditions/content/mtn-internet-bundles-terms-and-conditions" className="text-[#1b6d24] font-semibold hover:underline">bundle terms</a> disagreed on the 200MB daily and 1GB monthly prices. We left both out of the comparison. Check the price on your line before buying.
+              On 17 December 2026, <a href="https://www.mtn.co.za/home/terms-and-conditions/content/mtn-internet-bundles" className="text-[#1b6d24] font-semibold hover:underline">MTN’s price list</a> and its <a href="https://www.mtn.co.za/home/terms-and-conditions/content/mtn-internet-bundles-terms-and-conditions" className="text-[#1b6d24] font-semibold hover:underline">bundle terms</a> disagreed on the 200MB daily and 1GB monthly prices. Section 3.5.4 lists the R80 monthly 1GB bundle as retired from 3 December 2026. It does not confirm another standalone 1GB price. Check the amount and expiry on your line before buying.
             </p>
           )}
           {networkSlug === 'mtn' && (

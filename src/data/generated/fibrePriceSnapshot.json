@@ -33,7 +33,7 @@
       "uploadMbps": null,
       "monthlyPrice": 1309,
       "promoPrice": null,
-      "setupNotes": "Webafrica lists 500 Mbps upload in the package description, but the product code contains 1000-250. Confirm the upload speed in your address-specific quote. The provider advertises included setup and a free-to-use router, plus a R249 once-off processing fee. Its Vumatel section also discloses a R999 termination fee on cancellation or cancellation for non-payment.",
+      "setupNotes": "Webafrica advertises 500 Mbps upload. Its speed settings and invoice description for product 3144 support that figure, but the product code still says 1000-250. Ask for the upload speed in writing on your address-specific quote. Webafrica lists setup and a loan router, a R249 processing fee and a R999 Vumatel termination fee on cancellation or cancellation for non-payment.",
       "sourceUrl": "https://www.webafrica.co.za/fibre/",
       "sourceLabel": "Webafrica fibre page",
       "checkedAt": "2026-12-17",
@@ -44,7 +44,8 @@
         "vumatel",
         "monthly"
       ],
-      "priceBasis": "advertised"
+      "priceBasis": "advertised",
+      "termsUrl": "https://www.webafrica.co.za/legal/#legal-terms-and-conditions"
     },
     {
       "id": "webafrica-octotel-500-200",
@@ -140,7 +141,7 @@
       "uploadMbps": 20,
       "monthlyPrice": 425,
       "promoPrice": 395,
-      "setupNotes": "RSAWEB displays R425 a month and a R250 processing fee. Its catalogue also contains R425.01, so confirm the amount at checkout. The Wi-Fi terminal supports 2.4 GHz only and has no Ethernet port. Openserve fair-use rules apply. Check any discount or setup costs you would owe if you cancel within 12 months.",
+      "setupNotes": "RSAWEB advertises R425 a month. Its tax calculation comes to R425.01, which rounds to the displayed price. Check the final amount at checkout. Processing costs R250. The Wi-Fi terminal works on 2.4 GHz only and has no Ethernet port. Openserve fair-use rules apply. Ask about cancellation costs in the first 12 months.",
       "sourceUrl": "https://shop.rsaweb.co.za/product-category/fibre/ftth/",
       "sourceLabel": "RSAWEB FTTH shop page",
       "checkedAt": "2026-12-17",
@@ -153,7 +154,7 @@
       ],
       "priceBasis": "advertised",
       "termsUrl": "https://shop.rsaweb.co.za/terms-and-conditions/promotions-legal-terms/",
-      "promoTerms": "The Summer Deals listing shows R395 a month for up to two months, then R425 from month three. The dated terms refer to Black Friday. Confirm eligibility, the end date and advance billing before ordering."
+      "promoTerms": "Summer Deals advertises R395 a month for up to two months, then R425 from month three. The 31 January 2027 deadline in the linked terms refers to Black Friday. Confirm that your order qualifies and ask when the discount ends."
     },
     {
       "id": "rsaweb-vumatel-30-30",
@@ -164,7 +165,7 @@
       "uploadMbps": 30,
       "monthlyPrice": 495,
       "promoPrice": 399,
-      "setupNotes": "RSAWEB displays R495 a month, while its catalogue also contains R494.99. Confirm the amount at checkout. It lists a R250 processing fee, installation and setup included, and a free-to-use router. Ask about costs if you cancel within 12 months.",
+      "setupNotes": "RSAWEB advertises R495 a month. Its tax calculation comes to R494.99, which rounds to the displayed price. Check the final amount at checkout. RSAWEB lists a R250 processing fee, installation and setup included, and a free-to-use router. Ask about cancellation costs in the first 12 months.",
       "sourceUrl": "https://shop.rsaweb.co.za/product-category/fibre/ftth/",
       "sourceLabel": "RSAWEB FTTH shop page",
       "checkedAt": "2026-12-17",
@@ -176,7 +177,7 @@
         "monthly",
         "promo"
       ],
-      "promoTerms": "The Summer Deals listing shows R399 a month for up to two months, then R495 from month three. The dated terms refer to Black Friday. Confirm whether the offer applies to your order.",
+      "promoTerms": "Summer Deals advertises R399 a month for up to two months, then R495 from month three. The 31 January 2027 deadline in the linked terms refers to Black Friday. Confirm that your order qualifies and ask when the discount ends.",
       "priceBasis": "advertised",
       "termsUrl": "https://shop.rsaweb.co.za/terms-and-conditions/promotions-legal-terms/"
     },
@@ -207,23 +208,26 @@
     {
       "id": "vox-25-10-featured",
       "ispId": "vox",
-      "fnoId": "multi-network",
-      "planName": "Featured fibre package 25/10 Mbps",
+      "fnoId": "frogfoot",
+      "planName": "Frogfoot Air 25/10 Mbps",
       "downloadMbps": 25,
       "uploadMbps": 10,
       "monthlyPrice": 435,
       "promoPrice": null,
-      "setupNotes": "The public page advertises 25/10 Mbps from R435 per month without identifying the exact FNO/product. This is an advertised starting price, not a confirmed available quote, and remains outside current-price rankings. One clear calendar month's cancellation notice applies; subsidised setup can be recovered in full if cancelled within 12 months. The exact package's setup/cancellation amounts, payment timing, tax treatment and loan-router eligibility remain unconfirmed. Use the provider's coverage check for an address-specific quote.",
+      "setupNotes": "Vox advertises Frogfoot Air from R435 a month. The product sheet gives no regular price for this plan. Ask for the ongoing rate and setup costs at your address. The supplied gateway supports up to 10 devices on 2.4 GHz Wi-Fi only. Its Ethernet ports are disabled. Give one clear calendar month’s notice to cancel. If you leave within 12 months, Vox can recover the full subsidised setup fee.",
       "sourceUrl": "https://www.vox.co.za/fibre-to-the-home/",
-      "sourceLabel": "Vox fibre to the home page",
+      "sourceLabel": "Vox home fibre offers",
       "checkedAt": "2026-12-17",
       "confidence": "low",
       "requiresAddressCheck": true,
       "tags": [
         "entry",
-        "monthly"
+        "monthly",
+        "frogfoot",
+        "air"
       ],
-      "priceBasis": "advertised_from"
+      "priceBasis": "advertised_from",
+      "termsUrl": "https://www.vox.co.za/wp-content/uploads/2026/11/20260903-Vox-FTTH-Broadband-1.pdf"
     },
     {
       "id": "mweb-openserve-30-30",
@@ -360,7 +364,7 @@
         "new-install",
         "promo"
       ],
-      "setupNotes": "Mweb displays R439 and R539 a month for a new 30/30 Mbps line. The difference is R100, but its promotion details also mention R150 off. Confirm your price and eligibility in writing. Monthly fees are paid in advance. Processing costs R249. Shaping applies. Cancelling within 12 months may trigger setup and cancellation charges. Give one calendar month's notice. Return the optional loan router in its original condition and packaging within 20 days at your expense or pay its retail value.",
+      "setupNotes": "Mweb shows R439 a month, then R539 for a new 30/30 Mbps line. Its package details confirm a R100 monthly discount, although the promotion also mentions R150 off. Confirm your price and eligibility in writing. Monthly fees are paid in advance. Processing costs R249. Shaping applies. Cancelling within 12 months may trigger setup and cancellation charges. Give one calendar month's notice. Return the optional loan router in its original condition and packaging within 20 days at your expense or pay its retail value.",
       "promoTerms": "Mweb shows a pro-rated activation month and two further months at the advertised discount, then the regular price from month four. Confirm the terms for an existing line or an ISP switch.",
       "priceBasis": "advertised"
     }

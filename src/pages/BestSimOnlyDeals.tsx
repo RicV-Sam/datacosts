@@ -166,7 +166,8 @@ export const BestSimOnlyDeals: React.FC<BestSimOnlyDealsProps> = ({ onNavigate, 
             ))}</tbody>
           </table>
           <p>These are the standalone month-to-month rates. The first charge and allowance are prorated for the days left in the month. The full allocation ordinarily loads on the first of each following month. Boodle advertises 30 days from loading and uses the oldest data first.</p>
-          <p className="mt-3">Check the VAT-inclusive total and collection date on your order summary. The SIM guide says billing is on the 25th, while the Cell C terms specify month-end and a 23rd cut-off. If you activate after that cut-off, the terms say the first payment includes the rest of this month and all of next month.</p>
+          <p className="mt-3"><strong>First payment.</strong> Under Boodle’s Cell C terms, if you activate by the 23rd, you pay for the remaining days now and for next month on the last day of this month. After the 23rd, Boodle combines both charges at activation.</p>
+          <p className="mt-3"><strong>Later payments.</strong> The SIM guide gives the 25th, while section 19C.16 of the terms says Boodle ordinarily collects payment at month-end. Confirm the collection date and VAT-inclusive total on your order summary.</p>
           <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold underline">
             <a href="https://boodlemobile.co.za/cell-c-data-deals/">Boodle price table</a>
             <a href="https://boodlemobile.co.za/data-sim/">SIM and device guide</a>
