@@ -41,7 +41,7 @@ test('historical Rain evidence identity remains stable while its product evidenc
   assert.equal(bundle.slug, 'rain-unlimited-4g-data-price');
   assert.equal(bundle.name, 'Rain unlimited home up to 30Mbps');
   assert.equal(bundle.sourceUrl, 'https://www.rain.co.za/5Ghomewifi');
-  assert.equal(bundle.lastVerified, '2026-10-02');
+  assert.equal(bundle.lastVerified, '2026-12-17');
 
   assert.ok(!getPrerenderRoutes().includes('/network/rain/rain-unlimited-5g-data-price/'));
 });
@@ -55,7 +55,7 @@ test('Rain renders unlimited home plans and qualified account help without prepa
   assert.doesNotMatch(html, /\/GB|Best Value|Monthly Once-off|Rain prepaid bundle prices|Rain airtime advance codes|commonly used Rain USSD/);
   assert.match(html, /Rain 5G home WiFi prices/);
   assert.match(html, /month to month/);
-  assert.match(html, /12 December 2026/);
+  assert.match(html, /17 December 2026/);
   assert.match(html, /amount due today, the delivery charge and your next payment date/);
   assert.match(html, /return loaned equipment/);
   assert.match(html, /R995 a month/);
@@ -108,17 +108,20 @@ test('finite MTN value formatting and other operator copy survive the scoped cor
   assert.doesNotMatch(vodacom, /Not applicable — unlimited plan/);
 });
 
-test('updating eSIM guidance does not recertify historic pricing or USSD evidence', () => {
+test('bundle, eSIM and USSD dates follow their separate source reviews', () => {
   for (const slug of ['rain', 'mtn', 'vodacom']) {
-    assert.equal(getNetworkPageModifiedIso(slug), '2026-12-16T00:00:00.000Z');
+    assert.equal(getNetworkPageModifiedIso(slug), '2026-12-17T00:00:00.000Z');
     const network = slug === 'mtn' ? 'MTN' : slug === 'rain' ? 'Rain' : 'Vodacom';
     const card = renderToStaticMarkup(React.createElement(NetworkCard, { network, onViewDeals: () => {} }));
-    assert.match(card, /Latest bundle check · 2 October 2026/);
+    assert.match(card, /Latest bundle check · 17 December 2026/);
     assert.doesNotMatch(card, /16 December 2026/);
     const html = renderNetwork(slug);
-    assert.match(html, /eSIM guidance checked 16 December 2026/);
+    assert.match(html, slug === 'vodacom'
+      ? /eSIM guidance checked 17 December 2026/
+      : /eSIM guidance checked 16 December 2026/);
     assert.ok(html.includes('href="/travel-sims-south-africa/"'));
-    assert.equal(getNetworkModifiedIso(slug), '2026-10-02T00:00:00.000Z');
+    assert.equal(getNetworkModifiedIso(slug), '2026-12-17T00:00:00.000Z');
+    if (slug !== 'rain') assert.match(html, /prepaid bundle prices \(17 December 2026\)/);
     assert.equal(getNetworkUssdModifiedIso(slug), '2026-09-01T00:00:00.000Z');
   }
 });

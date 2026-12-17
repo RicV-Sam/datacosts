@@ -7,12 +7,13 @@ import { getTierComparison, hasCurrentOfferEvidence, getTierTargetGb } from '../
 import { filterBundlesByMode, pickBestRowBundleForMode } from '../src/utils/comparisonSelection';
 import { getDealAwards, getDealOfferMetrics } from '../src/utils/monthlyDealRanking';
 
+import { octoberRecordedBundles } from './fixtures/october-2026-recorded-bundles';
 import { october2026DealSnapshot } from '../src/data/monthlyDeals/history/2026-10';
 import { october2026ComparisonOffers } from '../src/data/comparisonOfferUpdates/2026-10-12';
 
 // Historical October regressions remain tied to their actual review inputs.
 const NOW = new Date('2026-10-12T12:00:00Z');
-const catalog = buildComparisonOfferCatalog({ monthlyOffers: october2026DealSnapshot.offers, supplementalOffers: october2026ComparisonOffers });
+const catalog = buildComparisonOfferCatalog({ monthlyOffers: october2026DealSnapshot.offers, supplementalOffers: october2026ComparisonOffers, recordedBundles: octoberRecordedBundles });
 
 test('every configured tier has a real comparison and all non-tier modes retain results', () => {
   for (const definition of Object.values(comparisonGuideDefinitions)) {

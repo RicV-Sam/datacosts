@@ -38,7 +38,7 @@ const allowedHosts: Record<DealProviderId, string[]> = {
 };
 
 const errors: string[] = [];
-const seenMonths = new Set<string>();
+const latestCheckByMonth = new Map<string, string>();
 const seenOfferIds = new Set<string>();
 
 function fail(message: string): void {
@@ -93,8 +93,11 @@ for (const providerId of DEAL_PROVIDER_IDS) {
 
 for (const snapshot of monthlyDealHistory) {
   if (!/^\d{4}-\d{2}$/.test(snapshot.month)) fail(`Invalid snapshot month: ${snapshot.month}`);
-  if (seenMonths.has(snapshot.month)) fail(`Duplicate snapshot month: ${snapshot.month}`);
-  seenMonths.add(snapshot.month);
+  const previous = latestCheckByMonth.get(snapshot.month);
+  if (snapshot.revises !== previous || (previous && snapshot.checkedAt <= previous)) {
+    fail(`Invalid review sequence for ${snapshot.month}. A revision must follow and reference the prior check date.`);
+  }
+  latestCheckByMonth.set(snapshot.month, snapshot.checkedAt);
   if (!snapshot.checkedAt.startsWith(snapshot.month)) fail(`${snapshot.month} checkedAt must fall inside the snapshot month`);
   const checkedAtMs = new Date(`${snapshot.checkedAt}T23:59:59.999Z`).getTime();
   if (!Number.isFinite(checkedAtMs)) fail(`${snapshot.month} has an invalid checkedAt date`);
@@ -112,7 +115,7 @@ for (const snapshot of monthlyDealHistory) {
     if (offer.rankingStatus === 'context_only' && !offer.rankingExclusionReason) fail(`${offer.id} needs a ranking exclusion reason`);
     if (offer.allocation.conditionalBonusGb && !offer.allocation.conditionalBonusNote) fail(`${offer.id} has an unexplained conditional bonus`);
 
-    if (snapshot.month === currentMonthlyDealSnapshot.month) {
+    if (snapshot === currentMonthlyDealSnapshot) {
       const provider = dealProviderProfiles[offer.providerId];
       if (provider.name !== offer.providerName) fail(`${offer.id} provider name differs from the provider registry`);
       if (!offer.paymentModel) fail(`${offer.id} needs an explicit payment model in the current snapshot`);
@@ -175,8 +178,8 @@ for (const snapshot of monthlyDealHistory) {
   }
 }
 
-const latestByMonth = [...monthlyDealHistory].sort((left, right) => right.month.localeCompare(left.month))[0];
-if (currentMonthlyDealSnapshot.month !== latestByMonth.month) fail('Current snapshot is not the latest history entry');
+const latestCheck = [...monthlyDealHistory].sort((left, right) => right.checkedAt.localeCompare(left.checkedAt))[0];
+if (currentMonthlyDealSnapshot !== latestCheck) fail('Current snapshot is not the latest history entry');
 
 if (ageInDays(currentMonthlyDealSnapshot.checkedAt) > MAX_SOURCE_AGE_DAYS) {
   fail(`Current monthly deal snapshot is older than ${MAX_SOURCE_AGE_DAYS} days`);

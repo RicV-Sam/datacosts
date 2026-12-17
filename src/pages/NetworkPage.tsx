@@ -425,7 +425,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
           sources={(isRain
             ? 'Rain’s 5G home WiFi and rainOne plan lists, FAQ and service terms.'
             : `${network.name} public bundle pages, app or USSD self-service routes, listed prepaid bundles, and DataCost comparison tables.`) + (pageData.esim
-            ? ` The ${formatIsoForDisplay(pageData.esim.checkedAt)} review covers eSIM guidance only. See separate dates for price checks.`
+            ? ` Bundle prices checked ${sourceCheckedLabel}. eSIM guidance checked ${formatIsoForDisplay(pageData.esim.checkedAt)}.`
             : '')}
           className="mb-12"
         />
@@ -570,6 +570,16 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
           <p className="text-slate-600 font-medium leading-relaxed mb-5">
             We track publicly listed prepaid bundle pricing, USSD access routes and network-specific offer patterns in South Africa to compare real value, not just headline GB size.
           </p>
+          {networkSlug === 'vodacom' && (
+            <p className="text-slate-600 font-medium leading-relaxed mb-5">
+              On 17 December 2026, we could not confirm the weekly 750MB and 1.5GB or the 30-day 1.5GB and 3GB offers in <a href="https://www.vodacom.co.za/vodacom/shopping/data/prepaid-data" className="text-[#1b6d24] font-semibold hover:underline">Vodacom’s prepaid menu</a>. Check the price and validity on your SIM before buying.
+            </p>
+          )}
+          {networkSlug === 'mtn' && (
+            <p className="text-slate-600 font-medium leading-relaxed mb-5">
+              On 17 December 2026, <a href="https://www.mtn.co.za/home/terms-and-conditions/content/mtn-internet-bundles" className="text-[#1b6d24] font-semibold hover:underline">MTN’s price list</a> and its <a href="https://www.mtn.co.za/home/terms-and-conditions/content/mtn-internet-bundles-terms-and-conditions" className="text-[#1b6d24] font-semibold hover:underline">bundle terms</a> disagreed on the 200MB daily and 1GB monthly prices. We left both out of the comparison. Check the price on your line before buying.
+            </p>
+          )}
           {networkSlug === 'mtn' && (
             <p className="text-slate-600 font-medium leading-relaxed mb-5">
               <a href="https://www.mtn.co.za/home/terms-and-conditions/archives/content/mtn-internet-bundles-terms-and-conditions" className="text-[#1b6d24] font-semibold hover:underline">MTN’s Internet Bundles terms (section 3.5)</a> confirm that the former 500MB (R50) and 1.2GB (R69) weekly anytime bundles stopped being available for new purchases on 3 December 2026. Check the MTN app or dial *136*2# to see the weekly offers available on your line before buying.

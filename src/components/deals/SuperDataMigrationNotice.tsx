@@ -14,7 +14,7 @@ export function SuperDataMigrationNotice({ offer }: { offer: MonthlyDataDealOffe
       <a href={SOURCE_URL} className="inline-block min-h-11 py-2 font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
         MTN terms, clauses 3.1 and 3.5
       </a>
-      <p className="text-xs">Migration terms checked 12 October 2026.</p>
+      <p className="text-xs">Migration terms checked 17 December 2026.</p>
     </div>
   );
 }

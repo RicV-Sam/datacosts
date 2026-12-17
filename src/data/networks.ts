@@ -37,7 +37,7 @@ export const networkPages: Record<string, NetworkPageData> = {
     esim: {
       title: 'How much airtime do I need for a Vodacom prepaid eSIM?',
       advice: 'On a supported iPhone, conversion or transfer in settings costs R15 and requires at least R20 airtime. A physical SIM to eSIM swap in VodaPay costs R25 and requires R25 airtime. A new prepaid number follows the store QR and RICA process.',
-      checkedAt: '2026-12-16',
+      checkedAt: '2026-12-17',
       links: [
         { label: 'Vodacom prepaid eSIM setup', href: '/guides/vodacom-prepaid-esim-setup/' },
         { label: 'Apple transfer terms', href: 'https://www.vodacom.co.za/vodacom/terms/esim-transfer' },

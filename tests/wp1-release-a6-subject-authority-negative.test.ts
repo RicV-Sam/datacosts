@@ -85,15 +85,21 @@ const assertRejected = (
   return result.diagnostic;
 };
 
-test('the private authority remains lookup-only and reconciles all 162 published subjects', () => {
+test('the private authority remains lookup-only and reconciles all 156 published subjects', () => {
   assert.deepEqual(Object.keys(subjectAuthority), ['resolveWp1EvidenceSubjectKind']);
   assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.mtn-5gb-data-price'), 'price');
   assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('uncommitted.subject'), null);
   assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.vodacom-night-owl-250mb-price'), null);
   assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.mtn-weekly-500mb-data-price'), null);
   assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.mtn-weekly-1-2gb-data-price'), null);
+  assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.mtn-1gb-data-price'), null);
+  assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.mtn-daily-200mb-data-price'), null);
+  assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.vodacom-weekly-750mb-data-price'), null);
+  assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.vodacom-weekly-1-5gb-data-price'), null);
+  assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.vodacom-monthly-1-5gb-data-price'), null);
+  assert.equal(subjectAuthority.resolveWp1EvidenceSubjectKind('price.vodacom-monthly-3gb-data-price'), null);
   const source = readFileSync(new URL('../src/data/wp1EvidenceSubjects.ts', import.meta.url), 'utf8');
-  assert.equal([...source.matchAll(/Object\.freeze\(\{"contentId":/g)].length, 162);
+  assert.equal([...source.matchAll(/Object\.freeze\(\{"contentId":/g)].length, 156);
   assert.equal(WP1_EVIDENCE_FINGERPRINT_PROJECTION_VERSION, 'wp1-release-a.6-projection-v1');
   assert.match(source, /CANONICAL_EVIDENCE_FINGERPRINT_PROJECTION_VERSION/);
 });

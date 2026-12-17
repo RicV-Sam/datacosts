@@ -13,7 +13,9 @@ The tracker type already supports 5GB, 15GB and 50GB. Do not launch those pages 
 
 ## Monthly update workflow
 
-1. Copy the latest module under `src/data/monthlyDeals/history/` to a new `YYYY-MM.ts` file.
+Schedule the full check every four weeks. Work from the earliest public check date plus 30 days at midnight UTC or an earlier provider deadline. Leave time for approval, publication and live verification. Keep the previous verified date if the new price cannot be confirmed and move unresolved catalogue rows to the withheld records.
+
+1. Copy the latest module under `src/data/monthlyDeals/history/` to a new `YYYY-MM.ts` file. Omit the revises field for the first check in a new month. For another review in the same month, use YYYY-MM-DD.ts and set revises to the preceding check date for that month. Give every tracker offer a unique ID for this edition. Register the matching dated supplemental comparison list as well.
 2. Recheck every retained row on a provider-owned page or terms document. Never use an aggregator as pricing evidence.
 3. Add the new snapshot to `monthlyDealHistory` in `src/data/monthlyDeals/index.ts`. Do not edit or remove the older snapshot.
 4. Keep anytime, night, streaming, social and other restricted allocations separate. Conditional bonus data must include its condition.

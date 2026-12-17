@@ -1,7 +1,7 @@
 // A dated home broadband comparison. The historical mobile catalogue and its
 // evidence IDs remain separate from these fixed-wireless packages.
 export const rainHomeWifi = {
-  checked: '2026-12-12',
+  checked: '2026-12-17',
   sources: {
     plans: 'https://www.rain.co.za/5Ghomewifi',
     terms: 'https://www.rain.co.za/legal',

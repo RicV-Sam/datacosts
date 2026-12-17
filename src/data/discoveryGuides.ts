@@ -88,7 +88,7 @@ export const discoveryGuides: Guide[] = ([
       { question: 'Does an eSIM avoid RICA?', answer: 'No. Complete RICA on a new Vodacom eSIM before scanning the profile.' },
       { question: 'Is this the same as porting?', answer: 'A SIM swap keeps your line with Vodacom. Porting moves the number to another provider.' }
     ],
-    sourceSummary: 'Vodacom’s Apple transfer terms, VodaPay swap guidance, prepaid QR terms, setup FAQ and RICA guidance checked 16 December 2026. Store fees remain unconfirmed.',
+    sourceSummary: 'The iPhone and VodaPay fees were checked on 17 December 2026. Prepaid QR, setup and RICA guidance was reviewed on 16 December 2026. Confirm any store fee locally.',
     officialSources: [
       source('Vodacom Apple transfer and conversion terms', 'https://www.vodacom.co.za/vodacom/terms/esim-transfer', 'Eligible iPhones, R15 service fee, R20 prepaid airtime minimum, transfer abroad and device requirements.'),
       source('Vodacom SIM and eSIM help', 'https://www.vodacom.co.za/vodacom/help/sim-cards-esim-and-puk', 'VodaPay physical SIM conversion fee, airtime and deactivation of the old SIM.'),
@@ -114,7 +114,7 @@ export const discoveryGuides: Guide[] = ([
       { question: 'Does R10 guarantee my router will connect?', answer: 'No. The threshold in these terms removes a new-SIM incoming-call and SMS restriction. It does not guarantee signal, the right APN, device compatibility or a working data bundle.' },
       { question: 'Is every Vodacom LTE bundle available on ordinary prepaid?', answer: 'The Prepaid LTE bundle family requires its own price plan. Confirm the tariff on the specific line before purchasing.' }
     ],
-    sourceSummary: 'Vodacom Home Prepaid LTE terms read 12 October 2026. This explains product rules and does not refresh the monthly price snapshot.',
+    sourceSummary: 'Vodacom Home Prepaid LTE terms checked on 17 December 2026, including the qualifying plan and the new SIM activation condition.',
     officialSources: [lte],
     nextSteps: [{ href: '/best-10gb-data-deals-south-africa/', label: 'Compare 10GB-class offers', description: 'Keep anytime and night amounts separate.', action: 'route' }, link('check-router-sim-data-balance-and-recharge', 'Manage a router SIM', 'Confirm the provider balance and remote recharge access.')]
   },
@@ -124,9 +124,9 @@ export const discoveryGuides: Guide[] = ([
     h1: 'Non-expiry data, rollover and daily allocations compared',
     metaDescription: 'Compare Capitec non-expiry choices, AirMobile calendar rollover, Vodacom repurchase extensions and daily-release forfeiture by exact product.',
     intro: 'Long validity, automatic rollover and an extension triggered by another purchase are different promises. Compare the product’s deadline and conditions before dividing its price by the advertised GB.',
-    stepsTitle: 'Product examples checked on 12 October 2026',
+    stepsTitle: 'Data expiry examples by provider',
     steps: [
-      { title: 'Capitec: no-expiry and expiring bundles coexist', description: 'The public catalogue lists no-expiry data separately from 1-, 7-, 30- and 60-day bundles. “Capitec data never expires” is too broad: the R150/10GB base bundle sits in the 30-day family. Linked-number extras are conditional and should not replace the base allowance in a comparison.' },
+      { title: 'Capitec: no-expiry and expiring bundles coexist', description: 'The public catalogue lists no-expiry data separately from 1-, 7-, 30- and 60-day bundles. “Capitec data never expires” is too broad: the R150/10GB base bundle is valid for 30 days. Price checked 17 December 2026. Linked-number extras are conditional and should not replace the base allowance in a comparison.' },
       { title: 'AirMobile: a calendar deadline, not a fixed 60 days', description: 'AirMobile Monthly allocations run from the first day of the month through the end of the following month; rollover does not exceed 31 days. Paid data top-ups expire at the end of the month after allocation. A mid-month top-up therefore has a different duration from one bought on the first day.' },
       { title: 'Vodacom Prepaid LTE: buy again before expiry', description: 'This product’s terms allow extension by buying another bundle of the same size and validity before the first expires. That requires spending again. Do not assume the standalone Night Owl family has the same rule: its terms prohibit carry-over, transfer and roaming.' },
       { title: 'MTN Super Data: do not assume carry-over', description: 'Super Data’s terms prohibit data sharing and carry-over. Leaving the price plan also forfeits unused, unexpired Super Data and voice bundles. Confirm the exact tariff before changing plans to save money.' },
@@ -137,7 +137,7 @@ export const discoveryGuides: Guide[] = ([
       { question: 'Is non-expiry always cheaper?', answer: 'No. It can avoid wasting an unused balance, but a shorter bundle can cost less for the amount you actually use. Compare total spend and usable data over the same period.' },
       { question: 'Does transferring data restart its validity?', answer: 'Do not assume it does. Check the exact transfer product, eligibility, fee and the recipient’s expiry before confirming.' }
     ],
-    sourceSummary: 'Current public product pages and terms read 12 October 2026. Conflicting Cell C transfer wording is retained as uncertainty; no unsupported long-validity prices are imported.',
+    sourceSummary: 'Product examples checked on 17 December 2026. Cell C’s terms give conflicting transfer rules, so confirm the rule for your exact bundle.',
     officialSources: [source('Capitec: bundle catalogue', 'https://www.capitecbank.co.za/personal/connect/capitec-bundles/', 'Separate non-expiry, 30-day and 60-day families.'), source('AirMobile: monthly validity FAQ', 'https://www.afrihost.com/airmobile/monthly', 'Calendar-month allocation and paid top-up expiry.'), lte, superData, source('Vodacom: standalone Night Owl terms', 'https://www.vodacom.co.za/vodacom/terms/night-owl-bundles', 'No carry-over, transfer or roaming.'), source('Cell C: 30-day data terms', 'https://www.cellc.co.za/cellc/static-content/PDF/30-day-bundle-tnc.pdf', 'Repurchase extension; main clause 16 conflicts with General clause 6 on transfer.'), source('Cell C: Day-by-Day FAQ', 'https://www.cellc.co.za/cellc/static-content/PDF/Day-By-Day_Data_Bundles_FAQ_Web.pdf', 'Daily forfeiture and one active weekly or monthly type.')],
     nextSteps: [{ href: '/tools/usable-data-cost-calculator/', label: 'Estimate cost per GB actually used', description: 'Keep daily and night allowances separate.', action: 'route' }, link('icasa-data-rollover-rules-south-africa', 'Read the future rollover amendment', 'Current product rules and future regulations are separate.')]
   },
@@ -182,7 +182,7 @@ export const discoveryGuides: Guide[] = ([
       { question: 'Can an old MTN prepaid number switch to BozzaGigs?', answer: 'The published LTE terms restrict migration to new prepaid customers active for less than 30 days. Do not assume the offer is available on an older line.' },
       { question: 'Is 20GB all available during the day?', answer: 'No. The published 20GB bundle has 10GB anytime plus 10GB Night Express.' }
     ],
-    sourceSummary: 'Current MTN BozzaGigs LTE terms read 12 October 2026, including the 23 January 2026 activation amendment. This is distinct from old router promotions; no tracker price history is changed.',
+    sourceSummary: 'MTN BozzaGigs LTE prices and terms checked on 17 December 2026. Check your SIM eligibility and purchase channel before paying.',
     officialSources: [bozza],
     nextSteps: [{ href: '/tools/usable-data-cost-calculator/', label: 'Calculate value for your usage', description: 'Exclude night data you will not use.', action: 'route' }, { href: '/network/mtn/', label: 'MTN network page', description: 'Other public and personalised products have different rules.', action: 'route' }]
   }

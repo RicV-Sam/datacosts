@@ -4,7 +4,8 @@ const PUBLISHER_REVIEW_MODIFIED_ISO = '2026-05-24T00:00:00.000Z';
 const FIBRE_REVIEW_MODIFIED_ISO = '2026-08-06T00:00:00.000Z';
 const PRICING_AUDIT_MODIFIED_ISO = '2026-09-01T00:00:00.000Z';
 const EDITORIAL_AUDIT_MODIFIED_ISO = '2026-09-01T00:00:00.000Z';
-const MONTHLY_DEAL_REVIEW_MODIFIED_ISO = '2026-12-02T00:00:00.000Z';
+const MONTHLY_DEAL_REVIEW_MODIFIED_ISO = '2026-12-17T00:00:00.000Z';
+const BUNDLE_REVIEW_MODIFIED_ISO = '2026-12-17T00:00:00.000Z';
 // Partial October audit: only changed or fully rechecked surfaces use this date.
 // Keep unresolved price-row source dates and USSD review dates intact.
 const OCTOBER_PRICING_REVIEW_MODIFIED_ISO = '2026-10-02T00:00:00.000Z';
@@ -45,14 +46,16 @@ const STATIC_ROUTE_MODIFIED_ISO: Record<string, string> = {
   '/guides/': '2026-12-16T00:00:00.000Z',
   '/tools/usable-data-cost-calculator/': '2026-10-12T00:00:00.000Z',
   '/tools/contract-vs-prepaid-phone-calculator/': '2026-10-12T00:00:00.000Z',
-  '/tools/data-bundle-selector/': '2026-12-02T00:00:00.000Z',
+  '/tools/data-bundle-selector/': BUNDLE_REVIEW_MODIFIED_ISO,
   '/tools/daily-vs-monthly-data-calculator/': '2026-10-12T00:00:00.000Z',
   '/methodology/': '2026-11-01T00:00:00.000Z',
   '/mtn-ussd-codes/': PRICING_AUDIT_MODIFIED_ISO,
-  '/network/': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
-  '/network/vodacom/social-data/': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
-  '/network/vodacom/night-data/': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
-  '/network/mtn/night-data/': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
+  '/network/': BUNDLE_REVIEW_MODIFIED_ISO,
+  '/network/vodacom/social-data/': BUNDLE_REVIEW_MODIFIED_ISO,
+  '/network/vodacom/night-data/': BUNDLE_REVIEW_MODIFIED_ISO,
+  '/network/mtn/night-data/': BUNDLE_REVIEW_MODIFIED_ISO,
+  // No new standalone Vodacom 1GB price was published in the December check.
+  '/network/vodacom/cheapest-1gb/': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
   // This protected empty monthly facet gained no newly verified Telkom offer.
   '/network/telkom/monthly-data/': PRICING_AUDIT_MODIFIED_ISO,
   '/privacy-policy/': PUBLISHER_REVIEW_MODIFIED_ISO,
@@ -63,7 +66,7 @@ const STATIC_ROUTE_MODIFIED_ISO: Record<string, string> = {
   '/telkom-ussd-codes/': '2026-12-02T00:00:00.000Z',
   '/terms/': '2026-05-10T00:00:00.000Z',
   '/trust/': PUBLISHER_REVIEW_MODIFIED_ISO,
-  '/travel-sims-south-africa/': '2026-12-16T00:00:00.000Z',
+  '/travel-sims-south-africa/': '2026-12-17T00:00:00.000Z',
   '/ussd-codes-south-africa/': '2026-12-12T00:00:00.000Z',
   '/vodacom-ussd-codes/': PRICING_AUDIT_MODIFIED_ISO
 };
@@ -149,8 +152,8 @@ const GUIDE_MODIFIED_BY_SLUG: Record<string, string> = {
   'out-of-bundle-data-costs-south-africa': '2026-10-12T00:00:00.000Z',
   'prepaid-vs-contract-south-africa': '2026-08-27T00:00:00.000Z',
   'cheapest-data-south-africa': '2026-11-01T00:00:00.000Z',
-  'cheapest-unlimited-data-south-africa': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
-  'best-sim-only-deals-south-africa': '2026-12-02T00:00:00.000Z',
+  'cheapest-unlimited-data-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
+  'best-sim-only-deals-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
   'mvnos-south-africa': '2026-12-02T00:00:00.000Z',
   'vodacom-vs-mtn-data-prices': EDITORIAL_AUDIT_MODIFIED_ISO,
   'why-does-my-data-finish-so-fast-south-africa': '2026-05-10T00:00:00.000Z',
@@ -173,30 +176,29 @@ const COMPARISON_GUIDE_MODIFIED_BY_SLUG: Record<string, string> = {
   'best-prepaid-data-deals-south-africa': '2026-10-12T00:00:00.000Z',
   'cheap-night-data-south-africa': '2026-12-12T00:00:00.000Z',
   'cheapest-1gb-data-south-africa': '2026-10-12T00:00:00.000Z',
-  'cheapest-2gb-data-south-africa': '2026-12-02T00:00:00.000Z',
-  'cheapest-5gb-data-south-africa': '2026-12-02T00:00:00.000Z',
-  'cheapest-10gb-data-south-africa': '2026-12-02T00:00:00.000Z',
-  'cheapest-15gb-data-south-africa': '2026-12-02T00:00:00.000Z',
-  'cheapest-20gb-data-south-africa': '2026-12-02T00:00:00.000Z',
-  'cheapest-50gb-data-south-africa': '2026-12-02T00:00:00.000Z',
-  'cheapest-whatsapp-bundles-south-africa': OCTOBER_PRICING_REVIEW_MODIFIED_ISO
+  'cheapest-2gb-data-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
+  'cheapest-5gb-data-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
+  'cheapest-10gb-data-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
+  'cheapest-15gb-data-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
+  'cheapest-20gb-data-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
+  'cheapest-50gb-data-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
+  'cheapest-whatsapp-bundles-south-africa': BUNDLE_REVIEW_MODIFIED_ISO
 };
 
 const NETWORK_MODIFIED_BY_SLUG: Record<string, string> = {
-  'cell-c': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
-  mtn: OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
-  rain: OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
-  telkom: OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
-  vodacom: OCTOBER_PRICING_REVIEW_MODIFIED_ISO
+  'cell-c': BUNDLE_REVIEW_MODIFIED_ISO,
+  mtn: BUNDLE_REVIEW_MODIFIED_ISO,
+  rain: BUNDLE_REVIEW_MODIFIED_ISO,
+  telkom: BUNDLE_REVIEW_MODIFIED_ISO,
+  vodacom: BUNDLE_REVIEW_MODIFIED_ISO
 };
 
 const NETWORK_PAGE_MODIFIED_BY_SLUG: Record<string, string> = {
-  'cell-c': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
-  // Scoped page-copy corrections; pricing and USSD audit dates remain separate.
-  mtn: '2026-12-16T00:00:00.000Z',
-  rain: '2026-12-16T00:00:00.000Z',
-  telkom: '2026-10-12T00:00:00.000Z',
-  vodacom: '2026-12-16T00:00:00.000Z'
+  'cell-c': BUNDLE_REVIEW_MODIFIED_ISO,
+  mtn: BUNDLE_REVIEW_MODIFIED_ISO,
+  rain: BUNDLE_REVIEW_MODIFIED_ISO,
+  telkom: BUNDLE_REVIEW_MODIFIED_ISO,
+  vodacom: BUNDLE_REVIEW_MODIFIED_ISO
 };
 
 const NETWORK_USSD_MODIFIED_BY_SLUG: Record<string, string> = {

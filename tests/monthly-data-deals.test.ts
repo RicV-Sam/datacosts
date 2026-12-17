@@ -20,8 +20,10 @@ const getReviewedOffersForSize = (size: (typeof TRACKED_DATA_SIZES_GB)[number]) 
 
 test('tracker supports future sizes while preserving immutable monthly history', () => {
   assert.deepEqual(TRACKED_DATA_SIZES_GB, [5, 10, 15, 20, 30, 50]);
-  assert.equal(monthlyDealHistory.length, 5);
-  assert.deepEqual(monthlyDealHistory.map((snapshot) => snapshot.month), ['2026-08', '2026-09', '2026-10', '2026-11', '2026-12']);
+  assert.equal(monthlyDealHistory.length, 6);
+  assert.deepEqual(monthlyDealHistory.map((snapshot) => snapshot.month), ['2026-08', '2026-09', '2026-10', '2026-11', '2026-12', '2026-12']);
+  assert.equal(monthlyDealHistory[4].checkedAt, '2026-12-02');
+  assert.equal(activeMonthlyDealSnapshot.checkedAt, '2026-12-17');
   assert.equal(monthlyDealHistory[0].checkedAt, '2026-08-04');
   assert.equal(monthlyDealHistory[0].offers.length, 28);
   assert.ok(monthlyDealHistory[0].offers.every((offer) => !offer.paymentModel && !offer.commitment));

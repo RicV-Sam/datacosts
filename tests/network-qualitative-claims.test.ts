@@ -86,7 +86,7 @@ test('materially revised comparison surfaces expose the current editorial review
   assert.equal(fibrePageBySlug['fibre-prices-south-africa'].lastFullReviewIso, '2026-12-17T00:00:00.000Z');
   assert.equal(getRouteModifiedIso(fibrePageBySlug['fibre-vs-rain-5g-south-africa'].path), '2026-12-02T00:00:00.000Z');
   assert.equal(fibrePageBySlug['fibre-vs-rain-5g-south-africa'].lastFullReviewIso, '2026-09-01T00:00:00.000Z');
-  assert.equal(getRouteModifiedIso('/travel-sims-south-africa/'), '2026-12-16T00:00:00.000Z');
+  assert.equal(getRouteModifiedIso('/travel-sims-south-africa/'), '2026-12-17T00:00:00.000Z');
   for (const route of [
     '/fibre/fibre-vs-lte-south-africa/',
     '/guides/vodacom-vs-mtn-data-prices/'

@@ -1,4 +1,4 @@
 export {
-  december2026ComparisonOffers as comparisonOfferUpdates,
-  december2026ExcludedRecordedBundleIds as comparisonExcludedRecordedBundleIds
-} from './comparisonOfferUpdates/2026-12-02';
+  december17ComparisonOffers as comparisonOfferUpdates,
+  december17ExcludedRecordedBundleIds as comparisonExcludedRecordedBundleIds
+} from './comparisonOfferUpdates/2026-12-17';

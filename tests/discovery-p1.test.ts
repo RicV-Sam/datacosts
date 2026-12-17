@@ -62,23 +62,23 @@ test('both mobile and desktop MTN comparison views show both migration losses wi
   const html = render(React.createElement(MonthlyDealComparison, { sizeGb: 30, offers }));
   assert.equal((html.match(/Before switching to or from Super Data/g) ?? []).length, 2);
   assert.equal((html.match(/Moving away forfeits unused, unexpired Super Data and Voice bundles/g) ?? []).length, 2);
-  assert.equal((html.match(/Migration terms checked 12 October 2026/g) ?? []).length, 2);
+  assert.equal((html.match(/Migration terms checked 17 December 2026/g) ?? []).length, 2);
   assert.match(html, /Bonus Bonanza/);
   const other = offers.find((offer) => offer.providerId !== 'mtn');
   assert.ok(other);
   assert.equal(render(React.createElement(SuperDataMigrationNotice, { offer: other })), '');
-  assert.equal(currentMonthlyDealSnapshot.checkedAt, '2026-12-02');
-  assert.ok(currentMonthlyDealSnapshot.offers.every((offer) => offer.source.checkedAt === '2026-12-02'));
+  assert.equal(currentMonthlyDealSnapshot.checkedAt, '2026-12-17');
+  assert.ok(currentMonthlyDealSnapshot.offers.every((offer) => offer.source.checkedAt === '2026-12-17'));
   assert.ok(october2026DealSnapshot.offers.every((offer) => offer.source.checkedAt === '2026-10-02'));
 });
 
-test('editorial dates advance only for changed pages, preserving price and USSD review dates', () => {
+test('editorial dates advance only for changed pages, keeping USSD review dates separate', () => {
   for (const route of ['/guides/cheapest-10gb-data-south-africa/', '/guides/cheapest-20gb-data-south-africa/']) {
-    assert.equal(getRouteModifiedIso(route), '2026-12-02T00:00:00.000Z');
+    assert.equal(getRouteModifiedIso(route), '2026-12-17T00:00:00.000Z');
   }
-  assert.equal(getNetworkPageModifiedIso('telkom'), '2026-10-12T00:00:00.000Z');
+  assert.equal(getNetworkPageModifiedIso('telkom'), '2026-12-17T00:00:00.000Z');
   assert.equal(getNetworkUssdModifiedIso('telkom'), '2026-09-01T00:00:00.000Z');
-  assert.equal(getRouteModifiedIso('/best-10gb-data-deals-south-africa/'), '2026-12-02T00:00:00.000Z');
-  assert.equal(getRouteModifiedIso('/best-30gb-data-deals-south-africa/'), '2026-12-02T00:00:00.000Z');
-  assert.equal(getRouteModifiedIso('/best-data-deals-south-africa/'), '2026-12-02T00:00:00.000Z');
+  assert.equal(getRouteModifiedIso('/best-10gb-data-deals-south-africa/'), '2026-12-17T00:00:00.000Z');
+  assert.equal(getRouteModifiedIso('/best-30gb-data-deals-south-africa/'), '2026-12-17T00:00:00.000Z');
+  assert.equal(getRouteModifiedIso('/best-data-deals-south-africa/'), '2026-12-17T00:00:00.000Z');
 });

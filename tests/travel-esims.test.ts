@@ -25,10 +25,12 @@ test('the travel sample covers the requested days and GB with one qualifying pac
   const month = fixedOffers(10, 30);
   assert.deepEqual(month.map(row => row.name), ['Nomad','Ubigi','Roamless','Yesim','Jetpac','Saily']);
   assert.deepEqual(month.filter(row => row.promotion).map(row => row.name), ['Yesim', 'Jetpac']);
-  assert.equal(zar(month[0].usd), 317);
+  assert.equal(month[0].usd, 14);
+  assert.equal(zar(month[0].usd), 247);
+  assert.equal(zar(fixedOffers(3, 30)[0].usd), 124);
   assert.equal(month[1].networks, 'MTN / Telkom');
   assert.equal(fixedOffers(10, 7).find(row => row.name === 'Ubigi')!.networks, null);
-  assert.deepEqual(fixedOffers(10, 7).filter(r => r.usd === 18).map(r => r.name), ['Nomad','Ubigi']);
+  assert.deepEqual(fixedOffers(10, 7).slice(0, 2).map(r => [r.name, r.usd]), [['Nomad',14],['Ubigi',18]]);
   assert.equal(fixedOffers(3, 14).find(row => row.name === 'Ubigi')!.duration, 15);
   assert.equal(fixedOffers(3, 30).find(row => row.name === 'Ubigi')!.size, 10);
 });
@@ -61,15 +63,14 @@ test('ratings keep unknown scores out of ties and link to each public listing', 
 });
 
 test('pricing recency is independent of route metadata and falls back to historical examples', () => {
-  assert.equal(priceCheck, '2026-12-16');
+  assert.equal(priceCheck, '2026-12-17');
   assert.equal(ratingCheck, '2026-12-16');
-  assert.equal(isRecentPriceCheck(new Date('2026-12-15T23:59:59Z')), false);
-  assert.equal(isRecentPriceCheck(new Date('2027-01-14T23:59:59Z')), true);
-  assert.equal(isRecentPriceCheck(new Date('2027-01-15T00:00:00Z')), false);
+  assert.equal(isRecentPriceCheck(new Date('2026-12-16T23:59:59Z')), false);
+  assert.equal(isRecentPriceCheck(new Date('2027-01-15T23:59:59Z')), true);
+  assert.equal(isRecentPriceCheck(new Date('2027-01-16T00:00:00Z')), false);
   const guide = discoveryGuides.find(g => g.slug === 'vodacom-prepaid-esim-setup')!;
-  for (const route of [travelRoute, '/guides/' + guide.slug + '/']) {
-    assert.equal(getRouteModifiedIso(route), '2026-12-16T00:00:00.000Z');
-  }
+  assert.equal(getRouteModifiedIso(travelRoute), '2026-12-17T00:00:00.000Z');
+  assert.equal(getRouteModifiedIso('/guides/' + guide.slug + '/'), '2026-12-16T00:00:00.000Z');
   assert.equal(guide.lastReviewedAt, '2026-12-16');
   assert.match(guide.intro, /R15.*R20 airtime.*VodaPay.*R25/);
   assert.ok(guide.officialSources?.some(s => s.href.endsWith('/terms/esim-transfer')));

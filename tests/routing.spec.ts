@@ -160,7 +160,7 @@ test('Vodacom night comparison exposes allocation, restrictions and truthful sou
   await expect(page.getByText('5GB night').first()).toBeVisible();
   await expect(page.getByText('00:00-05:00').first()).toBeVisible();
   await expect(page.getByText('Prepaid LTE / router').first()).toBeVisible();
-  await expect(page.getByText('Checked 2 October 2026').first()).toBeVisible();
+  await expect(page.getByText('Checked 17 December 2026').first()).toBeVisible();
   await expect(page.getByText(/The standalone 250MB Night Owl offer is withheld/)).toBeVisible();
   await expect(page.getByRole('link', { name: /Vodacom prepaid LTE data page/i }).first()).toHaveAttribute('href', /vodacom\.co\.za/);
 
@@ -226,11 +226,11 @@ test('withheld Vodacom night row preserves history outside the active catalogue'
 
 test('confirmed MTN Night Express uses dedicated terms while preserving the source caveat', async ({ page }) => {
   const mtn = bundles.find((bundle) => bundle.id === 'mtn-night-250mb');
-  expect(mtn).toMatchObject({ sourceConfidence: 'verified', price: 5, lastVerified: '2026-10-02', nightWindow: '00:01-04:59' });
+  expect(mtn).toMatchObject({ sourceConfidence: 'verified', price: 5, lastVerified: '2026-12-17', nightWindow: '00:01-04:59' });
   await page.goto('/network/mtn/night-data/');
   const mtnNightRow = page.locator('tbody tr').filter({ hasText: 'MTN Night Express 250MB' });
   await expect(mtnNightRow).toContainText('00:01-04:59');
-  await expect(mtnNightRow).toContainText('Checked 2 October 2026');
+  await expect(mtnNightRow).toContainText('Checked 17 December 2026');
   await expect(mtnNightRow).toContainText('R20.00 / night GB');
   await expect(mtnNightRow).toContainText('general Internet Bundles table gives different hours');
   await expect(mtnNightRow).not.toContainText('Confirm price first');

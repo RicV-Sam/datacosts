@@ -178,9 +178,9 @@ export const BuyDataAirtimePage: React.FC<BuyDataAirtimePageProps> = ({ onNaviga
           <h2 className="mb-4 text-2xl font-black tracking-tight">Buying airtime for calls?</h2>
           <p className="mb-4 text-sm leading-relaxed text-slate-600">Compare the cash you pay with the calls you can actually make. Check your active tariff, billing increment, permitted networks and expiry. Airtime credit, a minute bundle and a conditional recharge bonus are different products. A larger minute allowance only helps if you use it before it expires.</p>
           <h3 className="mb-2 font-black">A specific example: Vodacom Prepaid LTE voice bundles</h3>
-          <p className="mb-4 text-sm leading-relaxed text-slate-600">These two examples require the qualifying Prepaid MBB plan in Vodacom’s terms. They are not an offer for every Vodacom SIM or a cheapest-network ranking. Prices and conditions below were checked on 1 November 2026.</p>
+          <p className="mb-4 text-sm leading-relaxed text-slate-600">These two examples require the qualifying Prepaid MBB plan in Vodacom’s terms. They are not an offer for every Vodacom SIM or a cheapest-network ranking. Prices and conditions below were checked on 17 December 2026.</p>
           <table className="mb-4 w-full text-left text-sm">
-            <caption className="sr-only">Vodacom Prepaid LTE once-off voice examples, checked 1 November 2026</caption>
+            <caption className="sr-only">Vodacom Prepaid LTE once-off voice examples, checked 17 December 2026</caption>
             <thead><tr className="border-b border-slate-300"><th scope="col" className="py-3 pr-3">Minutes</th><th scope="col" className="py-3">Price including VAT</th></tr></thead>
             <tbody><tr className="border-b border-slate-200"><th scope="row" className="py-3 pr-3 font-semibold">100 minutes</th><td className="py-3">R99</td></tr><tr><th scope="row" className="py-3 pr-3 font-semibold">250 minutes</th><td className="py-3">R199</td></tr></tbody>
           </table>

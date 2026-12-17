@@ -45,6 +45,15 @@ function getIntro(
 ): string {
   const label = toBundleTypeLabel(bundleType).toLowerCase();
 
+  if (!hasPublishedRows && network === 'MTN' && (bundleType === 'cheapest-1gb' || bundleType === 'monthly-data')) {
+    return 'On 17 December 2026, MTN’s public terms gave conflicting prices for the monthly 1GB bundle. Check the full price and validity on your SIM before buying.';
+  }
+
+  if (!hasPublishedRows && network === 'Vodacom' && (bundleType === 'weekly-data' || bundleType === 'monthly-data')) {
+    const sizes = bundleType === 'weekly-data' ? 'weekly 750MB and 1.5GB' : '30-day 1.5GB and 3GB';
+    return `On 17 December 2026, we could not confirm the ${sizes} offers in Vodacom’s prepaid menu. Check the full price and validity on your SIM before buying.`;
+  }
+
   if (!hasPublishedRows && bundleType === 'monthly-data') {
     return `Check the current ${network} monthly-data route without relying on an old or account-specific price. DataCost is retaining this page for continuity while withholding exact rows that did not pass the latest public-source review.`;
   }

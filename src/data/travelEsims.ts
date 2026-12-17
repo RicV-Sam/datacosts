@@ -1,9 +1,9 @@
 // Public South Africa offers only. Keep this evidence date separate from page edits.
-export const priceCheck = '2026-12-16';
+export const priceCheck = '2026-12-17';
 export const ratingCheck = '2026-12-16';
 export const euroRates = {
-  date: '2026-12-15', usd: 1.0733, zar: 18.8728,
-  url: 'https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261215.pdf',
+  date: '2026-12-16', usd: 1.0704, zar: 18.9176,
+  url: 'https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261216.pdf',
 };
 
 export const travelRoute = '/travel-sims-south-africa/';
@@ -97,7 +97,7 @@ export const providers: TravelProvider[] = [
     name: 'Nomad', source: 'https://www.nomadesim.com/en/south-africa-eSIM',
     networks: 'Vodacom / Cell C',
     activation: 'Normally starts on connection in South Africa. Some plans require manual activation. Check the email for instructions and the 60-day deadline.',
-    plans: [[1, 7, 4], [3, 30, 8], [5, 30, 11], [10, 30, 18], [20, 30, 29]],
+    plans: [[1, 7, 4], [3, 30, 7], [5, 30, 10], [10, 30, 14], [20, 30, 24]],
   },
   {
     name: 'Ubigi', source: 'https://cellulardata.ubigi.com/esim-south-africa/',

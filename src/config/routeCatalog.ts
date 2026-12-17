@@ -113,6 +113,14 @@ const DEEMPHASIZED_SITEMAP_ROUTES = new Set([
 
 const SITEMAP_FIX_CLUSTERS = new Set(['mobile-data', 'ussd', 'lte-router', 'sim-security']);
 
+// Keep existing noindex URLs accessible while all matching prices are withheld.
+// This list only preserves routes. It does not grant indexing or sitemap inclusion.
+const RETAINED_EMPTY_FACET_ROUTES = new Set([
+  '/network/vodacom/weekly-data/',
+  '/network/mtn/cheapest-1gb/',
+  '/network/mtn/monthly-data/'
+]);
+
 const ORGANIC_PROTECTED_FACET_ROUTES = new Set([
   '/network/vodacom/cheapest-1gb/',
   '/network/vodacom/monthly-data/',
@@ -217,7 +225,7 @@ export function getNetworkFacetRoutes(): string[] {
     // review temporarily removes every exact price row. The page then renders
     // an evidence-safe empty state instead of returning a 404 for an indexed
     // canonical URL.
-    if (!hasMatchingBundle && !ORGANIC_PROTECTED_FACET_ROUTES.has(route)) {
+    if (!hasMatchingBundle && !ORGANIC_PROTECTED_FACET_ROUTES.has(route) && !RETAINED_EMPTY_FACET_ROUTES.has(route)) {
       continue;
     }
 

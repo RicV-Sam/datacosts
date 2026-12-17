@@ -90,6 +90,8 @@ export interface MonthlyDataDealOffer {
 }
 
 export interface MonthlyDataDealSnapshot {
+  /** Prior check date when a second review is issued in the same month. */
+  revises?: string;
   month: string;
   label: string;
   checkedAt: string;

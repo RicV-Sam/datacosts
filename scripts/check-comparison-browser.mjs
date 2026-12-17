@@ -108,14 +108,13 @@ try {
   assert.deepEqual(errors, [], 'Hydrated page errors');
   assert.deepEqual(assetFailures, [], 'Application assets failed to load');
   // An already-published page must preserve dated comparisons rather than empty itself as evidence ages.
-  await page.evaluateOnNewDocument(() => {
+  await page.evaluateOnNewDocument((timestamp) => {
     const OriginalDate = Date;
-    const timestamp = OriginalDate.parse('2027-01-15T12:00:00Z');
     window.Date = class extends OriginalDate {
       constructor(...args) { super(...(args.length ? args : [timestamp])); }
       static now() { return timestamp; }
     };
-  });
+  }, Date.now() + 31 * 86_400_000);
   for (const size of [1, 2, 5, 10, 15, 20, 50]) {
     await page.goto(`${origin}/guides/cheapest-${size}gb-data-south-africa/`, {waitUntil:'networkidle0'});
     await page.waitForFunction(() => window.__comparisonAppRendered === true, {timeout:20000});

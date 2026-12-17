@@ -17,7 +17,7 @@ interface BestSimOnlyDealsProps {
   onScrollTo: (id: string) => void;
 }
 
-// Ordinary monthly SIM-only prices from Boodle's Cell C tariff table, checked 2 December 2026.
+// Ordinary monthly SIM-only prices from Boodle's Cell C tariff table, checked 17 December 2026.
 const boodlePlans = [
   { gb: 1, rand: 35 }, { gb: 5, rand: 85 }, { gb: 10, rand: 119 },
   { gb: 20, rand: 169 }, { gb: 30, rand: 249 }, { gb: 100, rand: 399 },
@@ -157,7 +157,7 @@ export const BestSimOnlyDeals: React.FC<BestSimOnlyDealsProps> = ({ onNavigate, 
           <h2 id="boodle-plans" className="text-2xl font-black tracking-tight mb-4">Boodle Mobile SIM-only plans on Cell C</h2>
           <p>Boodle supplies the SIM and handles billing and support. Each plan includes anytime data for a phone or a compatible unlocked LTE router. You can choose a free eSIM or free Pudo locker delivery.</p>
           <table className="my-5 w-full text-left text-sm">
-            <caption className="pb-3 text-left font-bold">Advertised monthly prices checked 2 December 2026</caption>
+            <caption className="pb-3 text-left font-bold">Advertised monthly prices checked 17 December 2026</caption>
             <thead><tr><th scope="col">Anytime data</th><th scope="col">Monthly price</th><th scope="col">Price per GB</th></tr></thead>
             <tbody>{boodlePlans.map(({ gb, rand }) => (
               <tr key={gb} className="border-b border-slate-100">
@@ -210,7 +210,7 @@ export const BestSimOnlyDeals: React.FC<BestSimOnlyDealsProps> = ({ onNavigate, 
                     <td className="px-6 py-4 text-slate-700">
                       {bundle.name}
                       <span className="block text-xs text-slate-500">
-                        {hasCurrentBundleEvidence(bundle) ? 'Source checked' : bundle.lastVerified ? `Recorded ${bundle.lastVerified} · confirm current terms` : 'Confirm current terms'}
+                        {hasCurrentBundleEvidence(bundle) ? `Source checked ${bundle.lastVerified}` : bundle.lastVerified ? `Recorded ${bundle.lastVerified} · confirm current terms` : 'Confirm current terms'}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-slate-700">R{bundle.price}</td>
