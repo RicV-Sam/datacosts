@@ -155,7 +155,7 @@ const GUIDE_MODIFIED_BY_SLUG: Record<string, string> = {
   'cheapest-unlimited-data-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
   'best-sim-only-deals-south-africa': BUNDLE_REVIEW_MODIFIED_ISO,
   'mvnos-south-africa': '2026-12-02T00:00:00.000Z',
-  'vodacom-vs-mtn-data-prices': EDITORIAL_AUDIT_MODIFIED_ISO,
+  'vodacom-vs-mtn-data-prices': BUNDLE_REVIEW_MODIFIED_ISO,
   'why-does-my-data-finish-so-fast-south-africa': '2026-05-10T00:00:00.000Z',
   'why-is-my-airtime-disappearing-south-africa': PRICING_AUDIT_MODIFIED_ISO,
   'why-is-my-data-finishing-so-fast': PRICING_AUDIT_MODIFIED_ISO,
