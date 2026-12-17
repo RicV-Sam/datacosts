@@ -9,7 +9,7 @@ export type FibrePricePackage = {
   fnoId: string;
   planName: string;
   downloadMbps: number;
-  uploadMbps: number;
+  uploadMbps: number | null;
   monthlyPrice: number;
   promoPrice: number | null;
   promoTerms?: string;
@@ -96,7 +96,7 @@ export function getFibrePrices(filter: FibrePriceFilter = {}): FibrePricePackage
 
 export function getFreshFibrePrices(filter: FibrePriceFilter = {}, now: Date = new Date()): FibrePricePackage[] {
   const prices = getFibrePrices({ ...filter, limit: undefined })
-    .filter((price) => isFibrePriceFresh(price.checkedAt, now) && price.confidence !== 'low' && price.fnoId !== 'multi-network');
+    .filter((price) => price.uploadMbps !== null && isFibrePriceFresh(price.checkedAt, now) && price.confidence !== 'low' && price.fnoId !== 'multi-network');
   return typeof filter.limit === 'number' ? prices.slice(0, Math.max(0, filter.limit)) : prices;
 }
 
@@ -123,7 +123,8 @@ export function formatRand(value: number | null | undefined): string {
   return `R${value.toLocaleString('en-ZA')}`;
 }
 
-export function formatSpeed(downloadMbps: number, uploadMbps: number): string {
+export function formatSpeed(downloadMbps: number, uploadMbps: number | null): string {
+  if (uploadMbps === null) return `${downloadMbps} Mbps down, upload unconfirmed`;
   return `${downloadMbps}/${uploadMbps} Mbps`;
 }
 

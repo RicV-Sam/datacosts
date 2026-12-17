@@ -121,6 +121,7 @@ const WEB_PRODUCTS: Record<string, { code: string; description: string; fno: str
 };
 
 export function extractFibrePrice(row: FibrePricePackage, html: string): PriceExtraction {
+  if (row.uploadMbps === null) return unresolved('Confirm the upload speed before refreshing this package');
   switch (row.ispId) {
     case 'rsaweb': return extractRsawebPrice(row, html);
     case 'axxess': return extractAxxessPrice(row, html);

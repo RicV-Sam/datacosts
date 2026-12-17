@@ -300,7 +300,7 @@ const PriceTable: React.FC<{ block: Extract<FibreContentBlock, { type: 'price-ta
                 <tr key={price.id}>
                   <td className="px-4 py-4 align-top"><PriceProvider price={price} /></td>
                   <td className="px-4 py-4 align-top font-medium text-slate-700">{getFibrePriceCompanyName(price.fnoId)}</td>
-                  <td className="whitespace-nowrap px-4 py-4 align-top font-black text-slate-900">{formatSpeed(price.downloadMbps, price.uploadMbps)}</td>
+                  <td className={`px-4 py-4 align-top font-black text-slate-900 ${price.uploadMbps === null ? '' : 'whitespace-nowrap'}`}>{formatSpeed(price.downloadMbps, price.uploadMbps)}</td>
                   <td className="px-4 py-4 align-top"><PriceAmount price={price} /></td>
                   <td className="px-4 py-4 align-top text-xs font-medium leading-relaxed text-slate-600"><PriceNotes price={price} /></td>
                 </tr>

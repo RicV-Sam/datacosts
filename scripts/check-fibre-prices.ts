@@ -7,7 +7,7 @@ type FibrePricePackage = {
   fnoId: string;
   planName: string;
   downloadMbps: number;
-  uploadMbps: number;
+  uploadMbps: number | null;
   monthlyPrice: number;
   promoPrice: number | null;
   promoTerms?: string;
@@ -50,7 +50,7 @@ function validatePackage(price: FibrePricePackage, index: number, errors: string
   assert(Boolean(price.fnoId), `${prefix}: missing fnoId`, errors);
   assert(Boolean(price.planName), `${prefix}: missing planName`, errors);
   assert(Number.isFinite(price.downloadMbps) && price.downloadMbps > 0, `${prefix}: invalid downloadMbps`, errors);
-  assert(Number.isFinite(price.uploadMbps) && price.uploadMbps > 0, `${prefix}: invalid uploadMbps`, errors);
+  assert(price.uploadMbps === null || (Number.isFinite(price.uploadMbps) && price.uploadMbps > 0), `${prefix}: invalid uploadMbps`, errors);
   assert(Number.isFinite(price.monthlyPrice) && price.monthlyPrice >= 100 && price.monthlyPrice <= 5000, `${prefix}: monthlyPrice outside expected range`, errors);
   assert(price.promoPrice === null || (Number.isFinite(price.promoPrice) && price.promoPrice >= 0), `${prefix}: invalid promoPrice`, errors);
   assert(price.promoPrice === null || Boolean(price.promoTerms?.trim()), `${prefix}: promotional price needs duration and conditions`, errors);

@@ -20,6 +20,7 @@ test('stale, conflicting and unidentified-network rows cannot consume a fresh co
       { ...base, id: 'stale', monthlyPrice: 10, checkedAt: '2026-08-06' },
       { ...base, id: 'conflict', monthlyPrice: 20, checkedAt: '2026-11-01', confidence: 'low' },
       { ...base, id: 'from-price', monthlyPrice: 25, checkedAt: '2026-11-01', fnoId: 'multi-network' },
+      { ...base, id: 'unknown-upload', monthlyPrice: 26, checkedAt: '2026-11-01', uploadMbps: null },
       { ...base, id: 'fresh-a', monthlyPrice: 30, checkedAt: '2026-11-01' },
       { ...base, id: 'fresh-b', monthlyPrice: 40, checkedAt: '2026-11-01' },
     ];
