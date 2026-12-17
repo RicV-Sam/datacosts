@@ -80,10 +80,11 @@ test('fibre comparisons cite current Rain evidence without declaring a universal
 });
 
 test('materially revised comparison surfaces expose the current editorial review date', () => {
-  assert.equal(getRouteModifiedIso('/fibre/'), '2026-11-01T00:00:00.000Z');
-  for (const slug of ['fibre-prices-south-africa', 'fibre-vs-rain-5g-south-africa']) {
-    assert.equal(getRouteModifiedIso(fibrePageBySlug[slug].path), '2026-12-02T00:00:00.000Z');
-  }
+  assert.equal(getRouteModifiedIso('/fibre/'), '2026-12-17T00:00:00.000Z');
+  assert.equal(fibrePageBySlug.hub.lastFullReviewIso, '2026-11-01T00:00:00.000Z');
+  assert.equal(getRouteModifiedIso(fibrePageBySlug['fibre-prices-south-africa'].path), '2026-12-17T00:00:00.000Z');
+  assert.equal(fibrePageBySlug['fibre-prices-south-africa'].lastFullReviewIso, '2026-12-17T00:00:00.000Z');
+  assert.equal(getRouteModifiedIso(fibrePageBySlug['fibre-vs-rain-5g-south-africa'].path), '2026-12-02T00:00:00.000Z');
   assert.equal(fibrePageBySlug['fibre-vs-rain-5g-south-africa'].lastFullReviewIso, '2026-09-01T00:00:00.000Z');
   assert.equal(getRouteModifiedIso('/travel-sims-south-africa/'), '2026-12-16T00:00:00.000Z');
   for (const route of [

@@ -290,6 +290,7 @@ export const fibrePages: FibrePageDefinition[] = [
   page({
     slug: 'hub',
     path: '/fibre/',
+    lastFullReviewIso: '2026-11-01T00:00:00.000Z',
     kind: 'hub',
     title: 'Fibre Internet South Africa: Prices, Coverage, FNOs and ISPs',
     metaDescription:
@@ -483,7 +484,7 @@ export const fibrePages: FibrePageDefinition[] = [
     metaDescription:
       'Compare checked public fibre price examples in South Africa with speed, ISP, FNO, setup notes, source links and checked dates.',
     h1: 'Fibre Prices in South Africa: Checked Examples and What They Really Mean',
-    lastFullReviewIso: '2026-11-01T00:00:00.000Z',
+    lastFullReviewIso: '2026-12-17T00:00:00.000Z',
     intro:
       'Fibre prices are not universal. The same ISP can show different packages depending on address, FNO, promotion and install status.',
     quickAnswer:
@@ -499,9 +500,9 @@ export const fibrePages: FibrePageDefinition[] = [
         type: 'bullets',
         id: 'first-fibre-payment',
         title: 'Axxess Vuma Reach Prepaid: R399 for the first 30 days',
-        intro: 'At a qualifying address, the 20 Mbps download and 10 Mbps upload package costs R399 for the voucher + R0 for standard installation + R0 for connection. VAT is included. Checked 2 December 2026.',
+        intro: 'At a qualifying address, the 20 Mbps download and 10 Mbps upload package costs R399 for the voucher + R0 for standard installation + R0 for connection. VAT is included. Checked 17 December 2026.',
         bullets: [
-          'Pay R399 for one voucher before installation. The 30 days start when the line goes live.',
+          'Pay R399 for one voucher before installation. Axxess describes the period from activation as 30 days on the order page and one month in its terms. Check the expiry date in your account.',
           'The installed fibre box provides Wi-Fi. This example includes no separate router order or delivery charge.',
           'Check the cable route before paying. Standard installation covers up to 30 m of fibre cable and 5 m of trenching. Extra work, such as crossing paving, may cost more. Ask for the amount at your address.',
           'To keep the same speed for another 30 days, buy another R399 voucher. If you let it expire, service stops without a penalty. The monthly auto-renewing package has different billing.'
@@ -533,7 +534,7 @@ export const fibrePages: FibrePageDefinition[] = [
     intro:
       'Which package fits your budget on installation day and when the next payment falls due? Start with the networks that serve your address.',
     quickAnswer:
-      'At selected addresses, Axxess listed 10/10 Mbps Vuma Reach for R199 on monthly billing or R249 for a prepaid voucher on 12 December 2026. The R199 headline assumes automatic renewal. Check which option your address qualifies for before budgeting for either.',
+      'At selected addresses, Axxess listed 10/10 Mbps Vuma Reach for R199 on monthly billing or R249 for a prepaid voucher on 17 December 2026. The R199 headline assumes automatic renewal. Check which option your address qualifies for before budgeting for either.',
     summaryCards: [
       { label: 'Prepaid', text: 'Buy one voucher before installation. Service starts when the line goes live.' },
       { label: 'Monthly', text: 'Ask for the first debit, any adjustment for a part month and the normal recurring amount.' },
@@ -545,7 +546,7 @@ export const fibrePages: FibrePageDefinition[] = [
         type: 'table',
         id: 'first-payment',
         title: 'What two Vuma Reach vouchers cost',
-        intro: 'Axxess prepaid examples checked on 12 December 2026, including VAT. The first payment assumes standard installation and connection at R0 and no extra equipment. Speeds show download then upload.',
+        intro: 'Axxess prepaid examples checked on 17 December 2026, including VAT. The first payment assumes standard installation and connection at R0 and no extra equipment. Speeds show download then upload.',
         columns: ['Line speed', 'First payment', 'Next voucher and total'],
         rows: [
           { label: '10/10 Mbps', value: 'R249 in selected areas', note: 'Another R249 brings the total to R498.' },
@@ -727,6 +728,7 @@ export const fibrePages: FibrePageDefinition[] = [
   page({
     slug: 'prepaid-fibre-south-africa',
     path: '/fibre/prepaid-fibre-south-africa/',
+    lastFullReviewIso: '2026-11-01T00:00:00.000Z',
     kind: 'guide',
     title: 'Prepaid Fibre South Africa: How It Works',
     metaDescription:
@@ -760,6 +762,7 @@ export const fibrePages: FibrePageDefinition[] = [
   page({
     slug: 'prepaid-fibre-vs-month-to-month-fibre',
     path: '/fibre/prepaid-fibre-vs-month-to-month-fibre/',
+    lastFullReviewIso: '2026-11-01T00:00:00.000Z',
     kind: 'comparison',
     title: 'Prepaid Fibre vs Month-to-Month Fibre South Africa',
     metaDescription:
@@ -864,6 +867,7 @@ export const fibrePages: FibrePageDefinition[] = [
   page({
     slug: 'openserve-fibre-south-africa',
     path: '/fibre/openserve-fibre-south-africa/',
+    lastFullReviewIso: '2026-11-01T00:00:00.000Z',
     kind: 'provider',
     title: 'Openserve Fibre South Africa: Coverage, ISPs and Prices',
     metaDescription:
@@ -888,6 +892,7 @@ export const fibrePages: FibrePageDefinition[] = [
   page({
     slug: 'vumatel-fibre-south-africa',
     path: '/fibre/vumatel-fibre-south-africa/',
+    lastFullReviewIso: '2026-11-01T00:00:00.000Z',
     kind: 'provider',
     title: 'Vumatel Fibre South Africa: Vuma, ISPs and Vuma Reach',
     metaDescription:
@@ -934,6 +939,7 @@ export const fibrePages: FibrePageDefinition[] = [
   page({
     slug: 'frogfoot-fibre-south-africa',
     path: '/fibre/frogfoot-fibre-south-africa/',
+    lastFullReviewIso: '2026-12-12T00:00:00.000Z',
     kind: 'provider',
     title: 'Frogfoot Fibre Coverage and Packages | Air vs Standard Fibre',
     metaDescription:
@@ -963,7 +969,7 @@ export const fibrePages: FibrePageDefinition[] = [
         type: 'table',
         id: 'air-vs-standard',
         title: 'Frogfoot Air or standard fibre?',
-        intro: 'Two Axxess monthly examples checked on 12 December 2026. The ISP must confirm the service and price available at your address. Speeds show download then upload.',
+        intro: 'Two Axxess monthly examples checked on 17 December 2026. The ISP must confirm the service and price available at your address. Speeds show download then upload.',
         columns: ['Package', 'Monthly price', 'Equipment and use'],
         rows: [
           { label: 'Air 25/10 Mbps', value: 'R459', note: 'The fibre box supplies Wi-Fi. You can use it without a separate ISP router.' },
@@ -1020,6 +1026,7 @@ export const fibrePages: FibrePageDefinition[] = [
   page({
     slug: 'vuma-reach-prepaid-fibre-south-africa',
     path: '/fibre/vuma-reach-prepaid-fibre-south-africa/',
+    lastFullReviewIso: '2026-11-01T00:00:00.000Z',
     kind: 'provider',
     title: 'Vuma Reach Prepaid Fibre South Africa',
     metaDescription:

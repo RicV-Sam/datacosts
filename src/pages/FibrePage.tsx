@@ -226,14 +226,27 @@ const PriceAmount: React.FC<{ price: FibrePricePackage }> = ({ price }) => {
   const unresolved = price.confidence === 'low';
   const fresh = !unresolved && isFibrePriceFresh(price.checkedAt);
   const advertisement = price.priceBasis === 'advertised' || price.priceBasis === 'advertised_from';
+  const prepaid = price.tags.includes('prepaid');
+  let label = prepaid ? 'Prepaid top-up' : 'Monthly example';
+  let dateLabel = 'Price checked';
+  let status = fresh ? 'Checked' : 'Needs recheck';
+  if (advertisement) {
+    label = prepaid ? 'Advertised prepaid price' : 'Advertised monthly price';
+    dateLabel = 'Advertisement checked';
+    status = 'Advertised only';
+  } else if (unresolved) {
+    label = 'Historical reference';
+    dateLabel = 'Price recorded';
+    status = 'Historical';
+  }
   return <>
-    <p className="text-xs font-semibold text-slate-600">{unresolved ? advertisement ? 'Advertised monthly price' : 'Historical reference' : price.tags.includes('prepaid') ? 'Prepaid top-up' : 'Monthly example'}</p>
+    <p className="text-xs font-semibold text-slate-600">{label}</p>
     <p className="font-black text-slate-900">{price.priceBasis === 'advertised_from' && 'From '}{formatRand(price.monthlyPrice)}</p>
     {price.promoPrice !== null && <p className="mt-1 text-xs font-bold text-emerald-700">Promo example {formatRand(price.promoPrice)}</p>}
     <p className={`mt-2 inline-flex whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-black uppercase tracking-widest ${fresh ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
-      {unresolved ? 'Price unresolved' : fresh ? 'Checked' : 'Needs recheck'}
+      {status}
     </p>
-    <p className="mt-1 text-xs text-slate-500">{advertisement ? 'Advertisement checked' : 'Price checked'} {formatIsoForDisplay(`${price.checkedAt}T00:00:00.000Z`)}</p>
+    <p className="mt-1 text-xs text-slate-500">{dateLabel} {formatIsoForDisplay(`${price.checkedAt}T00:00:00.000Z`)}</p>
   </>;
 };
 
@@ -261,14 +274,17 @@ const PriceTable: React.FC<{ block: Extract<FibreContentBlock, { type: 'price-ta
     );
   }
 
-  const tableCheckedAt = prices.reduce((oldest, price) => price.checkedAt < oldest ? price.checkedAt : oldest, prices[0].checkedAt);
-  const tableFresh = isFibrePriceFresh(tableCheckedAt);
-  const checkedLabel = formatIsoForDisplay(`${tableCheckedAt}T00:00:00.000Z`);
+  const currentDates = prices.filter(price => currentIds.has(price.id)).map(price => price.checkedAt).sort();
+  const hasCurrent = currentDates.length > 0;
+  const sameDate = currentDates[0] === currentDates[currentDates.length - 1];
 
   return (
     <div className="space-y-4">
-      <div className={`rounded-2xl border p-4 text-sm font-medium leading-relaxed ${tableFresh ? 'border-emerald-100 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>
-        These dated price examples are not live quotes. Each row shows its own price-check date; the oldest check is {checkedLabel}. {block.currentOnly ? 'Only current source-checked examples with an identified network appear in this price comparison. Unresolved and older references are excluded.' : 'Current source-checked examples appear first. Unresolved or older references follow and do not enter current-price rankings.'} Confirm the final price and terms for your exact address.
+      <div className={`rounded-2xl border p-4 text-sm font-medium leading-relaxed ${hasCurrent ? 'border-emerald-100 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>
+        {hasCurrent && sameDate && <>Current packages checked on {formatIsoForDisplay(`${currentDates[0]}T00:00:00.000Z`)}. </>}
+        {hasCurrent && !sameDate && 'Each package shows its own price check date. '}
+        {currentDates.length < prices.length && 'Prices that need confirmation and historical examples are excluded from rankings. '}
+        Confirm the final price and terms for your address.
       </div>
       <div className="space-y-4 md:hidden">
         {prices.map(price => (
