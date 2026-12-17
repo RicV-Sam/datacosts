@@ -33,7 +33,7 @@ metadata.set(settingsRoute, { title: settingsTitle, description: settingsDescrip
 metadata.set('/guides/', { title: 'DataCost guides', description: 'Browse mobile data, airtime and connectivity guides.' });
 metadata.set(travelRoute, {
   title: travelTitle, description: travelDescription,
-  keywords: ['traveller tourist travel SIM card eSIMs RICA roaming prepaid Android iPhone', ...ratings.map(p => p.name)].join(' '),
+  keywords: ['traveller tourist travel SIM card eSIMs RICA roaming prepaid Android iPhone', ...ratings.map(p => p.name), 'LetsGo Lets Go letsgosim'].join(' '),
 });
 metadata.set('/network/', { title: 'Mobile networks', description: 'Browse operator data bundles and network guides.' });
 

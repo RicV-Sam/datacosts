@@ -1,5 +1,5 @@
 import {
-  airMobile, euroRates, nedbank, priceCheck, providers, ratings, ubigiTen,
+  airMobile, euroRates, nedbank, priceCheck, providers, ratings,
   type Plan, type Platform, type ProviderRatings, type TravelProvider,
 } from '../data/travelEsims';
 
@@ -18,13 +18,20 @@ export function fixedOffers(gb: number, days: number, sample: TravelProvider[] =
     ).sort((a: Plan, b: Plan) => a[2] - b[2] || b[1] - a[1] || b[0] - a[0])[0];
     if (!plan) return [];
     const [size, duration, usd, promotion] = plan;
-    const specific = provider.name === 'Ubigi' && size === 10 && duration === 30;
+    const details = provider.planDetails?.(size, duration);
     return [{
       name: provider.name, size, duration, usd, promotion,
-      source: specific ? ubigiTen : provider.source,
-      networks: specific ? 'MTN / Telkom' : provider.networks,
+      source: details?.source ?? provider.source,
+      networks: details?.networks ?? provider.networks,
+      startsOnInstall: provider.startsOnInstall,
     }];
   }).sort((a, b) => a.usd - b.usd || a.name.localeCompare(b.name));
+}
+
+// Keep the review evidence independent of price eligibility and ordering.
+export function hasLimitedReviews(name: string) {
+  const row = ratings.find(r => r.name === name);
+  return row?.trust?.score == null && row?.apple.score == null && row?.play.score == null;
 }
 
 export function localBundles(gb: number, days: number) {

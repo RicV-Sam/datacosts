@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Info, Phone, Wifi } from 'lucide-react';
 import {
-  airalo, airMobile, euroRates, holafly, melon, nedbank, priceCheck, providers, ratingCheck,
+  airalo, airMobile, euroRates, holafly, limitedReviewCheck, melon, nedbank, priceCheck, providers, ratingCheck,
   touristSim, type Platform, type Rating,
 } from '../data/travelEsims';
-import { fixedOffers, isRecentPriceCheck, localBundles, sortRatings, zar } from '../utils/travelEsims';
+import { fixedOffers, hasLimitedReviews, isRecentPriceCheck, localBundles, sortRatings, zar } from '../utils/travelEsims';
 
 const link = 'font-bold text-[#176329] underline decoration-emerald-700/50 underline-offset-4 hover:decoration-current';
 const heading = 'text-2xl sm:text-3xl font-black tracking-tight text-[#031636]';
@@ -12,9 +12,10 @@ const card = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6';
 const small = 'text-sm leading-relaxed text-slate-600';
 const label = 'text-xs font-bold tracking-wider uppercase text-[#176329]';
 const tableHeader = 'text-xs text-slate-600 bg-slate-50 border-y border-slate-200';
+const reviewBadge = 'block w-fit mt-1 rounded-md bg-amber-50 px-1.5 py-1 text-[11px] leading-tight font-bold text-amber-950';
 const usd = (amount: number) => 'US$' + amount.toFixed(2);
-const date = (iso: string) => new Date(iso).toLocaleDateString('en-GB', {
-  timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
+const date = (iso: string, month: 'long' | 'short' = 'long') => new Date(iso).toLocaleDateString('en-GB', {
+  timeZone: 'UTC', day: 'numeric', month, year: 'numeric',
 });
 
 function Choice({ title, options, unit, value, onChange }: {
@@ -46,7 +47,7 @@ function FixedPlans({ gb, days, setGb, setDays }: {
     <section id="esim-options" aria-labelledby="plan-title" className="google-anno-skip scroll-mt-20 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
       <div className="p-4 sm:p-7">
         <h2 className={heading} id="plan-title">Compare travel eSIM prices</h2>
-        <p className={small + ' mt-2'}>Each plan covers your whole trip and at least the data you select.</p>
+        <p className={small + ' mt-2'}>We show the lowest price per provider for at least the data and days you select. Check when the plan starts before you install it.</p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:gap-6">
           <Choice title="Trip length" options={[7, 14, 30]} unit="days" value={days} onChange={setDays} />
           <Choice title="Data for the whole trip" options={[1, 3, 5, 10, 20]} unit="GB" value={gb} onChange={setGb} />
@@ -55,7 +56,7 @@ function FixedPlans({ gb, days, setGb, setDays }: {
       <div className="bg-[#042939] text-white px-4 sm:px-7 py-4 sm:py-5" role="status" aria-atomic="true">
         {recent && first ? (
           <>
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#b4f7c3]">Lowest in sample · {date(priceCheck)}</p>
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#b4f7c3]">Lowest price in sample · {date(priceCheck, 'short')}</p>
             <div className="flex items-end justify-between gap-2 mt-1.5">
               <div>
                 <p className="text-xl sm:text-2xl font-black">{leaders.map(o => o.name).join(' & ')}</p>
@@ -66,6 +67,12 @@ function FixedPlans({ gb, days, setGb, setDays }: {
                 <p className="text-sm text-slate-200">{usd(first.usd)}</p>
               </div>
             </div>
+            {leaders.filter(o => hasLimitedReviews(o.name)).map(o => (
+              <p key={o.name} className="mt-2 text-sm leading-snug text-amber-100">
+                {leaders.length > 1 && o.name + ' · '}<strong>Limited review history.</strong> We haven’t tested this service.
+                {o.startsOnInstall && ' Install on your travel day.'}
+              </p>
+            ))}
           </>
         ) : <p>{first ? 'Historical examples from ' + date(priceCheck) + '. Check all prices again before relying on them.' : 'No single plan in the sample covers this trip.'}</p>}
       </div>
@@ -76,7 +83,7 @@ function FixedPlans({ gb, days, setGb, setDays }: {
             <th scope="col" className="pl-4 sm:pl-7 py-3">Provider</th>
             <th scope="col" className="py-3">Plan</th>
             <th scope="col" className="hidden sm:table-cell">SA network</th>
-            <th scope="col" className="pr-4 sm:pr-7 text-right">Est. total</th>
+            <th scope="col" className="pr-4 sm:pr-7 text-right whitespace-nowrap">Est. total</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-200">
@@ -84,11 +91,13 @@ function FixedPlans({ gb, days, setGb, setDays }: {
             <tr key={o.name} className={recent && o.usd === first.usd ? 'bg-emerald-50/70' : ''}>
               <th scope="row" className="py-3.5 pl-4 sm:pl-7 pr-1">
                 <a href={o.source} className={link} aria-label={o.name + ' South Africa plan source'}>{o.name}<ArrowUpRight className="inline size-3 ml-0.5" aria-hidden="true" /></a>
+                {hasLimitedReviews(o.name) && <a href="#ratings" className={reviewBadge + ' underline underline-offset-2'}>Limited review history</a>}
                 <span className="block text-xs font-medium text-slate-600 mt-1 sm:hidden">{o.networks ?? 'Check network'}</span>
+                {o.startsOnInstall && <span className="block mt-1 text-xs font-semibold text-slate-700">Starts on installation</span>}
               </th>
-              <td className="py-3.5 pr-1"><strong>{o.size} GB</strong><span className="block text-xs text-slate-600">{o.duration} days</span></td>
+              <td className="py-3.5 pr-1 whitespace-nowrap"><strong>{o.size} GB</strong><span className="block text-xs text-slate-600">{o.duration} days</span></td>
               <td className="hidden sm:table-cell text-slate-700">{o.networks ?? 'Check selected plan'}</td>
-              <td className="pr-4 sm:pr-7 text-right py-3.5">
+              <td className="pl-1 pr-4 sm:pr-7 text-right py-3.5 whitespace-nowrap">
                 <strong className="text-base">R{zar(o.usd)}</strong>
                 <span className="block text-xs text-slate-600">{usd(o.usd)}</span>
                 {o.promotion && <span className="block text-xs font-bold text-amber-900">Sale price</span>}
@@ -98,13 +107,14 @@ function FixedPlans({ gb, days, setGb, setDays }: {
         </tbody>
       </table>
       <div className={'px-4 sm:px-7 py-4 border-t border-slate-200 space-y-3 ' + small}>
-        <p>Provider names link to the price sources. All six describe hotspot support. Confirm any sharing limits and the network on your exact plan. Your bank’s exchange rate and fees can change the total.</p>
+        <p>Provider names link to the published prices. Check the network and hotspot limits for your exact plan. Your bank’s exchange rate and fees can change the total.</p>
+        <p><strong>Limited review history</strong> means we could check the price but found too little independent feedback to recommend the service. <a href="#ratings" className={link}>Check customer ratings</a>.</p>
         <details>
           <summary className="cursor-pointer font-bold text-[#176329]">How we checked prices and when each plan starts</summary>
           <p className="mt-3">We compared published US dollar prices on {date(priceCheck)}. Each provider gets its least expensive qualifying package in our sample. We include advertised sale prices, which can end early. We exclude coupons, combined purchases, regional plans and sign-in rewards.</p>
           <p className="mt-2">Using the <a className={link} href={euroRates.url}>ECB rates for {date(euroRates.date)}</a>, we divide R{euroRates.zar} by US${euroRates.usd} per euro, then round each converted total to the nearest rand.</p>
           <ul className="mt-3 space-y-2">
-            {providers.map(p => <li key={p.name}><a href={p.source} className={link}>{p.name}</a> · {p.activation}</li>)}
+            {providers.map(p => <li key={p.name}><a href={p.activationSource ?? p.source} className={link}>{p.name}</a> · {p.activation}</li>)}
           </ul>
         </details>
       </div>
@@ -174,14 +184,15 @@ function ratingCell(name: string, platform: Platform, rating: Rating | null) {
   const count = rating.count?.toLocaleString('en-US');
   const score = rating.score?.toFixed(1);
   const unit = platform === 'trust' ? 'reviews' : 'ratings';
+  const missing = platform === 'apple' ? 'Insufficient reviews' : 'No score';
   return (
-    <td key={platform} className="py-2">
+    <td key={platform} className="py-2 [overflow-wrap:anywhere]">
       <a href={rating.url} className="inline-block py-1 text-center"
-        aria-label={name + ' on ' + platforms[platform] + (score ? ', ' + score + ' out of 5, ' + count + ' ' + unit : ', no score shown')}>
+        aria-label={name + ' on ' + platforms[platform] + (score ? ', ' + score + ' out of 5, ' + count + ' ' + unit : ', ' + missing)}>
         {score ? <>
           <span className={link + ' block text-base'}>{score}</span>
           <span className="block text-xs text-slate-600">{count}<span className="hidden sm:inline"> {unit}</span></span>
-        </> : <span className={link + ' text-xs'}>No score</span>}
+        </> : <span className={link + ' text-xs'}>{missing}</span>}
       </a>
     </td>
   );
@@ -214,7 +225,10 @@ function CustomerRatings() {
           <tbody className="divide-y divide-slate-200">
             {sortRatings(order).map(row => (
               <tr key={row.name} className="hover:bg-slate-50">
-                <th scope="row" className="pl-2 sm:pl-5 text-left font-bold">{row.name}</th>
+                <th scope="row" className="pl-2 sm:pl-5 py-2 text-left font-bold">
+                  {row.name}
+                  {hasLimitedReviews(row.name) && <span className={reviewBadge}>Limited review history</span>}
+                </th>
                 {keys.map(key => ratingCell(row.name, key, row[key]))}
               </tr>
             ))}
@@ -223,7 +237,7 @@ function CustomerRatings() {
       </div>
       <div className={'space-y-2 ' + small}>
         <p>Trustpilot scores cover each company worldwide. Apple shows the South African App Store. We set Google Play to South Africa, but scores vary by country and device. Play counts can include users outside South Africa. Equal scores are ordered by number of ratings.</p>
-        <p>We could not verify a TrustScore or a current South Africa price for Roamfly. Neither app store showed a score. Missing results stay separate from zero.</p>
+        <p>We checked LET’S GO eSIM and Roamfly on {date(limitedReviewCheck)}. Neither had enough Apple reviews for an average. Google Play showed no score and we couldn’t verify a TrustScore for either provider. We leave missing scores out of the rankings.</p>
         <p className="flex gap-2"><Info aria-hidden="true" className="size-5 shrink-0 text-[#176329]" />These ratings describe the company or app. They cannot tell you whether you’ll have signal at a particular lodge, road or campsite.</p>
       </div>
     </section>

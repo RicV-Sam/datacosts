@@ -1,6 +1,9 @@
 // Public South Africa offers only. Keep this evidence date separate from page edits.
 export const priceCheck = '2026-12-17';
 export const ratingCheck = '2026-12-16';
+export const limitedReviewCheck = '2026-12-17';
+const letsGo = 'LET’S GO eSIM';
+const letsGoSouthAfrica = 'https://letsgosim.com/esim/south-africa';
 export const euroRates = {
   date: '2026-12-16', usd: 1.0704, zar: 18.9176,
   url: 'https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261216.pdf',
@@ -75,6 +78,12 @@ export const ratings: ProviderRatings[] = [
     play: { score: 4.9, count: 105473, url: 'https://play.google.com/store/apps/details?id=com.holafly.holafly&hl=en&gl=ZA' },
   },
   {
+    name: letsGo,
+    trust: null,
+    apple: { score: null, count: null, url: 'https://apps.apple.com/za/app/letsgo-esim-travel-data/id6786402540' },
+    play: { score: null, count: null, url: 'https://play.google.com/store/apps/details?id=com.letsgoesim.app&hl=en&gl=ZA' },
+  },
+  {
     name: 'Roamfly',
     trust: null,
     apple: { score: null, count: null, url: 'https://apps.apple.com/za/app/roamfly-travel-esim-data/id6783998906' },
@@ -87,9 +96,14 @@ export interface TravelProvider {
   name: string;
   source: string;
   networks: string | null;
+  planDetails?: (gb: number, days: number) => { source: string; networks?: string } | undefined;
   activation: string;
+  activationSource?: string;
+  startsOnInstall?: boolean;
   plans: readonly Plan[];
 }
+
+const ubigiTen = 'https://cellulardata.ubigi.com/rates-and-coverage/south-africa-data-plans/south-africa-10gb-30-days/';
 
 // Single-country fixed allowances only. Day passes, voice and local lines belong elsewhere.
 export const providers: TravelProvider[] = [
@@ -100,8 +114,22 @@ export const providers: TravelProvider[] = [
     plans: [[1, 7, 4], [3, 30, 7], [5, 30, 10], [10, 30, 14], [20, 30, 24]],
   },
   {
+    name: letsGo, source: letsGoSouthAfrica,
+    // The separate Telkom-only 5G variants have different prices.
+    networks: 'MTN / Telkom SA / Vodacom (3G/4G)',
+    planDetails: (gb, days) => ({ source: `${letsGoSouthAfrica}/${gb}gb-${days}-days` }),
+    startsOnInstall: true,
+    activation: 'Install on your travel day. The clock starts when you install and activate the eSIM, even if you have yet to land. These plans allow hotspot sharing and top-ups. They include no local number, calls or SMS.',
+    plans: [
+      [1, 7, 2.32], [3, 7, 5.37], [5, 7, 8.16], [10, 7, 14.97], [20, 7, 27.95],
+      [3, 15, 5.62], [5, 15, 8.55], [10, 15, 15.72], [20, 15, 29.38],
+      [3, 30, 6.11], [5, 30, 9.34], [10, 30, 17.23], [20, 30, 32.25],
+    ],
+  },
+  {
     name: 'Ubigi', source: 'https://cellulardata.ubigi.com/esim-south-africa/',
     networks: null,
+    planDetails: (gb, days) => gb === 10 && days === 30 ? { source: ubigiTen, networks: 'MTN / Telkom' } : undefined,
     activation: 'The 10 GB, 30-day plan starts on arrival and expires if left unused for six months. Confirm the network on other plans.',
     plans: [[1, 30, 5], [3, 15, 9], [10, 7, 18], [10, 30, 20], [25, 30, 39], [50, 30, 55]],
   },
@@ -110,6 +138,13 @@ export const providers: TravelProvider[] = [
     networks: 'Vodacom',
     activation: 'The 30-day data plan starts on connection to a South African network. The pay-as-you-go balance and daily unlimited plan work differently.',
     plans: [[1, 30, 3.95], [2, 30, 6.95], [3, 30, 8.95], [5, 30, 12.45], [10, 30, 21.95], [20, 30, 36.95], [50, 30, 79.45]],
+  },
+  {
+    name: 'Roamfly', source: 'https://www.roamfly.co/esim-south-africa',
+    networks: null,
+    activationSource: 'https://www.roamfly.co/setup-guide',
+    activation: 'Starts on first connection in South Africa. Install and connect within 180 days of purchase. Confirm the local network and hotspot terms before buying.',
+    plans: [[1, 3, 6], [3, 30, 15.50]],
   },
   {
     name: 'Yesim', source: 'https://yesim.app/country/south-africa/',
@@ -131,7 +166,6 @@ export const providers: TravelProvider[] = [
   },
 ];
 
-export const ubigiTen = 'https://cellulardata.ubigi.com/rates-and-coverage/south-africa-data-plans/south-africa-10gb-30-days/';
 export const airalo = { source: 'https://www.airalo.com/south-africa-esim', gb: 10, days: 30, minutes: 100, usd: 24 };
 export const holafly = { source: 'https://esim.holafly.com/esim-south-africa/', days: 7, hotspotGb: 7, usd: 39.50 };
 

@@ -201,7 +201,8 @@ export const TravelSimsPage: React.FC<TravelSimsPageProps> = ({ onNavigate, onSc
 
         <section className="space-y-4">
           <h2 className={heading}>How we compare</h2>
-          <p className="text-sm leading-relaxed text-slate-700">We checked public prices and terms. We have not tested these connections on the ground or completed a purchase. The links on this guide are sources for checking the figures. We use no affiliate links in this comparison. Read our <a href="/methodology/" className={link}>methodology</a> and <a href="/editorial-policy/" className={link}>editorial policy</a>.</p>
+          <p className="text-sm leading-relaxed text-slate-700">We check published prices and terms, then sort qualifying plans by price alone. Providers cannot pay for a higher position. We use no affiliate links in this comparison.</p>
+          <p className="text-sm leading-relaxed text-slate-700">Before recommending a service, we look for credible customer feedback or test it ourselves. We have not bought or tested these plans in South Africa. Read our <a href="/methodology/" className={link}>methodology</a> and <a href="/editorial-policy/" className={link}>editorial policy</a>.</p>
           <TrustPanel lastReviewed={lastUpdated} sources="Provider price lists and activation terms, local operator guidance, European Central Bank reference rates, Trustpilot and the South African app store listings." />
         </section>
       </main>

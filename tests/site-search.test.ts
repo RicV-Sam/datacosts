@@ -14,6 +14,9 @@ test('search covers canonical indexable routes once and never exposes drafts or 
 test('existing help, fibre and tools are discoverable beyond the former eight guides', () => {
   for (const [query, path] of [
     ['Holafly', '/travel-sims-south-africa/'],
+    ['LET’S GO eSIM', '/travel-sims-south-africa/'],
+    ['letsgo esim', '/travel-sims-south-africa/'],
+    ['lets go esim', '/travel-sims-south-africa/'],
     ['travel esim', '/travel-sims-south-africa/'],
     ['Vodacom eSIM', '/guides/vodacom-prepaid-esim-setup/'],
     ['MTN eSIM', '/network/mtn/'],
