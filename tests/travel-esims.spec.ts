@@ -22,7 +22,14 @@ test('readers can compare full-trip prices, local costs and independent scores o
   await expect(letsGo.getByRole('link', { name: /plan source/ })).toHaveAttribute('href', 'https://letsgosim.com/esim/south-africa/10gb-30-days');
   await expect(ratings.locator('tbody tr')).toHaveCount(10);
   await expect(ratings.getByText('Limited review history', { exact: true })).toHaveCount(2);
-  await expect(page.locator('main [href*="partnero"], main [href*="affiliate"], main [href*="impact.com"], main [rel~="sponsored"]')).toHaveCount(0);
+  const partners = prices.getByRole('complementary', { name: 'Affiliate links' });
+  await expect(partners).toContainText('may earn a commission');
+  await expect(partners).toContainText('at least 10 GB valid for 30 days or longer');
+  await expect(partners.getByRole('link', { name: /Visit Nomad/ })).toHaveAttribute('href', 'https://lotusflareinc.pxf.io/VOGGVk');
+  await expect(partners.getByRole('link', { name: /Visit Saily/ })).toHaveAttribute('href', 'https://go.saily.site/aff_c?offer_id=101&aff_id=18619');
+  await expect(page.locator('main [rel~="sponsored"]')).toHaveCount(2);
+  await expect(page.locator('main table [rel~="sponsored"], main [href*="partnero"], main [href*="impact.com"]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('no affiliate links');
   await expect(page.getByRole('link', { name: 'Ratings', exact: true })).toHaveAttribute('href', '#ratings');
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 875 });
@@ -41,6 +48,7 @@ test('readers can compare full-trip prices, local costs and independent scores o
   await prices.getByRole('button', { name: '20 GB' }).click();
   await expect(local).toContainText('No single top-up');
   await prices.getByRole('button', { name: '3 GB' }).click();
+  await expect(partners).toContainText('at least 3 GB valid for 7 days or longer');
   await expect(summary).toContainText('LET’S GO eSIM');
   await expect(summary).toContainText('Limited review history');
   await expect(summary).toContainText('Install on your travel day');

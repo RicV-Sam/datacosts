@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { load } from 'cheerio';
+import { TravelEsimComparison } from '../src/components/TravelEsimComparison';
 import { providers, ratings, priceCheck, ratingCheck, limitedReviewCheck, travelRoute } from '../src/data/travelEsims';
 import { fixedOffers, hasLimitedReviews, isRecentPriceCheck, localBundles, sortRatings, zar } from '../src/utils/travelEsims';
 import { getRouteModifiedIso } from '../src/seo/contentDates';
@@ -17,7 +21,7 @@ test('the travel sample covers the requested days and GB with one qualifying pac
       assert.ok(r.size >= gb && r.duration >= days);
       assert.ok(!index || rows[index-1].usd <= r.usd);
       assert.ok(r.source.startsWith('https://'));
-      assert.doesNotMatch(r.source, /affiliate|utm_|partnero|impact\.com/i);
+      assert.doesNotMatch(r.source, /affiliate|utm_|partnero|impact\.com|pxf\.io|go\.saily\.site|aff_id/i);
     });
   }
   assert.deepEqual(fixedOffers(10, 31), []);
@@ -35,6 +39,21 @@ test('the travel sample covers the requested days and GB with one qualifying pac
   assert.deepEqual(fixedOffers(10, 7).slice(0, 3).map(r => [r.name, r.usd]), [['Nomad',14],['LET’S GO eSIM',14.97],['Ubigi',18]]);
   assert.equal(fixedOffers(3, 14).find(row => row.name === 'Ubigi')!.duration, 15);
   assert.equal(fixedOffers(3, 30).find(row => row.name === 'Ubigi')!.size, 10);
+});
+
+test('only the disclosed partner buttons use the approved tracking links', () => {
+  const $ = load(renderToStaticMarkup(createElement(TravelEsimComparison)));
+  const partners = $('#esim-options aside');
+  assert.match(partners.text(), /Affiliate links.*may earn a commission/);
+  assert.equal(partners.prevAll('table').length, 1);
+  assert.deepEqual(partners.find('a').map((_, a) => $(a).attr('href')).get(), [
+    'https://lotusflareinc.pxf.io/VOGGVk',
+    'https://go.saily.site/aff_c?offer_id=101&aff_id=18619',
+  ]);
+  assert.equal(partners.find('a[rel~="sponsored"][rel~="nofollow"][rel~="noopener"]').length, 2);
+  assert.equal($('a[rel~="sponsored"], [href*="pxf.io"], [href*="go.saily.site"]').length, 2);
+  assert.equal($('a[aria-label="Nomad South Africa plan source"]').attr('href'), 'https://www.nomadesim.com/en/south-africa-eSIM');
+  assert.equal($('a[aria-label="Saily South Africa plan source"]').attr('href'), 'https://saily.com/esim-south-africa/');
 });
 
 test('limited reviews do not change pricing, plan validity or source links', () => {
@@ -102,7 +121,7 @@ test('pricing recency is independent of route metadata and falls back to histori
   assert.equal(isRecentPriceCheck(new Date('2027-01-15T23:59:59Z')), true);
   assert.equal(isRecentPriceCheck(new Date('2027-01-16T00:00:00Z')), false);
   const guide = discoveryGuides.find(g => g.slug === 'vodacom-prepaid-esim-setup')!;
-  assert.equal(getRouteModifiedIso(travelRoute), '2026-12-17T00:00:00.000Z');
+  assert.equal(getRouteModifiedIso(travelRoute), '2026-12-18T00:00:00.000Z');
   assert.equal(getRouteModifiedIso('/guides/' + guide.slug + '/'), '2026-12-16T00:00:00.000Z');
   assert.equal(guide.lastReviewedAt, '2026-12-16');
   assert.match(guide.intro, /R15.*R20 airtime.*VodaPay.*R25/);

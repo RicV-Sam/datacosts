@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Info, Phone, Wifi } from 'lucide-react';
+import { travelEsimAffiliates } from '../config/travelEsimAffiliates';
 import {
   airalo, airMobile, euroRates, holafly, limitedReviewCheck, melon, nedbank, priceCheck, providers, ratingCheck,
   touristSim, type Platform, type Rating,
@@ -33,6 +34,30 @@ function Choice({ title, options, unit, value, onChange }: {
         ))}
       </div>
     </fieldset>
+  );
+}
+
+function TravelEsimPartners({ gb, days }: { gb: number; days: number }) {
+  return (
+    <aside aria-labelledby="esim-partner-title" className="border-t border-slate-200 bg-[#f1f7f5] px-4 py-5 sm:px-7">
+      <h3 id="esim-partner-title" className={label}>Affiliate links</h3>
+      <p id="esim-commission" className="mt-1 text-sm leading-relaxed text-slate-700">
+        DataCost may earn a commission if you buy through these links. This does not affect the rankings.
+      </p>
+      <p className="mt-3 text-sm leading-relaxed">
+        Search for <strong>South Africa</strong> on either site. Look for at least <strong className="whitespace-nowrap">{gb} GB</strong> valid for <strong className="whitespace-nowrap">{days} days</strong> or longer.
+      </p>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        {travelEsimAffiliates.map(({ name, href }) => (
+          <a key={name} href={href} target="_blank" rel="sponsored nofollow noopener" referrerPolicy="origin"
+            aria-describedby="esim-commission"
+            className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#033b37] px-3 py-2.5 text-sm font-bold text-white hover:bg-[#052939] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700">
+            Visit {name}<ArrowUpRight className="size-4" aria-hidden="true" />
+            <span className="sr-only"> (affiliate link, opens in a new tab)</span>
+          </a>
+        ))}
+      </div>
+    </aside>
   );
 }
 
@@ -118,6 +143,7 @@ function FixedPlans({ gb, days, setGb, setDays }: {
           </ul>
         </details>
       </div>
+      <TravelEsimPartners gb={gb} days={days} />
     </section>
   );
 }

@@ -5,7 +5,7 @@ import { MobileNav } from '../components/MobileNav';
 import { ChevronRight } from 'lucide-react';
 import { TrustPanel } from '../components/TrustPanel';
 import { TravelEsimComparison } from '../components/TravelEsimComparison';
-import { travelTitle as pageTitle, travelDescription as metaDescription, travelRoute } from '../data/travelEsims';
+import { priceCheck, travelTitle as pageTitle, travelDescription as metaDescription, travelRoute } from '../data/travelEsims';
 import { NavigateFunction } from '../types';
 import { formatIsoForDisplay, getDefaultPublishedIso, getRouteModifiedIso } from '../seo/contentDates';
 import { DEFAULT_OG_IMAGE_URL, SITE_BRAND_NAME, SITE_PRODUCT_NAME, SITE_URL, toCanonicalUrl } from '../seo/siteConstants';
@@ -141,7 +141,7 @@ export const TravelSimsPage: React.FC<TravelSimsPageProps> = ({ onNavigate, onSc
 
       <main className="google-anno-skip max-w-5xl mx-auto px-3 sm:px-8 pt-5 sm:pt-9 pb-12 space-y-6 sm:space-y-10">
         <header id="direct-answers" className="px-1">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#176329]">South Africa · Checked {lastUpdated}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-[#176329]">South Africa · Updated {lastUpdated}</p>
           <h1 className="mt-2 mb-3 text-[1.85rem] sm:text-5xl font-black leading-[1.08] tracking-tight text-[#031636]">
             Travel SIMs and eSIMs for <span className="text-[#176329]">South Africa</span>
           </h1>
@@ -201,9 +201,9 @@ export const TravelSimsPage: React.FC<TravelSimsPageProps> = ({ onNavigate, onSc
 
         <section className="space-y-4">
           <h2 className={heading}>How we compare</h2>
-          <p className="text-sm leading-relaxed text-slate-700">We check published prices and terms, then sort qualifying plans by price alone. Providers cannot pay for a higher position. We use no affiliate links in this comparison.</p>
+          <p className="text-sm leading-relaxed text-slate-700">We sort qualifying plans by price. Providers cannot pay for a higher position. Names in the price table link directly to the sources we checked. Only the buttons marked as affiliate links use referral tracking.</p>
           <p className="text-sm leading-relaxed text-slate-700">Before recommending a service, we look for credible customer feedback or test it ourselves. We have not bought or tested these plans in South Africa. Read our <a href="/methodology/" className={link}>methodology</a> and <a href="/editorial-policy/" className={link}>editorial policy</a>.</p>
-          <TrustPanel lastReviewed={lastUpdated} sources="Provider price lists and activation terms, local operator guidance, European Central Bank reference rates, Trustpilot and the South African app store listings." />
+          <TrustPanel lastReviewed={formatIsoForDisplay(priceCheck)} sources="Provider price lists and activation terms, local operator guidance, European Central Bank reference rates, Trustpilot and the South African app store listings." />
         </section>
       </main>
 

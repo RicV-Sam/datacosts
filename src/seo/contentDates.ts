@@ -66,7 +66,7 @@ const STATIC_ROUTE_MODIFIED_ISO: Record<string, string> = {
   '/telkom-ussd-codes/': '2026-12-02T00:00:00.000Z',
   '/terms/': '2026-05-10T00:00:00.000Z',
   '/trust/': PUBLISHER_REVIEW_MODIFIED_ISO,
-  '/travel-sims-south-africa/': '2026-12-17T00:00:00.000Z',
+  '/travel-sims-south-africa/': '2026-12-18T00:00:00.000Z',
   '/ussd-codes-south-africa/': '2026-12-12T00:00:00.000Z',
   '/vodacom-ussd-codes/': PRICING_AUDIT_MODIFIED_ISO
 };
