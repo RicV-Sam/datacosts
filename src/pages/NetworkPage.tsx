@@ -93,6 +93,9 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
 
   const sortedBundles = [...networkBundles].sort((a, b) => a.price - b.price);
   const verifiedBundles = sortedBundles.filter(isVerifiedBundleSource);
+  const mtnPrepaidExamples = verifiedBundles.filter(
+    (bundle) => bundle.network === 'MTN' && bundle.productType === 'smartphone_once_off_data' && bundle.anytimeData
+  );
   const hasManualRequiredRows = sortedBundles.some((bundle) => bundle.sourceConfidence === 'manual_required');
   const generalUseBundles = verifiedBundles.filter(
     (bundle) =>
@@ -420,6 +423,43 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
 
         {isRain && <RainHomeWifi />}
 
+        {mtnPrepaidExamples.length > 0 && (
+          <section className="mb-10 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
+            <h2 className="text-2xl font-black tracking-tight">Compare MTN prepaid data</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Only the anytime allowance is available during the day. Night Express data has its own usage hours.
+            </p>
+            <table className="my-5 w-full text-left text-sm tabular-nums md:text-base">
+              <caption className="sr-only">Selected once-off MTN bundles with separate anytime and night allowances</caption>
+              <thead className="text-slate-600">
+                <tr>
+                  <th scope="col" className="pb-3">Valid for</th>
+                  <th scope="col" className="pb-3">Anytime</th>
+                  <th scope="col" className="pb-3">Night</th>
+                  <th scope="col" className="pb-3 text-right">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mtnPrepaidExamples.map(bundle => (
+                  <tr key={bundle.id} className="border-t border-slate-200">
+                    <th scope="row" className="py-3 font-semibold">{bundle.validity.toLowerCase()}</th>
+                    <td>{bundle.anytimeData}</td>
+                    <td>{bundle.nightData || '—'}</td>
+                    <td className="text-right font-bold text-[#1b6d24]">{formatCurrency(bundle.price)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="text-sm leading-relaxed text-slate-700">
+              These are once-off examples from <a href="https://www.mtn.co.za/home/terms-and-conditions/content/mtn-internet-bundles-terms-and-conditions" className="font-semibold text-[#1b6d24] underline">MTN’s prepaid terms</a>.
+              {' '}A contract may commit you to monthly payments. For a promotion on your SIM, check the expiry and renewal terms before paying.
+            </p>
+            <a href={howToBuyGuideHref} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#1b6d24] px-4 py-3 text-sm font-bold text-white hover:bg-[#15571c]">
+              How to buy MTN data for 30 days
+            </a>
+          </section>
+        )}
+
         <TrustPanel
           lastReviewed={lastUpdated}
           sources={(isRain
@@ -527,7 +567,7 @@ export const NetworkPage: React.FC<NetworkPageProps> = ({ networkSlug, onNavigat
           </div>
         </section>
 
-        {summaryCards.length > 0 && (
+        {summaryCards.length > 0 && mtnPrepaidExamples.length === 0 && (
           <section className="mb-16 bg-[#031636] text-white rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#1b6d24]/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
             <div className="relative z-10">

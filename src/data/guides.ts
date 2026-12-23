@@ -1524,18 +1524,18 @@ export const guides: Guide[] = [
     title: 'How to Buy Data on MTN: *136*2# Code & App Guide',
     metaDescription: 'Buy data on MTN using *136*2# or the MTN app. Follow the bundle steps and check price, expiry, data type and once-off or recurring options before paying.',
     h1: 'How to Buy Data on MTN: Easy USSD & App Methods',
-    intro: 'To buy data on MTN, dial *136*2# from your MTN SIM or use the MTN app. Choose from the bundles shown for your line, then check the price, expiry and data type before confirming. The steps below separate the purchase menu from personalised offers, which can vary by prepaid profile.',
-    quickSummaryTitle: 'Quick Answer',
+    intro: 'Dial *136*2# from your MTN SIM or open the MTN app to buy data. For a 30-day bundle, look for a monthly Internet Bundle. MTN counts the 30 days from activation, so you can buy one partway through the month.',
+    quickSummaryTitle: 'How to buy MTN data for 30 days',
     quickSummaryItems: [
-      'Dial *136*2# from an MTN SIM for the direct data-bundle menu.',
-      'Use *136# when you want the broader self-service path first.',
-      'Check *142# for Made4U and other personalised offers; MyTownOffers may appear for eligible prepaid customers in selected areas.',
-      'Confirm validity, data type, final price and whether the bundle is once-off or recurring before accepting the transaction.'
+      'Select data bundles and check that the offer says 30 days. If the expiry is unclear, go back and check the details in the MTN app.',
+      'Check the anytime allowance. A bundle with 5GB anytime and 5GB Night Express gives you 5GB to use during the day.',
+      'Choose once-off for a single purchase. A recurring bundle reloads if you have enough funds on the renewal date. Check the number, total price and payment method before confirming.',
+      'After buying, dial *136*1# for a detailed balance check or open the MTN app. If the bundle is missing, check the transaction before buying again.'
     ],
     jumpLinksTitle: 'On This Page',
     jumpLinks: [
       { label: 'Standard USSD', anchor: 'mtn-standard-ussd' },
-      { label: 'Tariff-specific offers', anchor: 'mtn-pulse' },
+      { label: 'MTN app', anchor: 'mtn-pulse' },
       { label: 'Personalised deals', anchor: 'mtn-boosta' },
       { label: 'Common mistakes', anchor: 'common-mistakes' },
       { label: 'FAQ', anchor: 'faq' }
@@ -1545,18 +1545,18 @@ export const guides: Guide[] = [
     steps: [
       {
         id: 'mtn-standard-ussd',
-        title: 'Method 1: The Standard USSD Code',
-        description: 'Dial *136*2# from your MTN SIM and follow the current data-bundle prompts. Compare the sizes and validity periods shown for your line. Check the final price and whether the option is once-off or recurring before confirming.'
+        title: 'Buy with USSD',
+        description: 'Check your balance with *136# if you plan to use airtime. Dial *136*2#, follow the data prompts and select the size and validity you want. Read the final charge before accepting.'
       },
       {
         id: 'mtn-pulse',
-        title: 'Method 2: Buy through the MTN app',
+        title: 'Buy through the MTN app',
         description: 'Open the MTN app and review the data bundles available for your number. Compare the price, allocation and expiry before confirming your purchase. If your line is on a youth, promo or campaign tariff, check the eligibility shown for that offer.'
       },
       {
         id: 'mtn-boosta',
-        title: 'Method 3: MTN personalised deals',
-        description: 'Dial *142# to check Made4U and other personalised MTN deals. MyTownOffers may appear for eligible prepaid customers in selected areas. Confirm the live price, allocation and validity because offers vary by SIM, place and campaign.'
+        title: 'Check personalised deals',
+        description: 'Dial *142# to see offers for your line. MyTownOffers depend on your location and require a prepaid SIM. Check the validity of the specific offer even if the data amount matches a monthly bundle.'
       }
     ],
     commonMistakesTitle: 'When This Advice May Not Apply',
@@ -1586,15 +1586,15 @@ export const guides: Guide[] = [
     faq: [
       {
         question: 'What is the USSD code for MTN data?',
-        answer: 'The main code is *136*2#. You can also use the general menu at *136#.'
+        answer: 'Dial *136*2# for the bundle menu. Use *136# to check your balance.'
       },
       {
         question: 'How do I buy 1GB on MTN?',
-        answer: 'Dial *136*2# or open the MTN app and look for a 1GB bundle among the options shown for your line. Check its price and expiry before confirming; do not assume a particular 1GB offer is available to every customer.'
+        answer: 'Dial *136*2# or open the MTN app and check the 1GB options on your line. MTN retired its R80 standalone 30-day 1GB bundle on 3 December 2026. Check the current offer for a full 30 days of anytime data before paying.'
       },
       {
         question: 'Can I use my airtime to buy MTN data?',
-        answer: 'Yes, as long as you have enough airtime balance, the cost of the data bundle will be deducted from your airtime automatically.'
+        answer: 'If the payment options include airtime, check your balance with *136# and make sure it covers the full price. Confirm only if the transaction shows the payment method you want.'
       },
       {
         question: 'How do I check MTN data balance?',
@@ -1602,8 +1602,14 @@ export const guides: Guide[] = [
       },
       {
         question: 'Does MTN have unlimited data?',
-        answer: 'MTN offers "Uncapped" plans, but they usually come with a Fair Usage Policy (FUP) that reduces your speed after you reach a certain limit.'
+        answer: 'A 30-day validity period tells you how long the bundle lasts. If you need unlimited data, check the specific plan for usage limits, speed restrictions and device requirements before you buy.'
       }
+    ],
+    sourceSummary: 'MTN prepaid Internet Bundle terms, USSD code list and MyTownOffers eligibility rules. The offers available on your SIM can vary.',
+    officialSources: [
+      { label: 'MTN prepaid Internet Bundles', href: 'https://www.mtn.co.za/home/terms-and-conditions/content/mtn-internet-bundles-terms-and-conditions', note: 'Monthly validity, purchase channels, once-off and recurring bundles, and the offers retired on 3 December 2026.' },
+      { label: 'MTN USSD codes', href: 'https://www.mtn.co.za/home/help/content/ussd-codes', note: 'Bundle purchases, detailed balances and personalised offers.' },
+      { label: 'MTN MyTownOffers terms', href: 'https://www.mtn.co.za/home/terms-and-conditions/content/mytownoffers-terms-and-conditions', note: 'Prepaid eligibility and location requirements.' }
     ]
   },
   {

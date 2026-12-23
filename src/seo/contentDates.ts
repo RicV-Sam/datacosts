@@ -140,7 +140,7 @@ const GUIDE_MODIFIED_BY_SLUG: Record<string, string> = {
   'what-to-do-when-cellphone-contract-ends-south-africa': '2026-07-19T00:00:00.000Z',
   'cellphone-retention-offer-vs-switching-south-africa': '2026-10-12T00:00:00.000Z',
   'how-to-buy-data-cell-c': '2026-09-13T00:00:00.000Z',
-  'how-to-buy-data-mtn': '2026-09-24T00:00:00.000Z',
+  'how-to-buy-data-mtn': '2026-12-23T00:00:00.000Z',
   'how-to-buy-data-telkom': '2026-08-02T00:00:00.000Z',
   'how-to-buy-data-vodacom': OCTOBER_PRICING_REVIEW_MODIFIED_ISO,
   'how-to-check-data-balance': '2026-10-03T00:00:00.000Z',
@@ -195,7 +195,7 @@ const NETWORK_MODIFIED_BY_SLUG: Record<string, string> = {
 
 const NETWORK_PAGE_MODIFIED_BY_SLUG: Record<string, string> = {
   'cell-c': BUNDLE_REVIEW_MODIFIED_ISO,
-  mtn: BUNDLE_REVIEW_MODIFIED_ISO,
+  mtn: '2026-12-23T00:00:00.000Z',
   rain: BUNDLE_REVIEW_MODIFIED_ISO,
   telkom: BUNDLE_REVIEW_MODIFIED_ISO,
   vodacom: BUNDLE_REVIEW_MODIFIED_ISO

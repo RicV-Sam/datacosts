@@ -110,7 +110,9 @@ test('finite MTN value formatting and other operator copy survive the scoped cor
 
 test('bundle, eSIM and USSD dates follow their separate source reviews', () => {
   for (const slug of ['rain', 'mtn', 'vodacom']) {
-    assert.equal(getNetworkPageModifiedIso(slug), '2026-12-17T00:00:00.000Z');
+    assert.equal(getNetworkPageModifiedIso(slug), slug === 'mtn'
+      ? '2026-12-23T00:00:00.000Z'
+      : '2026-12-17T00:00:00.000Z');
     const network = slug === 'mtn' ? 'MTN' : slug === 'rain' ? 'Rain' : 'Vodacom';
     const card = renderToStaticMarkup(React.createElement(NetworkCard, { network, onViewDeals: () => {} }));
     assert.match(card, /Latest bundle check · 17 December 2026/);

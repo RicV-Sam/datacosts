@@ -212,9 +212,8 @@ export const networkPages: Record<string, NetworkPageData> = {
     howToBuySection: {
       title: 'How to buy MTN data bundles',
       paragraphs: [
-        'Most users buy MTN data through *136*2# and the MyMTN app. You can also buy through supported banking channels.',
-        'Review Made4U on *142# where available and compare the live terms with the standard menu.',
-        'Need full steps? Use /guides/how-to-buy-data-mtn/.'
+        'Dial *136*2# on your MTN SIM or open the MTN app. For a monthly Internet Bundle, look for 30 days of validity and check whether it renews.',
+        'You can also check personalised deals on *142#. Compare the anytime allowance and expiry with the standard bundle before you pay.'
       ]
     },
     personalisedSection: {
